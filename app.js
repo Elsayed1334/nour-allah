@@ -18,7 +18,8 @@ $$('.nav-btn').forEach(b=>b.onclick=()=>show(b.dataset.view));
 const AR_D='٠١٢٣٤٥٦٧٨٩';
 const arNum=n=>String(n).replace(/\d/g,d=>AR_D[d]);
 const norm=s=>s.replace(/[ً-ْٰـۖ-ۭ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
-const cleanName=n=>norm(n).replace(/^سوره\s*/,'');
+const cleanName=n=>n.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/ٱ/g,'ا').replace(/^سورة\s*/,'');
+const ayahWord=c=>(c>=3&&c<=10)?'آيات':'آية';
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 let surahIndex=null;
@@ -87,7 +88,7 @@ async function openSurah(n,scrollTo){
   $('#readerBody').innerHTML='<div class="reader-loading">جارٍ تحميل السورة…</div>';
   const s=await getSurah(n);
   $('#readerTitle').textContent=cleanName(s.name);
-  $('#readerInfo').textContent=(s.rev==='Meccan'?'مكية':'مدنية')+' — '+arNum(s.ayahs.length)+' آية';
+  $('#readerInfo').textContent=(s.rev==='Meccan'?'مكية':'مدنية')+' — '+arNum(s.ayahs.length)+' '+ayahWord(s.ayahs.length);
   renderReader(s,scrollTo);
 }
 function renderReader(s,scrollTo){
