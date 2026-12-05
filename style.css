@@ -1,0 +1,216 @@
+@font-face{font-family:'Amiri Quran';src:url('fonts/amiri-quran.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Cairo';src:url('fonts/cairo-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('fonts/cairo-700.woff2') format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  --bg:#070d24;
+  --bg2:#0d1b3e;
+  --card:#12224a;
+  --card2:#16295a;
+  --gold:#d4af37;
+  --gold2:#e8c96a;
+  --ink:#f7f3e8;
+  --ink-dim:#b9c3dd;
+  --line:rgba(212,175,55,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',system-ui,sans-serif;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 60%,#101b40 100%) fixed;
+  color:var(--ink);
+  min-height:100vh;
+  padding-bottom:76px;
+}
+
+/* Header */
+#topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(7,13,36,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  padding:10px 16px;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{width:40px;height:40px;border-radius:10px}
+.brand-name{font-size:20px;font-weight:700;color:var(--gold2)}
+.brand-sub{font-size:12px;color:var(--ink-dim)}
+
+main{padding:14px 14px 20px;max-width:640px;margin:0 auto}
+.view{display:none}
+.view.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* Cards */
+.card{
+  background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:0 4px 18px rgba(0,0,0,.25);
+}
+.card-title{font-weight:700;color:var(--gold2);margin-bottom:10px;font-size:16px}
+
+/* Next prayer */
+.next-prayer{text-align:center;padding:22px 16px}
+.np-label{font-size:13px;color:var(--ink-dim)}
+.np-name{font-size:30px;font-weight:700;color:var(--gold2);margin:6px 0}
+.np-count{font-size:22px;font-weight:700;direction:ltr}
+.np-sub{font-size:12px;color:var(--ink-dim);margin-top:6px}
+
+/* Ayah of the day */
+.ayah-text{font-family:'Amiri Quran',serif;font-size:22px;line-height:2.1;text-align:center;padding:8px 4px}
+.ayah-ref{text-align:center;font-size:13px;color:var(--gold2);margin:8px 0 12px}
+.continue-line{font-size:15px;margin-bottom:12px;color:var(--ink-dim)}
+
+/* Buttons */
+.btn{
+  font-family:inherit;font-size:15px;font-weight:700;
+  background:var(--gold);color:#2b2100;border:none;border-radius:12px;
+  padding:10px 18px;cursor:pointer;
+}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+.btn:active{transform:scale(.97)}
+
+/* Search */
+.search-box{margin-bottom:12px}
+.search-box input{
+  width:100%;font-family:inherit;font-size:16px;
+  background:var(--card);color:var(--ink);
+  border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px;outline:none;
+}
+.search-box input::placeholder{color:var(--ink-dim)}
+.search-results{margin-bottom:12px}
+.sr-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;margin-bottom:8px;cursor:pointer;
+}
+.sr-text{font-family:'Amiri Quran',serif;font-size:17px;line-height:1.9}
+.sr-ref{font-size:12px;color:var(--gold2);margin-top:6px}
+.sr-more{text-align:center;color:var(--ink-dim);font-size:13px;padding:8px}
+
+/* Surah list */
+.surah-item{
+  display:flex;align-items:center;gap:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;margin-bottom:8px;cursor:pointer;
+}
+.surah-num{
+  min-width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--gold);color:var(--gold2);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;
+}
+.surah-name{flex:1;font-size:17px;font-weight:700}
+.surah-meta{font-size:12px;color:var(--ink-dim);text-align:left}
+
+/* Reader */
+.reader-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.reader-title{font-size:20px;font-weight:700;color:var(--gold2)}
+.reader-info{text-align:center;font-size:12px;color:var(--ink-dim);margin-bottom:12px}
+.bismillah{
+  font-family:'Amiri Quran',serif;font-size:24px;text-align:center;
+  color:var(--gold2);padding:14px 0;line-height:2;
+}
+.ayah-block{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:14px;margin-bottom:10px;
+}
+.ayah-line{font-family:'Amiri Quran',serif;font-size:22px;line-height:2.2;text-align:justify}
+.ayah-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--gold);color:var(--gold2);
+  font-family:'Cairo';font-size:14px;font-weight:700;
+  margin:0 6px;padding:0 4px;
+}
+.tafsir-btn{
+  font-family:inherit;font-size:12px;color:var(--gold2);
+  background:none;border:1px solid var(--line);border-radius:8px;
+  padding:4px 12px;margin-top:8px;cursor:pointer;
+}
+.tafsir-box{
+  display:none;margin-top:10px;padding-top:10px;
+  border-top:1px dashed var(--line);
+  font-size:15px;line-height:1.9;color:var(--ink-dim);
+}
+.tafsir-box.open{display:block}
+.tafsir-box .tf-label{color:var(--gold2);font-weight:700;font-size:13px}
+.reader-loading,.azkar-loading{text-align:center;color:var(--ink-dim);padding:30px}
+
+/* Prayer times */
+.times-loc{font-size:14px;color:var(--ink-dim);margin-bottom:2px}
+.times-hijri{font-size:14px;color:var(--gold2);margin-bottom:14px}
+.time-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 6px;border-bottom:1px solid rgba(255,255,255,.07);font-size:17px;
+}
+.time-row:last-of-type{border-bottom:none;margin-bottom:10px}
+.time-row .t-name{font-weight:700}
+.time-row .t-time{direction:ltr;font-weight:700;color:var(--ink)}
+.time-row.next{background:rgba(212,175,55,.12);border-radius:10px;padding:12px}
+.time-row.next .t-name,.time-row.next .t-time{color:var(--gold2)}
+
+/* Azkar */
+.azkar-cats .azkar-cat{
+  display:flex;align-items:center;gap:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px;margin-bottom:10px;cursor:pointer;
+}
+.azkar-cat .ic{font-size:26px}
+.azkar-cat .nm{flex:1;font-size:17px;font-weight:700}
+.azkar-cat .ct{font-size:12px;color:var(--ink-dim)}
+.dhikr-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px;margin-bottom:12px;
+}
+.dhikr-text{font-size:18px;line-height:2;font-family:'Amiri Quran',serif}
+.dhikr-info{font-size:12px;color:var(--ink-dim);margin-top:8px}
+.dhikr-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.dhikr-count{
+  min-width:64px;height:44px;border-radius:22px;
+  background:var(--gold);color:#2b2100;border:none;
+  font-family:inherit;font-size:18px;font-weight:700;cursor:pointer;
+  padding:0 16px;
+}
+.dhikr-count.done{background:var(--card2);color:var(--gold2);border:1px solid var(--gold)}
+.dhikr-prog{height:6px;background:rgba(255,255,255,.1);border-radius:3px;flex:1;margin-left:12px;overflow:hidden}
+.dhikr-prog i{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width .15s}
+
+/* Platforms */
+.plat-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 6px;border-bottom:1px solid rgba(255,255,255,.07);
+  color:var(--ink);text-decoration:none;font-size:16px;
+}
+.plat-item:last-child{border-bottom:none}
+.plat-item .ic{font-size:22px}
+.plat-item .nm{flex:1;font-weight:700}
+.plat-item .hd{font-size:13px;color:var(--ink-dim);direction:ltr}
+.plat-empty{color:var(--ink-dim);font-size:14px}
+
+.src-list p{font-size:14px;line-height:1.9;color:var(--ink-dim);margin-bottom:8px}
+.about p{font-size:14px;line-height:1.9;color:var(--ink-dim)}
+.about .ver{margin-top:8px;font-size:12px;color:var(--gold2)}
+
+/* Bottom nav */
+#bottomnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:30;
+  display:flex;background:rgba(7,13,36,.96);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.nav-btn{
+  flex:1;background:none;border:none;color:var(--ink-dim);
+  font-family:inherit;font-size:11px;font-weight:700;
+  padding:8px 0 10px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.nav-btn .nav-ic{font-size:20px}
+.nav-btn.active{color:var(--gold2)}
+
+@media (min-width:641px){
+  .ayah-line{font-size:24px}
+  .ayah-text{font-size:24px}
+}

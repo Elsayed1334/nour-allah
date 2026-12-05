@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d24">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>نور الله</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <img src="img/icon-192.png" alt="نور الله" class="brand-logo">
+    <div>
+      <div class="brand-name">نور الله</div>
+      <div class="brand-sub" id="todayLine"></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- الرئيسية -->
+  <section class="view" id="view-home">
+    <div class="card next-prayer" id="nextPrayerCard">
+      <div class="np-label">الصلاة القادمة</div>
+      <div class="np-name" id="npName">—</div>
+      <div class="np-count" id="npCount">—</div>
+      <div class="np-sub" id="npSub"></div>
+    </div>
+    <div class="card ayah-day" id="ayahDayCard">
+      <div class="card-title">آية اليوم</div>
+      <div class="ayah-text" id="dayAyahText"></div>
+      <div class="ayah-ref" id="dayAyahRef"></div>
+      <button class="btn ghost" id="dayAyahOpen">اقرأ السورة كاملة</button>
+    </div>
+    <div class="card" id="continueCard" style="display:none">
+      <div class="card-title">متابعة القراءة</div>
+      <div class="continue-line" id="continueLine"></div>
+      <button class="btn" id="continueBtn">أكمل من حيث توقفت</button>
+    </div>
+  </section>
+
+  <!-- القرآن -->
+  <section class="view" id="view-quran">
+    <div class="search-box">
+      <input type="search" id="quranSearch" placeholder="ابحث في القرآن الكريم…" autocomplete="off">
+    </div>
+    <div id="searchResults" class="search-results" style="display:none"></div>
+    <div id="surahList" class="surah-list"></div>
+  </section>
+
+  <!-- قارئ السورة -->
+  <section class="view" id="view-reader">
+    <div class="reader-head">
+      <button class="btn ghost" id="readerBack">‹ السور</button>
+      <div class="reader-title" id="readerTitle"></div>
+      <button class="btn ghost" id="tafsirToggle">التفسير</button>
+    </div>
+    <div class="reader-info" id="readerInfo"></div>
+    <div id="readerBody" class="reader-body"></div>
+  </section>
+
+  <!-- المواقيت -->
+  <section class="view" id="view-times">
+    <div class="card">
+      <div class="card-title">مواقيت الصلاة</div>
+      <div class="times-loc" id="timesLoc"></div>
+      <div class="times-hijri" id="timesHijri"></div>
+      <div class="times-list" id="timesList"></div>
+      <button class="btn ghost" id="locBtn">تحديد موقعي تلقائيًا</button>
+    </div>
+  </section>
+
+  <!-- الأذكار -->
+  <section class="view" id="view-azkar">
+    <div id="azkarCats" class="azkar-cats"></div>
+    <div id="azkarItems" style="display:none">
+      <div class="reader-head">
+        <button class="btn ghost" id="azkarBack">‹ الأذكار</button>
+        <div class="reader-title" id="azkarTitle"></div>
+        <span></span>
+      </div>
+      <div id="azkarList" class="azkar-list"></div>
+    </div>
+  </section>
+
+  <!-- المزيد -->
+  <section class="view" id="view-more">
+    <div class="card">
+      <div class="card-title">منصات نور الله</div>
+      <div class="plat-list" id="platList"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">المصادر</div>
+      <div class="src-list">
+        <p>النص القرآني بالرسم العثماني والتفسير الميسر: مجمع الملك فهد لطباعة المصحف الشريف، عبر AlQuran Cloud.</p>
+        <p>مواقيت الصلاة والتاريخ الهجري: Aladhan، بطريقة أم القرى.</p>
+        <p>الأذكار والأدعية: من حصن المسلم والسنة النبوية، عبر مجموعة open-azkar المفتوحة.</p>
+      </div>
+    </div>
+    <div class="card about">
+      <div class="card-title">عن التطبيق</div>
+      <p>تطبيق نور الله: قرآن كريم كامل بالتفسير، مواقيت الصلاة، وأذكار الصباح والمساء — في مكان واحد.</p>
+      <p class="ver" id="verLine">الإصدار 1.0.0</p>
+    </div>
+  </section>
+
+</main>
+
+<nav id="bottomnav">
+  <button class="nav-btn active" data-view="home"><span class="nav-ic">🏠</span>الرئيسية</button>
+  <button class="nav-btn" data-view="quran"><span class="nav-ic">📖</span>القرآن</button>
+  <button class="nav-btn" data-view="times"><span class="nav-ic">🕌</span>المواقيت</button>
+  <button class="nav-btn" data-view="azkar"><span class="nav-ic">📿</span>الأذكار</button>
+  <button class="nav-btn" data-view="more"><span class="nav-ic">⋯</span>المزيد</button>
+</nav>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>

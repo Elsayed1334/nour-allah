@@ -1,0 +1,36 @@
+const CACHE='nour-v1';
+const SHELL=[
+  './','./index.html','./style.css?v=1','./app.js?v=1','./manifest.json',
+  './img/icon-192.png','./img/icon-512.png',
+  './fonts/amiri-quran.woff2','./fonts/cairo-400.woff2','./fonts/cairo-700.woff2',
+  './data/index.json','./data/platforms.json',
+  './data/azkar/1_athkar.json','./data/azkar/2_quraan_ad3yah.json',
+  './data/azkar/3_sunnah_ad3yah.json','./data/azkar/4_ruqiya.json',
+  './data/azkar/6_allah_names.json'
+];
+self.addEventListener('install',e=>{
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate',e=>{
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+});
+self.addEventListener('fetch',e=>{
+  const url=new URL(e.request.url);
+  if(e.request.method!=='GET')return;
+  // مواقيت الصلاة: الشبكة أولاً ثم الذاكرة
+  if(url.hostname.includes('aladhan.com')){
+    e.respondWith(fetch(e.request).then(r=>{
+      const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return r;
+    }).catch(()=>caches.match(e.request)));
+    return;
+  }
+  if(url.origin!==location.origin)return;
+  // بيانات السور والبحث: الذاكرة أولاً ثم الشبكة مع التخزين
+  if(url.pathname.includes('/data/')){
+    e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||fetch(e.request).then(r=>{
+      const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return r;
+    })));
+    return;
+  }
+  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||fetch(e.request)));
+});
