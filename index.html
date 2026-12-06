@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header id="topbar">
@@ -45,6 +45,8 @@
       <div class="continue-line" id="continueLine"></div>
       <button class="btn" id="continueBtn">أكمل من حيث توقفت</button>
     </div>
+    <div class="card home-sec" id="goSalat"><span class="hs-ic">🕌</span><div><div class="hs-t">الصلوات الخمس</div><div class="hs-s">مواقيت اليوم وركعات كل صلاة وسننها</div></div></div>
+    <div class="card home-sec" id="goQisas"><span class="hs-ic">📜</span><div><div class="hs-t">قصص الأنبياء</div><div class="hs-s">١٦ قصة من قصص الأنبياء والمرسلين</div></div></div>
   </section>
 
   <!-- القرآن -->
@@ -92,6 +94,32 @@
   </section>
 
   <!-- المزيد -->
+  <!-- الصلوات الخمس -->
+  <section class="view" id="view-salat">
+    <div class="card">
+      <div class="card-title">الصلوات الخمس</div>
+      <div class="sr-more" id="salatHijri" style="margin-bottom:8px"></div>
+      <div id="salatList"></div>
+      <p class="src-list" style="margin-top:10px"><p class="src-list">المواقيت بطريقة أم القرى حسب موقعك المحفوظ في تبويب المواقيت.</p></p>
+    </div>
+  </section>
+
+  <!-- قصص الأنبياء -->
+  <section class="view" id="view-qisas">
+    <div id="qisasListWrap">
+      <div class="card"><div class="card-title">قصص الأنبياء</div>
+      <div id="qisasList"></div></div>
+    </div>
+    <div id="qisasStory" style="display:none">
+      <div class="card">
+        <button class="btn ghost" id="qisasBack">‹ كل القصص</button>
+        <div class="card-title" id="qisasName" style="margin-top:8px"></div>
+        <div class="qisas-title" id="qisasTitle"></div>
+        <div class="qisas-text" id="qisasText"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="view" id="view-more">
     <div class="card">
       <div class="card-title">منصات نور الله</div>
@@ -107,8 +135,8 @@
     </div>
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
-      <p>تطبيق نور الله: قرآن كريم كامل بالتفسير، مواقيت الصلاة، وأذكار الصباح والمساء — في مكان واحد.</p>
-      <p class="ver" id="verLine">الإصدار 1.0.2</p>
+      <p>تطبيق نور الله: قرآن كريم كامل بالتفسير، مواقيت الصلاة، الصلوات الخمس، قصص الأنبياء، وأذكار الصباح والمساء — في مكان واحد.</p>
+      <p class="ver" id="verLine">الإصدار 1.1.0</p>
     </div>
   </section>
 
@@ -122,6 +150,6 @@
   <button class="nav-btn" data-view="more"><span class="nav-ic">⋯</span>المزيد</button>
 </nav>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

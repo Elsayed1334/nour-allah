@@ -10,6 +10,8 @@ function show(v){
   $$('.view').forEach(e=>e.classList.remove('active'));
   $('#view-'+v).classList.add('active');
   $$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  if(v==='salat')renderSalat();
+  if(v==='qisas')renderQisas();
   window.scrollTo(0,0);
 }
 $$('.nav-btn').forEach(b=>b.onclick=()=>show(b.dataset.view));
@@ -237,6 +239,60 @@ function tick(np){
 }
 $('#locBtn').onclick=()=>loadTimes(true);
 $('#nextPrayerCard').onclick=()=>show('times');
+
+/* ---------- الصلوات الخمس ---------- */
+let salatData=null;
+async function renderSalat(){
+  try{
+    if(!salatData) salatData=await (await fetch('data/salat.json')).json();
+    if(!timings) await loadTimes();
+    const h=LS('nour_times_'+String(new Date().getDate()).padStart(2,'0')+'-'+String(new Date().getMonth()+1).padStart(2,'0')+'-'+new Date().getFullYear()+'_'+(LS('nour_loc')||DEFAULT_LOC).lat+'_'+(LS('nour_loc')||DEFAULT_LOC).lon);
+    if(h&&h.date&&h.date.hijri) $('#salatHijri').textContent=h.date.hijri.weekday.ar+'، '+arNum(h.date.hijri.day)+' '+h.date.hijri.month.ar+' '+arNum(h.date.hijri.year)+' هـ';
+    $('#salatList').innerHTML=salatData.map(p=>{
+      const t=timings?timings[p.key]:'—';
+      let sn=[];
+      if(p.sunnahBefore) sn.push(arNum(p.sunnahBefore)+' قبلها');
+      if(p.sunnahAfter) sn.push(arNum(p.sunnahAfter)+' بعدها');
+      return '<div class="salat-card">'+
+        '<div class="salat-head"><span class="salat-name">'+p.name+'</span><span class="salat-time">'+t+'</span></div>'+
+        '<div class="salat-rk">الفرض: '+arNum(p.fard)+' ركعات'+(sn.length?' — السنة: '+sn.join(' و'):'')+'</div>'+
+        '<div class="salat-note">'+esc(p.note)+'</div></div>';
+    }).join('');
+  }catch(e){
+    $('#salatList').innerHTML='<div class="sr-more">تعذر التحميل — تحقق من الاتصال</div>';
+  }
+}
+
+/* ---------- قصص الأنبياء ---------- */
+let qisasData=null;
+async function renderQisas(){
+  try{
+    if(!qisasData) qisasData=await (await fetch('data/qisas.json')).json();
+    $('#qisasList').innerHTML=qisasData.map((q,i)=>
+      '<div class="azkar-cat" data-i="'+i+'">'+
+      '<span class="ic">📜</span>'+
+      '<span class="nm">'+esc(q.name)+'<div class="qisas-sub">'+esc(q.title)+'</div></span>'+
+      '</div>').join('');
+    $$('#qisasList .azkar-cat').forEach(el=>el.onclick=()=>openQisas(+el.dataset.i));
+  }catch(e){
+    $('#qisasList').innerHTML='<div class="sr-more">تعذر التحميل</div>';
+  }
+}
+function openQisas(i){
+  const q=qisasData[i];
+  $('#qisasName').textContent=q.name;
+  $('#qisasTitle').textContent=q.title;
+  $('#qisasText').textContent=q.story;
+  $('#qisasListWrap').style.display='none';
+  $('#qisasStory').style.display='';
+  window.scrollTo(0,0);
+}
+$('#qisasBack').onclick=()=>{
+  $('#qisasStory').style.display='none';
+  $('#qisasListWrap').style.display='';
+};
+$('#goSalat').onclick=()=>show('salat');
+$('#goQisas').onclick=()=>show('qisas');
 
 /* ---------- الأذكار ---------- */
 const AZKAR_FILES=[
