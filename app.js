@@ -392,3 +392,80 @@ ayahOfDay();
 showContinue();
 loadTimes(false);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+
+/* ---------- تحفيظ الأطفال ---------- */
+let tahfeezData=null,tahSurah=null,tahIdx=0,tahAudio=null;
+const tahProg=k=>{try{return JSON.parse(localStorage.getItem('nour_tahfeez')||'{}')}catch(e){return{}}};
+const tahSave=p=>localStorage.setItem('nour_tahfeez',JSON.stringify(p));
+const pad3=n=>String(n).padStart(3,'0');
+
+async function renderTahfeez(){
+  try{
+    if(!tahfeezData) tahfeezData=await (await fetch('data/tahfeez.json')).json();
+    const p=tahProg();
+    const done=Object.keys(p).length;
+    $('#tahProgTxt').textContent=done?('أتممت '+arNum(done)+' من '+arNum(tahfeezData.length)+' سورة'):'ابدأ رحلة الحفظ — اختر سورة';
+    $('#tahProgBar').style.width=Math.round(done/tahfeezData.length*100)+'%';
+    $('#tahfeezList').innerHTML=tahfeezData.map((s,i)=>
+      '<div class="azkar-cat tah-item" data-i="'+i+'">'+
+      '<span class="ic">'+(p[s.n]?'⭐':'🌙')+'</span>'+
+      '<span class="nm">'+esc(s.name.replace(/^سُورَةُ /,''))+'<div class="qisas-sub">'+arNum(s.ayahs)+' آيات</div></span>'+
+      (p[s.n]?'<span class="tah-star-done">أتمها ✓</span>':'')+
+      '</div>').join('');
+    $$('#tahfeezList .tah-item').forEach(el=>el.onclick=()=>openTahfeez(+el.dataset.i));
+  }catch(e){$('#tahfeezList').innerHTML='<div class="sr-more">تعذر التحميل — تحقق من الاتصال</div>'}
+}
+
+async function openTahfeez(i){
+  const meta=tahfeezData[i];
+  try{
+    tahSurah=await (await fetch('data/surah/'+meta.n+'.json')).json();
+  }catch(e){return}
+  tahIdx=0;
+  $('#tahfeezListWrap').style.display='none';
+  $('#tahfeezDone').style.display='none';
+  $('#tahfeezReader').style.display='';
+  $('#tahSurahName').textContent=tahSurah.name;
+  renderTahAyah();
+}
+
+function renderTahAyah(){
+  stopTahAudio();
+  const a=tahSurah.ayahs[tahIdx];
+  $('#tahAyah').textContent=a.text;
+  $('#tahCount').textContent=arNum(tahIdx+1)+' / '+arNum(tahSurah.ayahs.length);
+  $('#tahPrev').disabled=tahIdx===0;
+  $('#tahNext').textContent=tahIdx===tahSurah.ayahs.length-1?'أنهيت ✓':'التالي ›';
+  $('#tahDots').innerHTML=tahSurah.ayahs.map((x,j)=>'<span class="tah-dot'+(j<tahIdx?' past':'')+(j===tahIdx?' cur':'')+'"></span>').join('');
+  $('#tahDots').querySelectorAll('.tah-dot').forEach((d,j)=>d.onclick=()=>{tahIdx=j;renderTahAyah()});
+  $('#tahAyah').scrollIntoView({block:'nearest'});
+}
+
+function stopTahAudio(){if(tahAudio){tahAudio.pause();tahAudio=null}$('#tahPlay').innerHTML='▶ استمع'}
+
+function playTahAyah(){
+  if(tahAudio){stopTahAudio();return}
+  const s=tahSurah.n,a=tahSurah.ayahs[tahIdx].n;
+  tahAudio=new Audio('https://everyayah.com/data/Alafasy_64kbps/'+pad3(s)+pad3(a)+'.mp3');
+  $('#tahPlay').innerHTML='⏸ إيقاف';
+  tahAudio.onended=()=>{tahAudio=null;$('#tahPlay').innerHTML='▶ استمع'};
+  tahAudio.onerror=()=>{stopTahAudio();$('#tahPlay').innerHTML='⚠ تعذر الصوت'};
+  tahAudio.play().catch(()=>{stopTahAudio()});
+}
+
+function finishTahSurah(){
+  stopTahAudio();
+  const p=tahProg();p[tahSurah.n]={done:true,at:Date.now()};tahSave(p);
+  $('#tahfeezReader').style.display='none';
+  $('#tahfeezDone').style.display='';
+  $('#tahDoneName').textContent=tahSurah.name;
+}
+
+$('#goTahfeez').onclick=()=>show('tahfeez');
+$('#tahBack').onclick=()=>{stopTahAudio();$('#tahfeezReader').style.display='none';$('#tahfeezListWrap').style.display='';renderTahfeez()};
+$('#tahDoneBack').onclick=()=>{$('#tahfeezDone').style.display='none';$('#tahfeezListWrap').style.display='';renderTahfeez()};
+$('#tahAgain').onclick=()=>{tahIdx=0;$('#tahfeezDone').style.display='none';$('#tahfeezReader').style.display='';renderTahAyah()};
+$('#tahPlay').onclick=playTahAyah;
+$('#tahRepeat').onclick=()=>{stopTahAudio();playTahAyah()};
+$('#tahPrev').onclick=()=>{if(tahIdx>0){tahIdx--;renderTahAyah()}};
+$('#tahNext').onclick=()=>{if(tahIdx<tahSurah.ayahs.length-1){tahIdx++;renderTahAyah()}else finishTahSurah()};

@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <header id="topbar">
@@ -47,6 +47,49 @@
     </div>
     <div class="card home-sec" id="goSalat"><span class="hs-ic">🕌</span><div><div class="hs-t">الصلوات الخمس</div><div class="hs-s">مواقيت اليوم وركعات كل صلاة وسننها</div></div></div>
     <div class="card home-sec" id="goQisas"><span class="hs-ic">📜</span><div><div class="hs-t">قصص الأنبياء</div><div class="hs-s">١٦ قصة من قصص الأنبياء والمرسلين</div></div></div>
+    <div class="card home-sec" id="goTahfeez"><span class="hs-ic">🌟</span><div><div class="hs-t">تحفيظ الأطفال</div><div class="hs-s">جزء عمّ آية آية مع التلاوة والنجوم</div></div></div>
+  </section>
+
+  <!-- تحفيظ الأطفال -->
+  <section class="view" id="view-tahfeez">
+    <div id="tahfeezListWrap">
+      <div class="card">
+        <div class="card-title">تحفيظ الأطفال — جزء عمّ</div>
+        <div class="tah-prog"><div class="tah-prog-bar" id="tahProgBar"></div></div>
+        <div class="tah-prog-txt" id="tahProgTxt"></div>
+        <div id="tahfeezList"></div>
+      </div>
+    </div>
+    <div id="tahfeezReader" style="display:none">
+      <div class="card tah-card">
+        <div class="reader-head">
+          <button class="btn ghost" id="tahBack">‹ السور</button>
+          <div class="reader-title" id="tahSurahName"></div>
+          <span class="tah-count" id="tahCount"></span>
+        </div>
+        <div class="tah-ayah" id="tahAyah"></div>
+        <div class="tah-controls">
+          <button class="btn tah-play" id="tahPlay">▶ استمع</button>
+          <button class="btn ghost" id="tahRepeat">🔁 كرر</button>
+        </div>
+        <div class="tah-controls">
+          <button class="btn ghost" id="tahPrev">‹ السابق</button>
+          <button class="btn" id="tahNext">التالي ›</button>
+        </div>
+        <div class="tah-dots" id="tahDots"></div>
+      </div>
+    </div>
+    <div id="tahfeezDone" style="display:none">
+      <div class="card tah-card tah-done">
+        <div class="tah-stars">⭐⭐⭐</div>
+        <div class="tah-done-t">ما شاء الله! أتممت السورة</div>
+        <div class="tah-done-s" id="tahDoneName"></div>
+        <div class="tah-controls">
+          <button class="btn" id="tahAgain">🔁 أعد السورة</button>
+          <button class="btn ghost" id="tahDoneBack">كل السور</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- القرآن -->
@@ -136,7 +179,7 @@
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>تطبيق نور الله: قرآن كريم كامل بالتفسير، مواقيت الصلاة، الصلوات الخمس، قصص الأنبياء، وأذكار الصباح والمساء — في مكان واحد.</p>
-      <p class="ver" id="verLine">الإصدار 1.1.0</p>
+      <p class="ver" id="verLine">الإصدار 1.2.0</p>
     </div>
   </section>
 
@@ -150,6 +193,6 @@
   <button class="nav-btn" data-view="more"><span class="nav-ic">⋯</span>المزيد</button>
 </nav>
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
