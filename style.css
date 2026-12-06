@@ -308,3 +308,29 @@ main{padding:14px 14px 20px;max-width:640px;margin:0 auto}
 .ah-num{color:var(--gold2);font-weight:700;font-size:15px;margin-bottom:8px}
 .ah-text{font-size:16px;line-height:2.1;color:var(--ink)}
 .ah-meta{margin-top:10px;color:var(--ink-dim);font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+
+/* ===== السبحة والختمة ===== */
+.dhikr-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.dhikr-chip{padding:7px 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.dhikr-chip.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;border-color:var(--gold);font-weight:700}
+.tsb-target-row{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-dim);margin-bottom:14px}
+.tsb-goal{padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;cursor:pointer}
+.tsb-goal.active{border-color:var(--gold);color:var(--gold2);font-weight:700}
+.tsb-counter{width:100%;aspect-ratio:1;max-width:280px;margin:0 auto 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle at 50% 35%,var(--card2),var(--card));cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tsb-counter:active{transform:scale(.97)}
+.tsb-count{font-size:56px;font-weight:700;color:var(--gold2);line-height:1}
+.tsb-dhikr{font-size:17px;color:var(--ink);font-weight:700}
+.tsb-hint{font-size:12px;color:var(--ink-dim)}
+.tsb-bar{height:8px;border-radius:6px;background:var(--card2);overflow:hidden}
+.tsb-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .2s}
+.tsb-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-dim);margin:8px 0 10px}
+.tsb-actions{display:flex;gap:8px}
+.kh-row{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.kh-row label{font-size:14px;color:var(--ink-dim)}
+.kh-row input{background:var(--card2);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font:inherit;font-size:15px}
+.kh-stats{display:flex;gap:8px;margin-top:14px}
+.kh-stat{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.kh-num{font-size:20px;font-weight:700;color:var(--gold2)}
+.kh-lbl{font-size:12px;color:var(--ink-dim);margin-top:3px}
+.kh-actions{display:flex;gap:8px;margin-top:12px}
+.btn-danger{background:none;border:1.5px solid #b04040;color:#e08080}

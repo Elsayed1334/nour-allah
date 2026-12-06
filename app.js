@@ -1,4 +1,4 @@
-/* نور الله — v1.4.0 */
+/* نور الله — v1.5.0 */
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const LS=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
@@ -594,6 +594,70 @@ $('#goZakat').onclick=()=>show('zakat');
 $('#goSupport').onclick=()=>show('support');
 $('#goManasik').onclick=()=>{show('manasik');loadManasik();};
 $('#goAhadith').onclick=()=>{show('ahadith');loadAhadith();};
+$('#goTasbih').onclick=()=>{show('tasbih');renderTasbih();};
+$('#goKhatma').onclick=()=>{show('khatma');renderKhatma();};
+
+// ===== السبحة =====
+const DHIKR_LIST=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','سبحان الله وبحمده','لا حول ولا قوة إلا بالله','اللهم صلِّ على محمد'];
+let tsb={dhikr:0,count:0,goal:100,total:0};
+try{const s=JSON.parse(localStorage.getItem('nour_tsb')||'null');if(s)tsb=s;}catch(e){}
+function saveTsb(){localStorage.setItem('nour_tsb',JSON.stringify(tsb));}
+function renderTasbih(){
+  const chips=$('#dhikrChips');chips.innerHTML='';
+  DHIKR_LIST.forEach((d,i)=>{
+    const b=document.createElement('button');
+    b.className='dhikr-chip'+(i===tsb.dhikr?' active':'');
+    b.textContent=d;
+    b.onclick=()=>{tsb.dhikr=i;tsb.count=0;saveTsb();renderTasbih();};
+    chips.appendChild(b);
+  });
+  $$('.tsb-goal').forEach(b=>b.classList.toggle('active',+b.dataset.g===tsb.goal));
+  $('#tsbCount').textContent=tsb.count;
+  $('#tsbDhikr').textContent=DHIKR_LIST[tsb.dhikr];
+  $('#tsbProgress').textContent=tsb.count+' / '+tsb.goal;
+  $('#tsbTotal').textContent=tsb.total>0?('مجموع تسبيحاتك: '+tsb.total):'';
+  $('#tsbFill').style.width=Math.min(100,tsb.count/tsb.goal*100)+'%';
+}
+$$('.tsb-goal').forEach(b=>b.onclick=()=>{tsb.goal=+b.dataset.g;saveTsb();renderTasbih();});
+function tsbTapGo(){
+  tsb.count++;tsb.total++;
+  if(tsb.count===tsb.goal){if(navigator.vibrate)navigator.vibrate([120,60,120]);}
+  else if(navigator.vibrate)navigator.vibrate(10);
+  saveTsb();renderTasbih();
+}
+$('#tsbTap').addEventListener('click',tsbTapGo);
+$('#tsbTap').addEventListener('touchend',e=>{e.preventDefault();tsbTapGo();});
+$('#tsbReset').onclick=()=>{tsb.count=0;saveTsb();renderTasbih();};
+
+// ===== الختمة =====
+let khatma=null;
+try{khatma=JSON.parse(localStorage.getItem('nour_khatma')||'null');}catch(e){}
+function saveKhatma(){localStorage.setItem('nour_khatma',JSON.stringify(khatma));}
+function renderKhatma(){
+  if(!khatma){$('#khResult').style.display='none';return;}
+  const page=Math.min(604,Math.max(1,khatma.page));
+  $('#khPage').value=page;$('#khDays').value=khatma.days;
+  const pct=Math.round(page/604*100);
+  $('#khPct').textContent=pct+'%';
+  $('#khJuz').textContent=Math.ceil(page/604*30);
+  const remain=Math.max(0,604-page);
+  $('#khDaily').textContent=page>=604?'تمت الختمة 🎉':Math.ceil(remain/khatma.days);
+  $('#khFill').style.width=pct+'%';
+  $('#khResult').style.display='';
+}
+$('#khSave').onclick=()=>{
+  const p=+$('#khPage').value||1, d=+$('#khDays').value||30;
+  khatma={page:Math.min(604,Math.max(1,p)),days:Math.max(1,d)};
+  saveKhatma();renderKhatma();
+};
+$('#khPlus1').onclick=()=>{if(!khatma)return;khatma.page=Math.min(604,khatma.page+1);saveKhatma();renderKhatma();};
+$('#khPlusJuz').onclick=()=>{
+  if(!khatma)return;
+  const curJuz=Math.min(30,Math.max(1,Math.ceil(khatma.page/604*30)));
+  khatma.page=curJuz>=30?604:Math.round(curJuz*604/30)+1;
+  saveKhatma();renderKhatma();
+};
+$('#khRestart').onclick=()=>{khatma={page:1,days:khatma?khatma.days:30};saveKhatma();renderKhatma();};
 
 // ===== المناسك =====
 let manasikData=null, mkTab='umrah';

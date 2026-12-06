@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <header id="topbar">
@@ -53,6 +53,8 @@
     <div class="card home-sec" id="goZakat"><span class="hs-ic">💰</span><div><div class="hs-t">حساب الزكاة</div><div class="hs-s">زكاة المال والذهب والفضة وعروض التجارة</div></div></div>
     <div class="card home-sec" id="goManasik"><span class="hs-ic">🕋</span><div><div class="hs-t">مناسك الحج والعمرة</div><div class="hs-s">خطوة خطوة مع الأدعية — العمرة والحج كاملة</div></div></div>
     <div class="card home-sec" id="goAhadith"><span class="hs-ic">📕</span><div><div class="hs-t">أحاديث نبوية</div><div class="hs-s">الأربعون النووية كاملة بالرواة والمصادر</div></div></div>
+    <div class="card home-sec" id="goTasbih"><span class="hs-ic">📿</span><div><div class="hs-t">السبحة الإلكترونية</div><div class="hs-s">تسبيح واستغفار بعدّاد وأهداف محفوظة</div></div></div>
+    <div class="card home-sec" id="goKhatma"><span class="hs-ic">📗</span><div><div class="hs-t">ختمة القرآن</div><div class="hs-s">تتبع وردك اليومي وخطة الختم</div></div></div>
     <div class="card home-sec" id="goSupport"><span class="hs-ic">⭐</span><div><div class="hs-t">دعم البرنامج</div><div class="hs-s">ساهم في تطوير نور الله ونشره</div></div></div>
   </section>
 
@@ -185,7 +187,7 @@
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>تطبيق نور الله: قرآن كريم كامل بالتفسير، مواقيت الصلاة، الصلوات الخمس، قصص الأنبياء، وأذكار الصباح والمساء — في مكان واحد.</p>
-      <p class="ver" id="verLine">الإصدار 1.4.0</p>
+      <p class="ver" id="verLine">الإصدار 1.5.0</p>
     </div>
   </section>
 
@@ -273,6 +275,54 @@
     </div>
   </section>
 
+  <!-- السبحة -->
+  <section class="view" id="view-tasbih">
+    <div class="card">
+      <div class="card-title">السبحة الإلكترونية</div>
+      <div class="dhikr-chips" id="dhikrChips"></div>
+      <div class="tsb-target-row">
+        <span>الهدف:</span>
+        <button class="tsb-goal" data-g="33">٣٣</button>
+        <button class="tsb-goal active" data-g="100">١٠٠</button>
+        <button class="tsb-goal" data-g="1000">١٠٠٠</button>
+      </div>
+      <button class="tsb-counter" id="tsbTap">
+        <span class="tsb-count" id="tsbCount">0</span>
+        <span class="tsb-dhikr" id="tsbDhikr">سبحان الله</span>
+        <span class="tsb-hint">اضغط للتسبيح</span>
+      </button>
+      <div class="tsb-bar"><div class="tsb-fill" id="tsbFill"></div></div>
+      <div class="tsb-meta"><span id="tsbProgress">0 / 100</span><span id="tsbTotal"></span></div>
+      <div class="tsb-actions">
+        <button class="btn" id="tsbReset" style="flex:1">تصفير العدّاد</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- الختمة -->
+  <section class="view" id="view-khatma">
+    <div class="card">
+      <div class="card-title">ختمة القرآن الكريم</div>
+      <p class="src-list">المصحف ٦٠٤ صفحات (٣٠ جزءًا). حدّد مكانك الحالي وعدد الأيام، وسيحسب لك وردك اليومي.</p>
+      <div class="kh-row"><label>وصلت للصفحة رقم</label><input type="number" inputmode="numeric" id="khPage" min="1" max="604" placeholder="1 - 604"></div>
+      <div class="kh-row"><label>أريد الختم خلال (أيام)</label><input type="number" inputmode="numeric" id="khDays" min="1" max="365" placeholder="مثال: 30"></div>
+      <button class="btn" id="khSave" style="width:100%;margin-top:6px">حفظ الخطة</button>
+      <div id="khResult" style="display:none">
+        <div class="kh-stats">
+          <div class="kh-stat"><div class="kh-num" id="khPct">0%</div><div class="kh-lbl">أنجزت</div></div>
+          <div class="kh-stat"><div class="kh-num" id="khJuz">-</div><div class="kh-lbl">الجزء الحالي</div></div>
+          <div class="kh-stat"><div class="kh-num" id="khDaily">-</div><div class="kh-lbl">صفحة يوميًا</div></div>
+        </div>
+        <div class="tsb-bar" style="margin-top:10px"><div class="tsb-fill" id="khFill"></div></div>
+        <div class="kh-actions">
+          <button class="btn" id="khPlus1" style="flex:1">+ صفحة</button>
+          <button class="btn" id="khPlusJuz" style="flex:1">أنهيت جزءًا كاملًا</button>
+        </div>
+        <button class="btn btn-danger" id="khRestart" style="width:100%;margin-top:8px">ختمة جديدة من البداية</button>
+      </div>
+    </div>
+  </section>
+
   <!-- دعم البرنامج -->
   <section class="view" id="view-support">
     <div class="card">
@@ -299,6 +349,6 @@
   <button class="nav-btn" data-view="more"><span class="nav-ic">⋯</span>المزيد</button>
 </nav>
 
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

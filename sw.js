@@ -1,6 +1,6 @@
-const CACHE='nour-v14';
+const CACHE='nour-v15';
 const SHELL=[
-  './','./index.html','./style.css?v=13','./app.js?v=13','./manifest.json',
+  './','./index.html','./style.css?v=14','./app.js?v=14','./manifest.json',
   './img/icon-192.png','./img/icon-512.png',
   './fonts/amiri-quran.woff2','./fonts/cairo-400.woff2','./fonts/cairo-700.woff2',
   './data/index.json','./data/platforms.json',
