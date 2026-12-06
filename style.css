@@ -334,3 +334,22 @@ main{padding:14px 14px 20px;max-width:640px;margin:0 auto}
 .kh-lbl{font-size:12px;color:var(--ink-dim);margin-top:3px}
 .kh-actions{display:flex;gap:8px;margin-top:12px}
 .btn-danger{background:none;border:1.5px solid #b04040;color:#e08080}
+
+/* ===== العبارات وعاداتي ===== */
+.phrase-card{background:var(--card2);border:1.5px solid var(--gold);border-radius:16px;padding:16px 14px;margin-bottom:10px;text-align:center;position:relative}
+.phrase-card::before{content:"❁";position:absolute;top:6px;right:10px;color:var(--gold);opacity:.5;font-size:12px}
+.phrase-card::after{content:"❁";position:absolute;bottom:6px;left:10px;color:var(--gold);opacity:.5;font-size:12px}
+.phrase-text{font-size:16px;line-height:2;color:var(--gold2);margin:4px 0 10px}
+.phrase-actions{display:flex;gap:8px;justify-content:center}
+.phrase-btn{padding:6px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.phrase-btn:active{opacity:.7}
+.habit-row{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.habit-row:last-of-type{border-bottom:none}
+.habit-check{min-width:34px;height:34px;border-radius:10px;border:2px solid var(--gold);background:var(--card2);color:var(--gold2);font-size:17px;font-weight:700;cursor:pointer}
+.habit-row.done .habit-check{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206}
+.habit-name{flex:1;font-size:14px;color:var(--ink)}
+.habit-row.done .habit-name{color:var(--ink-dim);text-decoration:line-through}
+.habit-streak{font-size:12px;color:var(--gold2);min-width:40px;text-align:center}
+.habit-del{background:none;border:none;color:var(--ink-dim);font-size:14px;cursor:pointer;padding:6px}
+.habit-add{display:flex;gap:8px;margin-top:12px}
+.habit-add input{flex:1;background:var(--card2);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font:inherit;font-size:14px}

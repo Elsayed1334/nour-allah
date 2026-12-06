@@ -1,4 +1,4 @@
-/* نور الله — v1.5.0 */
+/* نور الله — v1.6.0 */
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const LS=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
@@ -596,6 +596,72 @@ $('#goManasik').onclick=()=>{show('manasik');loadManasik();};
 $('#goAhadith').onclick=()=>{show('ahadith');loadAhadith();};
 $('#goTasbih').onclick=()=>{show('tasbih');renderTasbih();};
 $('#goKhatma').onclick=()=>{show('khatma');renderKhatma();};
+$('#goPhrases').onclick=()=>{show('phrases');loadPhrases();};
+$('#goHabits').onclick=()=>{show('habits');renderHabits();};
+
+// ===== العبارات =====
+let phrasesData=null, phraseCat=0;
+async function loadPhrases(){
+  if(!phrasesData) phrasesData=await (await fetch('data/phrases.json')).json();
+  renderPhrases();
+}
+function renderPhrases(){
+  const chips=$('#phraseChips');chips.innerHTML='';
+  phrasesData.cats.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className='dhikr-chip'+(i===phraseCat?' active':'');
+    b.textContent=c.name;
+    b.onclick=()=>{phraseCat=i;renderPhrases();};
+    chips.appendChild(b);
+  });
+  const box=$('#phraseList');box.innerHTML='';
+  phrasesData.cats[phraseCat].items.forEach(t=>{
+    const el=document.createElement('div');el.className='phrase-card';
+    el.innerHTML='<p class="phrase-text">'+t+'</p><div class="phrase-actions"><button class="phrase-btn ph-copy">نسخ</button><button class="phrase-btn ph-share">مشاركة</button></div>';
+    el.querySelector('.ph-copy').onclick=async ev=>{
+      try{await navigator.clipboard.writeText(t);ev.target.textContent='تم النسخ ✓';setTimeout(()=>ev.target.textContent='نسخ',1500);}catch(e){}
+    };
+    el.querySelector('.ph-share').onclick=()=>{
+      if(navigator.share){navigator.share({text:t+'\n\n— من تطبيق نور الله'}).catch(()=>{});}
+      else{navigator.clipboard&&navigator.clipboard.writeText(t);}
+    };
+    box.appendChild(el);
+  });
+}
+
+// ===== عاداتي =====
+const DEFAULT_HABITS=['الصلوات الخمس في وقتها','ورد القرآن اليومي','أذكار الصباح','أذكار المساء','الصلاة على النبي ﷺ','صدقة اليوم'];
+let habits=null;
+try{habits=JSON.parse(localStorage.getItem('nour_habits')||'null');}catch(e){}
+if(!habits||!Array.isArray(habits.list)) habits={list:DEFAULT_HABITS.map(n=>({name:n,days:{}}))};
+function saveHabits(){localStorage.setItem('nour_habits',JSON.stringify(habits));}
+function dayKey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function habitStreak(hb){
+  let s=0;const d=new Date();
+  if(!hb.days[dayKey(d)]) d.setDate(d.getDate()-1);
+  while(hb.days[dayKey(d)]){s++;d.setDate(d.getDate()-1);}
+  return s;
+}
+function renderHabits(){
+  const box=$('#habitList');box.innerHTML='';
+  const today=dayKey(new Date());
+  habits.list.forEach((hb,i)=>{
+    const done=!!hb.days[today], st=habitStreak(hb);
+    const el=document.createElement('div');el.className='habit-row'+(done?' done':'');
+    el.innerHTML='<button class="habit-check">'+(done?'✓':'')+'</button><div class="habit-name">'+hb.name+'</div><div class="habit-streak">'+(st>0?('🔥 '+st):'')+'</div><button class="habit-del">✕</button>';
+    el.querySelector('.habit-check').onclick=()=>{if(hb.days[today])delete hb.days[today];else hb.days[today]=1;saveHabits();renderHabits();};
+    el.querySelector('.habit-del').onclick=()=>{habits.list.splice(i,1);saveHabits();renderHabits();};
+    box.appendChild(el);
+  });
+}
+function addHabit(){
+  const inp=$('#habitNew'), n=inp.value.trim();
+  if(!n)return;
+  habits.list.push({name:n,days:{}});inp.value='';
+  saveHabits();renderHabits();
+}
+$('#habitAddBtn').onclick=addHabit;
+$('#habitNew').addEventListener('keydown',e=>{if(e.key==='Enter')addHabit();});
 
 // ===== السبحة =====
 const DHIKR_LIST=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','سبحان الله وبحمده','لا حول ولا قوة إلا بالله','اللهم صلِّ على محمد'];

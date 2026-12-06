@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <header id="topbar">
@@ -55,6 +55,8 @@
     <div class="card home-sec" id="goAhadith"><span class="hs-ic">📕</span><div><div class="hs-t">أحاديث نبوية</div><div class="hs-s">الأربعون النووية كاملة بالرواة والمصادر</div></div></div>
     <div class="card home-sec" id="goTasbih"><span class="hs-ic">📿</span><div><div class="hs-t">السبحة الإلكترونية</div><div class="hs-s">تسبيح واستغفار بعدّاد وأهداف محفوظة</div></div></div>
     <div class="card home-sec" id="goKhatma"><span class="hs-ic">📗</span><div><div class="hs-t">ختمة القرآن</div><div class="hs-s">تتبع وردك اليومي وخطة الختم</div></div></div>
+    <div class="card home-sec" id="goPhrases"><span class="hs-ic">🌸</span><div><div class="hs-t">عبارات وبطاقات</div><div class="hs-s">عبارات صباحية ومسائية وتهاني جاهزة للمشاركة</div></div></div>
+    <div class="card home-sec" id="goHabits"><span class="hs-ic">✅</span><div><div class="hs-t">عاداتي</div><div class="hs-s">متابعة عباداتك اليومية وسلسلة التزامك</div></div></div>
     <div class="card home-sec" id="goSupport"><span class="hs-ic">⭐</span><div><div class="hs-t">دعم البرنامج</div><div class="hs-s">ساهم في تطوير نور الله ونشره</div></div></div>
   </section>
 
@@ -187,7 +189,7 @@
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>تطبيق نور الله: قرآن كريم كامل بالتفسير، مواقيت الصلاة، الصلوات الخمس، قصص الأنبياء، وأذكار الصباح والمساء — في مكان واحد.</p>
-      <p class="ver" id="verLine">الإصدار 1.5.0</p>
+      <p class="ver" id="verLine">الإصدار 1.6.0</p>
     </div>
   </section>
 
@@ -323,6 +325,28 @@
     </div>
   </section>
 
+  <!-- العبارات -->
+  <section class="view" id="view-phrases">
+    <div class="card">
+      <div class="card-title">عبارات وبطاقات جاهزة</div>
+      <div class="dhikr-chips" id="phraseChips"></div>
+      <div id="phraseList"></div>
+    </div>
+  </section>
+
+  <!-- عاداتي -->
+  <section class="view" id="view-habits">
+    <div class="card">
+      <div class="card-title">عاداتي اليومية</div>
+      <p class="src-list">علّم على ما أنجزته اليوم. السلسلة تحسب أيام التزامك المتتالية.</p>
+      <div id="habitList"></div>
+      <div class="habit-add">
+        <input type="text" id="habitNew" placeholder="أضف عادة جديدة...">
+        <button class="btn" id="habitAddBtn">إضافة</button>
+      </div>
+    </div>
+  </section>
+
   <!-- دعم البرنامج -->
   <section class="view" id="view-support">
     <div class="card">
@@ -349,6 +373,6 @@
   <button class="nav-btn" data-view="more"><span class="nav-ic">⋯</span>المزيد</button>
 </nav>
 
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>
