@@ -1,4 +1,4 @@
-/* نور الله — v1.0.0 */
+/* نور الله — v1.3.0 */
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const LS=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
@@ -13,6 +13,8 @@ function show(v){
   if(v==='salat')renderSalat();
   if(v==='qisas')renderQisas();
   if(v==='tahfeez')renderTahfeez();
+  if(v==='qibla')renderQibla();
+  if(v==='adhan')renderAdhan();
   window.scrollTo(0,0);
 }
 $$('.nav-btn').forEach(b=>b.onclick=()=>show(b.dataset.view));
@@ -392,6 +394,129 @@ buildPlatforms();
 ayahOfDay();
 showContinue();
 loadTimes(false);
+
+/* ---------- القبلة ---------- */
+const KAABA={lat:21.422477,lon:39.825183};
+let qiblaBearing=null,qiblaListening=false;
+function qiblaCalc(lat1,lon1){
+  const la1=lat1*Math.PI/180,la2=KAABA.lat*Math.PI/180,dL=(KAABA.lon-lon1)*Math.PI/180;
+  const y=Math.sin(dL),x=Math.cos(la1)*Math.tan(la2)-Math.sin(la1)*Math.cos(dL);
+  return (Math.atan2(y,x)*180/Math.PI+360)%360;
+}
+function renderQibla(){
+  const loc=LS('nour_loc')||DEFAULT_LOC;
+  qiblaBearing=qiblaCalc(loc.lat,loc.lon);
+  $('#qiblaDeg').textContent='زاوية القبلة من الشمال: '+arNum(Math.round(qiblaBearing))+'° باتجاه عقارب الساعة';
+  $('#qiblaMsg').textContent='المكان: '+loc.label;
+  $('#qiblaArrow').style.transform='rotate('+qiblaBearing+'deg)';
+}
+function qiblaHead(e){
+  let h=null;
+  if(e.webkitCompassHeading!==undefined)h=e.webkitCompassHeading;
+  else if(e.alpha!==null)h=360-e.alpha;
+  if(h===null)return;
+  $('#qiblaDial').style.transform='rotate('+(-h)+'deg)';
+  $('#qiblaMsg').textContent='بوصلة حية — وجّه الموبايل حتى يصبح السهم لأعلى';
+}
+$('#qiblaStart').onclick=async()=>{
+  if(qiblaListening)return;
+  try{
+    if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){
+      const p=await DeviceOrientationEvent.requestPermission();
+      if(p!=='granted'){$('#qiblaMsg').textContent='لم يُسمح بالوصول للمستشعر — استخدم الزاوية المكتوبة';return;}
+    }
+  }catch(e){}
+  window.addEventListener('deviceorientationabsolute',qiblaHead,true);
+  window.addEventListener('deviceorientation',qiblaHead,true);
+  qiblaListening=true;
+  $('#qiblaStart').textContent='البوصلة تعمل ✓';
+  setTimeout(()=>{if(!qiblaListening)return;$('#qiblaMsg').textContent='إن لم تتحرك البوصلة فجهازك بلا مستشعر — استخدم الزاوية المكتوبة'},3000);
+};
+
+/* ---------- المؤذن ---------- */
+const MUADHINS=[
+ {id:'mulla',name:'الشيخ علي أحمد ملا',desc:'مؤذن المسجد الحرام — أذان الفجر',file:'audio/adhan-mulla.mp3'},
+ {id:'esam',name:'الشيخ عصام علي خان',desc:'مؤذن المسجد الحرام — أذان الظهر',file:'audio/adhan-esam.mp3'},
+ {id:'kurdi',name:'أحمد الكردي',desc:'بمقام كرد',file:'audio/adhan-kurdi.mp3'},
+ {id:'haddad',name:'أحمد الحداد',desc:'مؤذن — مقام البيات',file:'audio/adhan-haddad.mp3'}
+];
+let adhanAudio=null,playingId=null;
+function renderAdhan(){
+  const sel=LS('nour_adhan_voice')||'mulla';
+  $('#adhanList').innerHTML=MUADHINS.map(m=>
+    '<div class="mu-row'+(m.id===sel?' sel':'')+'" data-id="'+m.id+'">'+
+      '<div class="mu-info"><div class="mu-name">'+m.name+'</div><div class="mu-desc">'+m.desc+'</div></div>'+
+      '<button class="btn ghost mu-play" data-id="'+m.id+'">'+(playingId===m.id?'⏹ إيقاف':'▶ استماع')+'</button>'+
+      '<button class="btn ghost mu-pick" data-id="'+m.id+'">'+(m.id===sel?'✓ المختار':'اختيار')+'</button>'+
+    '</div>').join('');
+  $$('#adhanList .mu-play').forEach(b=>b.onclick=e=>{e.stopPropagation();playAdhan(b.dataset.id);});
+  $$('#adhanList .mu-pick').forEach(b=>b.onclick=e=>{e.stopPropagation();LS('nour_adhan_voice',b.dataset.id);renderAdhan();});
+  const al=LS('nour_adhan_alert')===true;
+  $('#adhanAlert').checked=al;
+}
+function playAdhan(id){
+  if(playingId===id){stopAdhan();renderAdhan();return;}
+  stopAdhan();
+  const m=MUADHINS.find(x=>x.id===id);
+  adhanAudio=new Audio(m.file);
+  adhanAudio.play().catch(()=>{});
+  adhanAudio.onended=()=>{playingId=null;if(currentView==='adhan')renderAdhan();};
+  playingId=id;
+  if(currentView==='adhan')renderAdhan();
+}
+function stopAdhan(){if(adhanAudio){adhanAudio.pause();adhanAudio.currentTime=0;adhanAudio=null;}playingId=null;}
+$('#adhanAlert').onchange=e=>{LS('nour_adhan_alert',e.target.checked);};
+let lastAdhanKey='';
+function checkAdhanAlert(){
+  if(LS('nour_adhan_alert')!==true||!timings)return;
+  const now=new Date();
+  for(const [k] of PRAYERS){
+    if(k==='Sunrise')continue;
+    const d=toDate(timings[k]);
+    const diff=now-d;
+    const key=k+'_'+d.toDateString();
+    if(diff>=0&&diff<60000&&lastAdhanKey!==key){
+      lastAdhanKey=key;
+      playAdhan(LS('nour_adhan_voice')||'mulla');
+      if(navigator.vibrate)navigator.vibrate([200,100,200]);
+      break;
+    }
+  }
+}
+setInterval(checkAdhanAlert,15000);
+
+/* ---------- الزكاة ---------- */
+function numVal(id){const v=parseFloat(($('#'+id).value||'').replace(/[٠-٩]/g,d=>AR_D.indexOf(d)));return isNaN(v)?0:v;}
+$('#zkCalc').onclick=()=>{
+  const cash=numVal('zkCash'),gold=numVal('zkGold'),silver=numVal('zkSilver'),trade=numVal('zkTrade'),debt=numVal('zkDebt'),gp=numVal('zkGoldPrice');
+  if(gp<=0){$('#zkResult').style.display='';$('#zkVerdict').textContent='أدخل سعر جرام الذهب اليوم لحساب النصاب';$('#zkTotal').textContent='';$('#zkNisab').textContent='';$('#zkAmount').textContent='';return;}
+  const sp=numVal('zkSilverPrice');const goldVal=gold*gp,silverVal=silver*sp,total=cash+goldVal+silverVal+trade-debt;
+  const nisab=85*gp;
+  const fmt=n=>arNum(Math.round(n).toLocaleString('en-US'))+' ريال';
+  $('#zkResult').style.display='';
+  $('#zkTotal').textContent='إجمالي المال الزكوي (بعد خصم الديون): '+fmt(Math.max(total,0));
+  $('#zkNisab').textContent='النصاب (٨٥ جرام ذهب × '+arNum(gp)+'): '+fmt(nisab);
+  if(total>=nisab){
+    $('#zkVerdict').textContent='بلغ مالك النصاب ✓ — تجب الزكاة إذا حال عليه الحول';
+    $('#zkAmount').textContent='الزكاة المستحقة: '+fmt(total*0.025);
+  }else{
+    $('#zkVerdict').textContent='لم يبلغ مالك النصاب — لا زكاة عليك';
+    $('#zkAmount').textContent='';
+  }
+};
+
+/* ---------- دعم البرنامج ---------- */
+$('#supportShare').onclick=async()=>{
+  const data={title:'نور الله',text:'تطبيق نور الله: قرآن كريم كامل بالتفسير، مواقيت الصلاة، أذكار، قصص أنبياء، تحفيظ أطفال، قبلة وزكاة — مجاني بالكامل',url:'https://elsayed1334.github.io/nour-allah/'};
+  try{
+    if(navigator.share){await navigator.share(data);$('#supportMsg').textContent='جزاك الله خيرًا على النشر';}
+    else{
+      await navigator.clipboard.writeText(data.text+' '+data.url);
+      $('#supportMsg').textContent='تم نسخ الرسالة — الصقها في أي مكان وانشرها';
+    }
+  }catch(e){}
+};
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 
 /* ---------- تحفيظ الأطفال ---------- */
@@ -463,6 +588,10 @@ function finishTahSurah(){
 }
 
 $('#goTahfeez').onclick=()=>show('tahfeez');
+$('#goQibla').onclick=()=>show('qibla');
+$('#goAdhan').onclick=()=>show('adhan');
+$('#goZakat').onclick=()=>show('zakat');
+$('#goSupport').onclick=()=>show('support');
 $('#tahBack').onclick=()=>{stopTahAudio();$('#tahfeezReader').style.display='none';$('#tahfeezListWrap').style.display='';renderTahfeez()};
 $('#tahDoneBack').onclick=()=>{$('#tahfeezDone').style.display='none';$('#tahfeezListWrap').style.display='';renderTahfeez()};
 $('#tahAgain').onclick=()=>{tahIdx=0;$('#tahfeezDone').style.display='none';$('#tahfeezReader').style.display='';renderTahAyah()};

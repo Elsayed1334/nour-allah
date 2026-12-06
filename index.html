@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <header id="topbar">
@@ -48,6 +48,10 @@
     <div class="card home-sec" id="goSalat"><span class="hs-ic">🕌</span><div><div class="hs-t">الصلوات الخمس</div><div class="hs-s">مواقيت اليوم وركعات كل صلاة وسننها</div></div></div>
     <div class="card home-sec" id="goQisas"><span class="hs-ic">📜</span><div><div class="hs-t">قصص الأنبياء</div><div class="hs-s">١٦ قصة من قصص الأنبياء والمرسلين</div></div></div>
     <div class="card home-sec" id="goTahfeez"><span class="hs-ic">🌟</span><div><div class="hs-t">تحفيظ الأطفال</div><div class="hs-s">جزء عمّ آية آية مع التلاوة والنجوم</div></div></div>
+    <div class="card home-sec" id="goQibla"><span class="hs-ic">🧭</span><div><div class="hs-t">اتجاه القبلة</div><div class="hs-s">بوصلة القبلة حسب موقعك</div></div></div>
+    <div class="card home-sec" id="goAdhan"><span class="hs-ic">📢</span><div><div class="hs-t">المؤذن</div><div class="hs-s">الأذان بأصوات كبار المؤذنين + تنبيه وقت الصلاة</div></div></div>
+    <div class="card home-sec" id="goZakat"><span class="hs-ic">💰</span><div><div class="hs-t">حساب الزكاة</div><div class="hs-s">زكاة المال والذهب والفضة وعروض التجارة</div></div></div>
+    <div class="card home-sec" id="goSupport"><span class="hs-ic">⭐</span><div><div class="hs-t">دعم البرنامج</div><div class="hs-s">ساهم في تطوير نور الله ونشره</div></div></div>
   </section>
 
   <!-- تحفيظ الأطفال -->
@@ -179,7 +183,78 @@
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>تطبيق نور الله: قرآن كريم كامل بالتفسير، مواقيت الصلاة، الصلوات الخمس، قصص الأنبياء، وأذكار الصباح والمساء — في مكان واحد.</p>
-      <p class="ver" id="verLine">الإصدار 1.2.0</p>
+      <p class="ver" id="verLine">الإصدار 1.3.0</p>
+    </div>
+  </section>
+
+  <!-- القبلة -->
+  <section class="view" id="view-qibla">
+    <div class="card qibla-card">
+      <div class="card-title">اتجاه القبلة</div>
+      <div class="qibla-dial-wrap">
+        <div class="qibla-dial" id="qiblaDial">
+          <div class="qibla-kaaba">🕋</div>
+          <div class="qibla-arrow" id="qiblaArrow"></div>
+          <div class="qibla-n">N</div>
+        </div>
+      </div>
+      <div class="qibla-deg" id="qiblaDeg"></div>
+      <div class="qibla-msg" id="qiblaMsg"></div>
+      <button class="btn" id="qiblaStart">تشغيل البوصلة</button>
+      <p class="src-list" style="margin-top:10px">حسب موقعك المحفوظ في تبويب المواقيت. بدون مستشعر البوصلة: وجّه أعلى الموبايل للشمال وسيكون اتجاه القبلة عند السهم.</p>
+    </div>
+  </section>
+
+  <!-- المؤذن -->
+  <section class="view" id="view-adhan">
+    <div class="card">
+      <div class="card-title">المؤذن — استمع للأذان</div>
+      <div id="adhanList"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">تنبيه وقت الصلاة</div>
+      <div class="adhan-toggle-row">
+        <label class="switch"><input type="checkbox" id="adhanAlert"><span class="slider"></span></label>
+        <div>شغّل الأذان وقت كل صلاة <span class="hs-s">(طالما التطبيق مفتوح، بصوت المؤذن المختار)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الزكاة -->
+  <section class="view" id="view-zakat">
+    <div class="card">
+      <div class="card-title">حساب زكاة المال</div>
+      <div class="zk-row"><label>نقد وأرصدة بنكية (ريال)</label><input type="number" inputmode="decimal" id="zkCash" placeholder="0"></div>
+      <div class="zk-row"><label>ذهب (جرام)</label><input type="number" inputmode="decimal" id="zkGold" placeholder="0"></div>
+      <div class="zk-row"><label>فضة (جرام)</label><input type="number" inputmode="decimal" id="zkSilver" placeholder="0"></div>
+      <div class="zk-row"><label>قيمة عروض تجارة / بضاعة (ريال)</label><input type="number" inputmode="decimal" id="zkTrade" placeholder="0"></div>
+      <div class="zk-row"><label>ديون مستحقة عليك تُخصم (ريال)</label><input type="number" inputmode="decimal" id="zkDebt" placeholder="0"></div>
+      <div class="zk-row"><label>سعر جرام الذهب اليوم (ريال) — لحساب النصاب وقيمة الذهب</label><input type="number" inputmode="decimal" id="zkGoldPrice" placeholder="مثال: ٣٨٠"></div>
+      <div class="zk-row"><label>سعر جرام الفضة اليوم (ريال) — إن كان عندك فضة</label><input type="number" inputmode="decimal" id="zkSilverPrice" placeholder="مثال: ٥"></div>
+      <button class="btn" id="zkCalc" style="width:100%;margin-top:6px">احسب الزكاة</button>
+      <div id="zkResult" style="display:none">
+        <div class="zk-line" id="zkTotal"></div>
+        <div class="zk-line" id="zkNisab"></div>
+        <div class="zk-verdict" id="zkVerdict"></div>
+        <div class="zk-amount" id="zkAmount"></div>
+        <p class="src-list" style="margin-top:8px">النصاب: ما يعادل ٨٥ جرامًا من الذهب، والمقدار: ربع العشر (٢٫٥٪) بعد حولان الحول. الذهب: ٢٫٥٪ من قيمته، والفضة نصابها ٥٩٥ جرامًا. استشر أهل العلم في التفاصيل.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- دعم البرنامج -->
+  <section class="view" id="view-support">
+    <div class="card">
+      <div class="card-title">دعم برنامج نور الله</div>
+      <p class="support-p">نور الله برنامج مجاني بالكامل، بلا إعلانات ولا اشتراكات، هدفه نشر القرآن والسنة ومحتوى قناة نور الله. تطويره مستمر بإذن الله.</p>
+      <p class="support-p">القادرون على دعم تطوير البرنامج ونشره يمكنهم المساهمة بـ:</p>
+      <div class="support-ways">
+        <div class="support-way">١) مشاركة التطبيق مع أهلك وأصدقائك — الدال على الخير كفاعله</div>
+        <div class="support-way">٢) متابعة منصات نور الله ومشاركة محتواها</div>
+        <div class="support-way">٣) الدعاء للقائمين عليه</div>
+      </div>
+      <button class="btn" id="supportShare" style="width:100%">مشاركة التطبيق</button>
+      <div class="sr-more" id="supportMsg" style="margin-top:8px"></div>
     </div>
   </section>
 
@@ -193,6 +268,6 @@
   <button class="nav-btn" data-view="more"><span class="nav-ic">⋯</span>المزيد</button>
 </nav>
 
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
