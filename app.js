@@ -630,7 +630,7 @@ function renderPhrases(){
 }
 
 // ===== عاداتي =====
-const DEFAULT_HABITS=['الصلوات الخمس في وقتها','ورد القرآن اليومي','أذكار الصباح','أذكار المساء','الصلاة على النبي ﷺ','صدقة اليوم'];
+const DEFAULT_HABITS=['الصلوات الخمس في وقتها','ورد القرآن اليومي','أذكار الصباح','أذكار المساء','الصلاة على النبي','صدقة اليوم'];
 let habits=null;
 try{habits=JSON.parse(localStorage.getItem('nour_habits')||'null');}catch(e){}
 if(!habits||!Array.isArray(habits.list)) habits={list:DEFAULT_HABITS.map(n=>({name:n,days:{}}))};
