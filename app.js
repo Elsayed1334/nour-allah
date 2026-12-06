@@ -1,4 +1,4 @@
-/* نور الله — v1.6.0 */
+/* نور الله — v1.7.0 */
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const LS=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
@@ -596,6 +596,9 @@ $('#goManasik').onclick=()=>{show('manasik');loadManasik();};
 $('#goAhadith').onclick=()=>{show('ahadith');loadAhadith();};
 $('#goTasbih').onclick=()=>{show('tasbih');renderTasbih();};
 $('#goKhatma').onclick=()=>{show('khatma');renderKhatma();};
+$$('.bank-cp').forEach(b=>b.onclick=async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='تم ✓';setTimeout(()=>b.textContent='نسخ',1600);}catch(e){}
+});
 $('#goPhrases').onclick=()=>{show('phrases');loadPhrases();};
 $('#goHabits').onclick=()=>{show('habits');renderHabits();};
 

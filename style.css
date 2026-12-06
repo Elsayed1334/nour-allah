@@ -353,3 +353,11 @@ main{padding:14px 14px 20px;max-width:640px;margin:0 auto}
 .habit-del{background:none;border:none;color:var(--ink-dim);font-size:14px;cursor:pointer;padding:6px}
 .habit-add{display:flex;gap:8px;margin-top:12px}
 .habit-add input{flex:1;background:var(--card2);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font:inherit;font-size:14px}
+
+/* ===== الدعم المالي ===== */
+.bank-card{background:var(--card2);border:1.5px solid var(--gold);border-radius:14px;padding:8px 12px;margin-top:8px}
+.bank-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.bank-row:last-child{border-bottom:none}
+.bank-lbl{font-size:12px;color:var(--ink-dim)}
+.bank-val{font-size:15px;font-weight:700;color:var(--gold2);letter-spacing:.4px}
+.bank-cp{padding:6px 16px !important;width:auto !important;font-size:13px}
