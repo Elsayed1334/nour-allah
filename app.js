@@ -12,6 +12,7 @@ function show(v){
   $$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
   if(v==='salat')renderSalat();
   if(v==='qisas')renderQisas();
+  if(v==='tahfeez')renderTahfeez();
   window.scrollTo(0,0);
 }
 $$('.nav-btn').forEach(b=>b.onclick=()=>show(b.dataset.view));
