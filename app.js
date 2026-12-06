@@ -1,4 +1,4 @@
-/* نور الله — v1.3.0 */
+/* نور الله — v1.4.0 */
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const LS=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
@@ -592,6 +592,51 @@ $('#goQibla').onclick=()=>show('qibla');
 $('#goAdhan').onclick=()=>show('adhan');
 $('#goZakat').onclick=()=>show('zakat');
 $('#goSupport').onclick=()=>show('support');
+$('#goManasik').onclick=()=>{show('manasik');loadManasik();};
+$('#goAhadith').onclick=()=>{show('ahadith');loadAhadith();};
+
+// ===== المناسك =====
+let manasikData=null, mkTab='umrah';
+async function loadManasik(){
+  if(!manasikData) manasikData=await (await fetch('data/manasik.json')).json();
+  renderManasik();
+}
+function renderManasik(){
+  const sec=manasikData[mkTab];
+  $('#mkIntro').textContent=sec.intro||'';
+  const box=$('#mkList');box.innerHTML='';
+  sec.steps.forEach(s=>{
+    const el=document.createElement('div');el.className='mk-step';
+    let inner='<div class="mk-title">'+s.t+'</div><p class="mk-desc">'+s.d+'</p>';
+    if(s.dua) inner+='<div class="mk-dua">'+s.dua+'</div>';
+    el.innerHTML=inner;
+    box.appendChild(el);
+  });
+}
+$('#mkTabUmrah').onclick=()=>{mkTab='umrah';$('#mkTabUmrah').classList.add('active');$('#mkTabHajj').classList.remove('active');renderManasik();};
+$('#mkTabHajj').onclick=()=>{mkTab='hajj';$('#mkTabHajj').classList.add('active');$('#mkTabUmrah').classList.remove('active');renderManasik();};
+
+// ===== الأحاديث =====
+let ahadithData=null;
+async function loadAhadith(){
+  if(!ahadithData) ahadithData=await (await fetch('data/ahadith.json')).json();
+  const box=$('#ahList');box.innerHTML='';
+  ahadithData.forEach(h=>{
+    const el=document.createElement('div');el.className='ah-item';
+    el.innerHTML='<span class="ah-badge">'+h.n+'</span><span class="ah-snippet">'+h.t.slice(0,55)+'…</span>';
+    el.onclick=()=>openHadith(h.n);
+    box.appendChild(el);
+  });
+}
+function openHadith(n){
+  const h=ahadithData.find(x=>x.n===n);
+  $('#ahNum').textContent='الحديث '+h.n+' — عن '+h.r;
+  $('#ahText').textContent=h.t;
+  $('#ahMeta').textContent=h.src;
+  $('#ahListCard').style.display='none';$('#ahReaderCard').style.display='';
+  $('#view-ahadith').scrollTop=0;
+}
+$('#ahBack').onclick=()=>{$('#ahReaderCard').style.display='none';$('#ahListCard').style.display='';};
 $('#tahBack').onclick=()=>{stopTahAudio();$('#tahfeezReader').style.display='none';$('#tahfeezListWrap').style.display='';renderTahfeez()};
 $('#tahDoneBack').onclick=()=>{$('#tahfeezDone').style.display='none';$('#tahfeezListWrap').style.display='';renderTahfeez()};
 $('#tahAgain').onclick=()=>{tahIdx=0;$('#tahfeezDone').style.display='none';$('#tahfeezReader').style.display='';renderTahAyah()};

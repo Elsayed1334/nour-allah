@@ -1,12 +1,12 @@
-const CACHE='nour-v13';
+const CACHE='nour-v14';
 const SHELL=[
-  './','./index.html','./style.css?v=12','./app.js?v=12','./manifest.json',
+  './','./index.html','./style.css?v=13','./app.js?v=13','./manifest.json',
   './img/icon-192.png','./img/icon-512.png',
   './fonts/amiri-quran.woff2','./fonts/cairo-400.woff2','./fonts/cairo-700.woff2',
   './data/index.json','./data/platforms.json',
   './data/azkar/1_athkar.json','./data/azkar/2_quraan_ad3yah.json',
   './data/azkar/3_sunnah_ad3yah.json','./data/azkar/4_ruqiya.json',
-  './data/azkar/6_allah_names.json','./data/salat.json','./data/qisas.json','./data/tahfeez.json',
+  './data/azkar/6_allah_names.json','./data/salat.json','./data/qisas.json','./data/tahfeez.json','./data/manasik.json','./data/ahadith.json',
   './audio/adhan-mulla.mp3','./audio/adhan-esam.mp3','./audio/adhan-kurdi.mp3','./audio/adhan-haddad.mp3'
 ];
 self.addEventListener('install',e=>{

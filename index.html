@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <header id="topbar">
@@ -51,6 +51,8 @@
     <div class="card home-sec" id="goQibla"><span class="hs-ic">🧭</span><div><div class="hs-t">اتجاه القبلة</div><div class="hs-s">بوصلة القبلة حسب موقعك</div></div></div>
     <div class="card home-sec" id="goAdhan"><span class="hs-ic">📢</span><div><div class="hs-t">المؤذن</div><div class="hs-s">الأذان بأصوات كبار المؤذنين + تنبيه وقت الصلاة</div></div></div>
     <div class="card home-sec" id="goZakat"><span class="hs-ic">💰</span><div><div class="hs-t">حساب الزكاة</div><div class="hs-s">زكاة المال والذهب والفضة وعروض التجارة</div></div></div>
+    <div class="card home-sec" id="goManasik"><span class="hs-ic">🕋</span><div><div class="hs-t">مناسك الحج والعمرة</div><div class="hs-s">خطوة خطوة مع الأدعية — العمرة والحج كاملة</div></div></div>
+    <div class="card home-sec" id="goAhadith"><span class="hs-ic">📕</span><div><div class="hs-t">أحاديث نبوية</div><div class="hs-s">الأربعون النووية كاملة بالرواة والمصادر</div></div></div>
     <div class="card home-sec" id="goSupport"><span class="hs-ic">⭐</span><div><div class="hs-t">دعم البرنامج</div><div class="hs-s">ساهم في تطوير نور الله ونشره</div></div></div>
   </section>
 
@@ -183,7 +185,7 @@
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>تطبيق نور الله: قرآن كريم كامل بالتفسير، مواقيت الصلاة، الصلوات الخمس، قصص الأنبياء، وأذكار الصباح والمساء — في مكان واحد.</p>
-      <p class="ver" id="verLine">الإصدار 1.3.0</p>
+      <p class="ver" id="verLine">الإصدار 1.4.0</p>
     </div>
   </section>
 
@@ -242,6 +244,35 @@
     </div>
   </section>
 
+  <!-- المناسك -->
+  <section class="view" id="view-manasik">
+    <div class="card">
+      <div class="card-title">مناسك الحج والعمرة</div>
+      <div class="manasik-tabs">
+        <button class="mk-tab active" id="mkTabUmrah">العمرة</button>
+        <button class="mk-tab" id="mkTabHajj">الحج</button>
+      </div>
+      <p class="src-list" id="mkIntro"></p>
+      <div id="mkList"></div>
+      <p class="src-list" style="margin-top:10px">جُمعت المناسك من كتب الفقه المعتمدة على الكتاب والسنة. لأحكامك الخاصة راجع أهل العلم.</p>
+    </div>
+  </section>
+
+  <!-- الأحاديث -->
+  <section class="view" id="view-ahadith">
+    <div class="card" id="ahListCard">
+      <div class="card-title">الأربعون النووية</div>
+      <p class="src-list">أربعون حديثًا جامعًا في أصول الدين، برواة كل حديث ومصدره.</p>
+      <div id="ahList"></div>
+    </div>
+    <div class="card" id="ahReaderCard" style="display:none">
+      <button class="btn" id="ahBack" style="width:auto;margin-bottom:10px">→ رجوع للقائمة</button>
+      <div class="ah-num" id="ahNum"></div>
+      <p class="ah-text" id="ahText"></p>
+      <div class="ah-meta" id="ahMeta"></div>
+    </div>
+  </section>
+
   <!-- دعم البرنامج -->
   <section class="view" id="view-support">
     <div class="card">
@@ -268,6 +299,6 @@
   <button class="nav-btn" data-view="more"><span class="nav-ic">⋯</span>المزيد</button>
 </nav>
 
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

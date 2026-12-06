@@ -291,3 +291,20 @@ main{padding:14px 14px 20px;max-width:640px;margin:0 auto}
 .support-ways{margin:10px 0 14px}
 .support-way{font-size:14px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .support-way:last-child{border-bottom:none}
+
+/* ===== المناسك والأحاديث ===== */
+.manasik-tabs{display:flex;gap:8px;margin:10px 0 14px}
+.mk-tab{flex:1;padding:10px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.mk-tab.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;border-color:var(--gold)}
+.mk-step{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.mk-title{color:var(--gold2);font-weight:700;font-size:15px;margin-bottom:6px}
+.mk-desc{font-size:14px;line-height:1.9;color:var(--ink)}
+.mk-dua{margin-top:8px;background:rgba(212,175,55,.08);border-right:3px solid var(--gold);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.9;color:var(--gold2)}
+.ah-item{display:flex;align-items:center;gap:10px;padding:11px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ah-item:last-child{border-bottom:none}
+.ah-item:active{opacity:.7}
+.ah-badge{min-width:34px;height:34px;border-radius:50%;background:var(--card2);border:1.5px solid var(--gold);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.ah-snippet{font-size:13px;color:var(--ink-dim);line-height:1.7}
+.ah-num{color:var(--gold2);font-weight:700;font-size:15px;margin-bottom:8px}
+.ah-text{font-size:16px;line-height:2.1;color:var(--ink)}
+.ah-meta{margin-top:10px;color:var(--ink-dim);font-size:13px;border-top:1px solid var(--line);padding-top:8px}
