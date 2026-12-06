@@ -19,6 +19,8 @@ $$('.nav-btn').forEach(b=>b.onclick=()=>show(b.dataset.view));
 /* ---------- أدوات ---------- */
 const AR_D='٠١٢٣٤٥٦٧٨٩';
 const arNum=n=>String(n).replace(/\d/g,d=>AR_D[d]);
+const AR_GREG={January:'يناير',February:'فبراير',March:'مارس',April:'أبريل',May:'مايو',June:'يونيو',July:'يوليو',August:'أغسطس',September:'سبتمبر',October:'أكتوبر',November:'نوفمبر',December:'ديسمبر'};
+const gregStr=g=>g?arNum(g.day)+' '+(AR_GREG[g.month.en]||g.month.en)+' '+arNum(g.year)+' م':'';
 const norm=s=>s.replace(/[ً-ْٰـۖ-ۭ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
 const cleanName=n=>n.replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'').replace(/ٱ/g,'ا').replace(/^سورة\s*/,'');
 const ayahWord=c=>(c>=3&&c<=10)?'آيات':'آية';
@@ -193,7 +195,7 @@ async function loadTimes(forceGeo){
   timings=data.timings;
   $('#timesLoc').textContent=locLabel+' — طريقة أم القرى';
   const h=data.date.hijri;
-  $('#timesHijri').textContent=h.weekday.ar+'، '+arNum(h.day)+' '+h.month.ar+' '+arNum(h.year)+' هـ';
+  $('#timesHijri').textContent=h.weekday.ar+'، '+arNum(h.day)+' '+h.month.ar+' '+arNum(h.year)+' هـ — '+gregStr(data.date.gregorian);
   renderTimes();
 }
 function toDate(t){
@@ -247,7 +249,7 @@ async function renderSalat(){
     if(!salatData) salatData=await (await fetch('data/salat.json')).json();
     if(!timings) await loadTimes();
     const h=LS('nour_times_'+String(new Date().getDate()).padStart(2,'0')+'-'+String(new Date().getMonth()+1).padStart(2,'0')+'-'+new Date().getFullYear()+'_'+(LS('nour_loc')||DEFAULT_LOC).lat+'_'+(LS('nour_loc')||DEFAULT_LOC).lon);
-    if(h&&h.date&&h.date.hijri) $('#salatHijri').textContent=h.date.hijri.weekday.ar+'، '+arNum(h.date.hijri.day)+' '+h.date.hijri.month.ar+' '+arNum(h.date.hijri.year)+' هـ';
+    if(h&&h.date&&h.date.hijri) $('#salatHijri').textContent=h.date.hijri.weekday.ar+'، '+arNum(h.date.hijri.day)+' '+h.date.hijri.month.ar+' '+arNum(h.date.hijri.year)+' هـ — '+gregStr(h.date.gregorian);
     $('#salatList').innerHTML=salatData.map(p=>{
       const t=timings?timings[p.key]:'—';
       let sn=[];
