@@ -488,9 +488,9 @@ setInterval(checkAdhanAlert,15000);
 /* ---------- الزكاة ---------- */
 function numVal(id){const v=parseFloat(($('#'+id).value||'').replace(/[٠-٩]/g,d=>AR_D.indexOf(d)));return isNaN(v)?0:v;}
 $('#zkCalc').onclick=()=>{
-  const cash=numVal('zkCash'),gold=numVal('zkGold'),silver=numVal('zkSilver'),trade=numVal('zkTrade'),debt=numVal('zkDebt'),gp=numVal('zkGoldPrice');
+  const cash=numVal('zkCash'),gold=numVal('zkGold'),silver=numVal('zkSilver'),trade=numVal('zkTrade'),stocks=numVal('zkStocks'),debt=numVal('zkDebt'),gp=numVal('zkGoldPrice');
   if(gp<=0){$('#zkResult').style.display='';$('#zkVerdict').textContent='أدخل سعر جرام الذهب اليوم لحساب النصاب';$('#zkTotal').textContent='';$('#zkNisab').textContent='';$('#zkAmount').textContent='';return;}
-  const sp=numVal('zkSilverPrice');const goldVal=gold*gp,silverVal=silver*sp,total=cash+goldVal+silverVal+trade-debt;
+  const sp=numVal('zkSilverPrice');const goldVal=gold*gp,silverVal=silver*sp,total=cash+goldVal+silverVal+trade+stocks-debt;
   const nisab=85*gp;
   const fmt=n=>arNum(Math.round(n).toLocaleString('en-US'))+' ريال';
   $('#zkResult').style.display='';

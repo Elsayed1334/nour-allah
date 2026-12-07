@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <header id="topbar">
@@ -189,7 +189,7 @@
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>تطبيق نور الله: قرآن كريم كامل بالتفسير، مواقيت الصلاة، الصلوات الخمس، قصص الأنبياء، وأذكار الصباح والمساء — في مكان واحد.</p>
-      <p class="ver" id="verLine">الإصدار 1.7.0</p>
+      <p class="ver" id="verLine">الإصدار 1.8.0</p>
     </div>
   </section>
 
@@ -229,11 +229,23 @@
   <!-- الزكاة -->
   <section class="view" id="view-zakat">
     <div class="card">
-      <div class="card-title">حساب زكاة المال</div>
+      <div class="card-title">الزكاة ببساطة</div>
+      <div class="src-list">
+        <p>الزكاة ركن من أركان الإسلام: طهرة للمال وحق للفقراء والمحتاجين.</p>
+        <p>١) تجب إذا بلغ مالك <b>النصاب</b> — ما يعادل قيمة ٨٥ جرامًا من الذهب — ومرّ عليه عام هجري كامل (حَوَل الحَوْل).</p>
+        <p>٢) المقدار: <b>ربع العشر (٢٫٥٪)</b> من إجمالي المال. يعني كل ١٠٠٠ ريال عليها ٢٥ ريالًا.</p>
+        <p>٣) الذهب والفضة يُحسبان بقيمتهما اليوم (نصاب الفضة ٥٩٥ جرامًا).</p>
+        <p>٤) الأسهم والصناديق: إن كنت تبيع وتشتري للربح فهي كعروض التجارة، تزكّي قيمتها السوقية كاملة؛ وإن كانت للاحتفاظ الطويل فتزكّي أرباحها المدخرة مع مالك.</p>
+        <p>٥) عروض التجارة: تُقوَّم بضاعتك بسعر البيع يوم وجوب الزكاة وتُضم لمالك.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">حاسبة الزكاة</div>
       <div class="zk-row"><label>نقد وأرصدة بنكية (ريال)</label><input type="number" inputmode="decimal" id="zkCash" placeholder="0"></div>
       <div class="zk-row"><label>ذهب (جرام)</label><input type="number" inputmode="decimal" id="zkGold" placeholder="0"></div>
       <div class="zk-row"><label>فضة (جرام)</label><input type="number" inputmode="decimal" id="zkSilver" placeholder="0"></div>
       <div class="zk-row"><label>قيمة عروض تجارة / بضاعة (ريال)</label><input type="number" inputmode="decimal" id="zkTrade" placeholder="0"></div>
+      <div class="zk-row"><label>قيمة الأسهم والصناديق — بالقيمة السوقية اليوم (ريال)</label><input type="number" inputmode="decimal" id="zkStocks" placeholder="0"></div>
       <div class="zk-row"><label>ديون مستحقة عليك تُخصم (ريال)</label><input type="number" inputmode="decimal" id="zkDebt" placeholder="0"></div>
       <div class="zk-row"><label>سعر جرام الذهب اليوم (ريال) — لحساب النصاب وقيمة الذهب</label><input type="number" inputmode="decimal" id="zkGoldPrice" placeholder="مثال: ٣٨٠"></div>
       <div class="zk-row"><label>سعر جرام الفضة اليوم (ريال) — إن كان عندك فضة</label><input type="number" inputmode="decimal" id="zkSilverPrice" placeholder="مثال: ٥"></div>
@@ -380,6 +392,6 @@
   <button class="nav-btn" data-view="more"><span class="nav-ic">⋯</span>المزيد</button>
 </nav>
 
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>
