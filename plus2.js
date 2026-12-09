@@ -22,7 +22,8 @@ const RECITERS=[
   {id:'basit',   name:'عبد الباسط عبد الصمد', server:'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/'},
   {id:'minshawi',name:'محمد صديق المنشاوي',  server:'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/'},
   {id:'mustafa', name:'مصطفى إسماعيل',        server:'https://cdn.mp3quran.net/audio/mustafa-ismail/r1/'},
-  {id:'afasy',   name:'مشاري العفاسي',        server:'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/'}
+  {id:'afasy',   name:'مشاري العفاسي',        server:'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/'},
+  {id:'naina',   name:'أحمد نعينع',           server:'https://cdn.mp3quran.net/audio/ahmad-naina/r1/'}
 ];
 let lsSurah=1, lsAudio=null, lsReciter=LS('nour_reciter')||'banna';
 async function renderListen(){
