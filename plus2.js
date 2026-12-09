@@ -158,7 +158,12 @@ function renderRadio(){
   if(el) el.textContent=!radioAudio?'':radioAudio.paused?'متوقف':(radioAudio._ok?'🟢 بث مباشر — جارٍ الاستماع':'⏳ جارٍ الاتصال بالبث…');
   const b=$('#radioBtn'); if(b) b.textContent=radioAudio?'⏸ إيقاف':'▶ تشغيل';
 }
-function stopRadio(){ if(radioAudio){ try{ radioAudio.pause(); radioAudio.src=''; }catch(e){} radioAudio=null; } }
+function stopRadio(){
+  if(!radioAudio) return;
+  const a=radioAudio; radioAudio=null;
+  a.onplaying=null; a.onerror=null; a.onended=null;
+  try{ a.pause(); a.src=''; }catch(e){}
+}
 function pickRadio(i){ stopRadio(); radioSel=i; radioTry=0; markRadioList(); tryRadio(); }
 function radioFail(){
   const st=RADIO_STATIONS[radioSel];
@@ -173,11 +178,13 @@ function toggleRadio(){
 function tryRadio(){
   const st=RADIO_STATIONS[radioSel];
   stopRadio();
-  radioAudio=new Audio(); radioAudio.preload='none'; radioAudio.src=st.u[radioTry]; radioAudio._ok=false;
-  radioAudio.onplaying=()=>{ if(radioAudio) radioAudio._ok=true; renderRadio(); };
-  radioAudio.onerror=()=>radioFail();
-  const p=radioAudio.play();
-  if(p&&p.catch) p.catch(()=>{ if(radioAudio&&!radioAudio._ok) radioFail(); });
+  const a=new Audio(); a.preload='none'; a._ok=false;
+  radioAudio=a;
+  a.onplaying=()=>{ if(radioAudio===a){ a._ok=true; renderRadio(); } };
+  a.onerror=()=>{ if(radioAudio===a) radioFail(); };
+  a.src=st.u[radioTry];
+  const p=a.play();
+  if(p&&p.catch) p.catch(()=>{ if(radioAudio===a&&!a._ok) radioFail(); });
   renderRadio();
 }
 
