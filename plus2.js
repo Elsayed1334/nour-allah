@@ -758,3 +758,38 @@ const _show7=window.show;
 window.show=function(v){ _show7(v); if(v==='azkar'){ stopDua(); let n=0; const iv=setInterval(()=>{ n++; if($('#azkarCats .azkar-cat')) injectDuasTile(); if($('#duasAudioTile')||n>10) clearInterval(iv); },600); } };
 const _back=$('#azkarBack');
 if(_back){ _back.addEventListener('click',stopDua); }
+
+/* --- السيرة صوت: سلاسل صوتية لعدة مشايخ --- */
+let srhAData=null, srhAudio=null, srhSeries=null;
+async function renderSeerahAudio(){
+  if(!srhAData){ try{ srhAData=await (await fetch('data/seerah_audio.json?v=1')).json(); }catch(e){ srhAData={}; } }
+  const keys=Object.keys(srhAData); if(!keys.length) return;
+  if(!srhSeries||!srhAData[srhSeries]) srhSeries=keys[0];
+  const box=$('#seerahAudioSeries');
+  box.innerHTML=keys.map(k=>'<button class="chip'+(k===srhSeries?' on':'')+'" data-k="'+k+'">'+esc(srhAData[k].name)+' ('+srhAData[k].clips.length+')</button>').join('');
+  box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ srhSeries=b.dataset.k; stopSeerahAudio(); renderSeerahAudio(); });
+  const ser=srhAData[srhSeries];
+  const list=$('#seerahAudioList');
+  list.innerHTML=ser.clips.map((c,i)=>'<div class="ah-item" role="button" tabindex="0" data-i="'+i+'"><span class="ah-badge">▶</span><span class="ah-snippet">'+esc(c.t)+'</span></div>').join('');
+  list.querySelectorAll('.ah-item').forEach(el=>{ el.onclick=()=>playSeerahAudio(+el.dataset.i); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); playSeerahAudio(+el.dataset.i); } }; });
+  const stp=$('#seerahAudioStop'); if(stp) stp.onclick=stopSeerahAudio;
+}
+function playSeerahAudio(i){
+  const ser=srhAData&&srhAData[srhSeries]; if(!ser||!ser.clips[i]) return;
+  stopSeerahAudio();
+  const c=ser.clips[i];
+  srhAudio=new Audio('https://archive.org/download/'+ser.item+'/'+encodeURIComponent(c.f));
+  srhAudio.onerror=()=>{ $('#seerahAudioNow').textContent='⚠ تعذر التشغيل — جرّب بعد شوية'; };
+  srhAudio.onended=()=>{ stopSeerahAudio(); if(i<ser.clips.length-1) playSeerahAudio(i+1); };
+  srhAudio.play().catch(()=>{});
+  $('#seerahAudioPlayer').style.display='flex';
+  $('#seerahAudioNow').textContent=ser.name+' — '+c.t;
+  document.querySelectorAll('#seerahAudioList .ah-badge').forEach(b=>b.textContent='▶');
+  const el=document.querySelector('#seerahAudioList .ah-item[data-i="'+i+'"] .ah-badge');
+  if(el) el.textContent='🔊';
+}
+function stopSeerahAudio(){
+  if(srhAudio){ srhAudio.pause(); srhAudio=null; }
+  const p=$('#seerahAudioPlayer'); if(p) p.style.display='none';
+  document.querySelectorAll('#seerahAudioList .ah-badge').forEach(b=>b.textContent='▶');
+}

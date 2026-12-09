@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=38">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1QWMDDZC1F"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -237,11 +237,17 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
       <div class="chips" id="seerahTabs" style="margin-bottom:10px">
         <button class="chip on" data-stab="read">📖 اقرأ الفصول</button>
         <button class="chip" data-stab="video">📺 شاهد السلسلة</button>
+        <button class="chip" data-stab="audio">🎧 استمع</button>
       </div>
       <div id="seerahList"></div>
       <div id="seerahVideo" style="display:none">
         <div class="radio-sub" style="margin-bottom:8px">سلسلة السيرة النبوية كاملة — د. راغب السرجاني (٤٦ حلقة بالترتيب)</div>
         <div class="yt-wrap" id="seerahYtWrap"></div>
+      </div>
+      <div id="seerahAudio" style="display:none">
+        <div class="chips" id="seerahAudioSeries" style="margin-bottom:8px"></div>
+        <div class="sch-player" id="seerahAudioPlayer" style="display:none;position:static;margin-bottom:8px"><div class="sch-now" id="seerahAudioNow"></div><button class="btn gold" id="seerahAudioStop">⏸ إيقاف</button></div>
+        <div id="seerahAudioList"></div>
       </div>
     </div>
     <div class="card" id="seerahReadCard" style="display:none">
@@ -522,8 +528,8 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
   <button class="nav-btn" data-view="more"><span class="nav-ic">⋯</span>المزيد</button>
 </nav>
 
-<script src="app.js?v=37"></script>
+<script src="app.js?v=38"></script>
 <script src="vc.js?v=1"></script>
-<script src="plus2.js?v=37"></script>
+<script src="plus2.js?v=38"></script>
 </body>
 </html>
