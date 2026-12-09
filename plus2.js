@@ -23,7 +23,12 @@ const RECITERS=[
   {id:'minshawi',name:'محمد صديق المنشاوي',  server:'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/'},
   {id:'mustafa', name:'مصطفى إسماعيل',        server:'https://cdn.mp3quran.net/audio/mustafa-ismail/r1/'},
   {id:'afasy',   name:'مشاري العفاسي',        server:'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/'},
-  {id:'naina',   name:'أحمد نعينع',           server:'https://cdn.mp3quran.net/audio/ahmad-naina/r1/'}
+  {id:'naina',   name:'أحمد نعينع',           server:'https://cdn.mp3quran.net/audio/ahmad-naina/r1/'},
+  {id:'sudais',  name:'عبد الرحمن السديس',     server:'https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/'},
+  {id:'shuraim', name:'سعود الشريم',           server:'https://cdn.mp3quran.net/audio/saud-shuraim/r1/'},
+  {id:'dosari',  name:'ياسر الدوسري',          server:'https://cdn.mp3quran.net/audio/yasser-dosari/r1/'},
+  {id:'abbad',   name:'فارس عباد',             server:'https://cdn.mp3quran.net/audio/fares-abbad/r1/'},
+  {id:'rifai',   name:'هاني الرفاعي',          server:'https://cdn.mp3quran.net/audio/hani-rifai/r1/'}
 ];
 let lsSurah=1, lsAudio=null, lsReciter=LS('nour_reciter')||'banna';
 async function renderListen(){
