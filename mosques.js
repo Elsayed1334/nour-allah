@@ -40,7 +40,7 @@ async function fetchMosques(lat,lon,key){
 }
 function render(){
   const box=$('#mosqueBox'); if(!box) return;
-  box.innerHTML='<div class="radio-sub" style="margin-bottom:8px">اختار مدينتك أو استخدم موقعك، وهنجيب أقرب المساجد حوالي ٥ كم</div>'+
+  box.innerHTML='<div class="radio-sub" style="margin-bottom:8px">اختار مدينتك أو استخدم موقعك، وهنجيب المساجد اللي في نطاق ١٠ كم حوالي المكان</div>'+
     '<div class="chips" id="mCityChips"></div>'+
     '<button class="btn gold" id="mGeo" style="margin-top:12px;width:100%">📍 استخدم موقعي الحالي</button>'+
     '<div id="mList" style="margin-top:14px"></div>';
