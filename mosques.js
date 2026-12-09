@@ -16,12 +16,23 @@ function cacheGet(k){ try{ const v=JSON.parse(localStorage.getItem('nour_mosque_
 function cacheSet(k,d){ try{ localStorage.setItem('nour_mosque_'+k,JSON.stringify({t:Date.now(),d:d})); }catch(e){} }
 async function fetchMosques(lat,lon,key){
   const c=cacheGet(key); if(c) return c;
-  const q='[out:json][timeout:25];node["amenity"="place_of_worship"]["religion"="muslim"](around:5000,'+lat+','+lon+');out body 60;';
-  const r=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q));
-  if(!r.ok) throw new Error('HTTP '+r.status);
-  const j=await r.json();
-  const list=(j.elements||[]).map(e=>({n:(e.tags&&(e.tags.name||e.tags['name:ar']))||'',lat:e.lat,lon:e.lon})).filter(m=>m.lat&&m.lon);
-  list.forEach(m=>{ m.d=dist(lat,lon,m.lat,m.lon); });
+  const d=0.09; /* حوالي ١٠ كم */
+  const box=[lon-d,lat+d,lon+d,lat-d].join(',');
+  async function nom(q){
+    const u='https://nominatim.openstreetmap.org/search?format=json&limit=40&q='+encodeURIComponent(q)+'&viewbox='+box+'&bounded=1&addressdetails=0';
+    const r=await fetch(u,{headers:{'Accept':'application/json'}});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return await r.json();
+  }
+  let rows=await nom('مسجد');
+  if(rows.length<8){ try{ rows=rows.concat(await nom('mosque')); }catch(e){} }
+  const seen={}; const list=[];
+  rows.forEach(x=>{
+    const la=+x.lat, lo=+x.lon; if(!la||!lo) return;
+    const k=la.toFixed(4)+','+lo.toFixed(4); if(seen[k]) return; seen[k]=1;
+    const nm=(x.name||(x.display_name||'').split(',')[0]||'').trim();
+    list.push({n:nm,lat:la,lon:lo,d:dist(lat,lon,la,lo)});
+  });
   list.sort((a,b)=>a.d-b.d);
   const out=list.slice(0,40);
   cacheSet(key,out);
