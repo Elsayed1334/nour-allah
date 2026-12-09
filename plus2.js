@@ -605,10 +605,13 @@ function bindSeerahTabs(){
   const tabs=$('#seerahTabs'); if(!tabs||tabs._bound) return; tabs._bound=true;
   tabs.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
     tabs.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
-    const vid=c.dataset.stab==='video';
-    $('#seerahList').style.display=vid?'none':'';
-    $('#seerahVideo').style.display=vid?'block':'none';
-    if(vid&&!srhVidLoaded){
+    const st=c.dataset.stab;
+    $('#seerahList').style.display=st==='read'?'':'none';
+    $('#seerahVideo').style.display=st==='video'?'block':'none';
+    const sa=$('#seerahAudio'); if(sa) sa.style.display=st==='audio'?'block':'none';
+    if(st!=='audio') stopSeerahAudio();
+    if(st==='audio') renderSeerahAudio();
+    if(st==='video'&&!srhVidLoaded){
       srhVidLoaded=true;
       $('#seerahYtWrap').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PL4aBqnO2MtcFT7jgUVs5WwYa9Vi053HeU" title="السيرة النبوية كاملة — راغب السرجاني" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
     }
