@@ -538,3 +538,120 @@ function bindSeerah(){
 const _show5=window.show;
 window.show=function(v){ _show5(v); if(v==='seerah') bindSeerah(); };
 })();
+
+/* ---------- 📺 السيرة: تاب الفيديو + 🎧 الرقية صوت + 🕌 بطاقة الجمعة ---------- */
+(function(){
+const $=s=>document.querySelector(s);
+/* --- تابات السيرة --- */
+let srhVidLoaded=false;
+function bindSeerahTabs(){
+  const tabs=$('#seerahTabs'); if(!tabs||tabs._bound) return; tabs._bound=true;
+  tabs.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+    tabs.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+    const vid=c.dataset.stab==='video';
+    $('#seerahList').style.display=vid?'none':'';
+    $('#seerahVideo').style.display=vid?'block':'none';
+    if(vid&&!srhVidLoaded){
+      srhVidLoaded=true;
+      $('#seerahYtWrap').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PL4aBqnO2MtcFT7jgUVs5WwYa9Vi053HeU" title="السيرة النبوية كاملة — راغب السرجاني" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+    }
+  });
+}
+const _show6=window.show;
+window.show=function(v){ _show6(v); if(v==='seerah') bindSeerahTabs(); };
+
+/* --- الرقية الشرعية صوت --- */
+let rqData=null, rqAudio=null;
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+async function injectRuqya(){
+  const items=$('#azkarItems'); if(!items||$('#ruqyaAudioCard')) return;
+  const card=document.createElement('div');
+  card.id='ruqyaAudioCard'; card.className='dhikr-card ruqya-audio';
+  card.innerHTML='<div class="dhikr-text" style="text-align:center;color:var(--gold2)">🎧 استمع للرقية الشرعية</div>'+
+    '<div class="dhikr-info" style="text-align:center">بأصوات ٨ قراء — اختر واستمع مباشرة</div>'+
+    '<div id="ruqyaList" style="margin-top:8px"><div class="sr-more">جارٍ التحميل…</div></div>'+
+    '<div class="sch-player" id="ruqyaPlayer" style="display:none;position:static;margin-top:8px"><div class="sch-now" id="ruqyaNow"></div><button class="btn gold" id="ruqyaStop">⏸ إيقاف</button></div>';
+  const list=$('#azkarList');
+  items.insertBefore(card,list);
+  if(!rqData){ try{ rqData=await (await fetch('data/ruqya.json')).json(); }catch(e){ rqData=[]; } }
+  const rl=$('#ruqyaList');
+  rl.innerHTML=rqData.map((r,i)=>'<div class="ah-item" role="button" tabindex="0" data-i="'+i+'"><span class="ah-badge">▶</span><span class="ah-snippet">'+esc(r.n)+'<div class="seerah-period">'+esc(r.d)+'</div></span></div>').join('');
+  rl.querySelectorAll('.ah-item').forEach(el=>{ el.onclick=()=>playRuqya(+el.dataset.i); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); playRuqya(+el.dataset.i); } }; });
+  $('#ruqyaStop').onclick=stopRuqya;
+}
+function playRuqya(i){
+  const r=rqData&&rqData[i]; if(!r) return;
+  stopRuqya();
+  rqAudio=new Audio(r.u);
+  rqAudio.onerror=()=>{ $('#ruqyaNow').textContent='⚠ تعذر التشغيل — جرّب بعد شوية'; };
+  rqAudio.play().catch(()=>{});
+  $('#ruqyaPlayer').style.display='flex';
+  $('#ruqyaNow').textContent='الرقية الشرعية — '+r.n;
+  document.querySelectorAll('#ruqyaList .ah-badge').forEach(b=>b.textContent='▶');
+  const el=document.querySelector('#ruqyaList .ah-item[data-i="'+i+'"] .ah-badge');
+  if(el) el.textContent='🔊';
+}
+function stopRuqya(){
+  if(rqAudio){ rqAudio.pause(); rqAudio=null; }
+  const p=$('#ruqyaPlayer'); if(p) p.style.display='none';
+  document.querySelectorAll('#ruqyaList .ah-badge').forEach(b=>b.textContent='▶');
+}
+const _openAzkarCat=window.openAzkarCat;
+if(typeof _openAzkarCat==='function'){
+  window.openAzkarCat=function(cat){
+    const r=_openAzkarCat(cat);
+    stopRuqya();
+    const old=$('#ruqyaAudioCard'); if(old) old.remove();
+    if(cat&&cat.name==='الرقية الشرعية') injectRuqya();
+    return r;
+  };
+}
+
+/* --- بطاقة الجمعة: الكهف والبقرة --- */
+function fridayCanvas(){
+  const cv=document.createElement('canvas'); cv.width=1080; cv.height=1080;
+  const ctx=cv.getContext('2d');
+  const g=ctx.createLinearGradient(0,0,1080,1080);
+  g.addColorStop(0,'#0a1230'); g.addColorStop(.55,'#141c46'); g.addColorStop(1,'#1e3a2a');
+  ctx.fillStyle=g; ctx.fillRect(0,0,1080,1080);
+  ctx.strokeStyle='rgba(240,200,90,.85)'; ctx.lineWidth=5; ctx.strokeRect(38,38,1004,1004);
+  ctx.strokeStyle='rgba(240,200,90,.35)'; ctx.lineWidth=2; ctx.strokeRect(56,56,968,968);
+  ctx.textAlign='center'; ctx.direction='rtl';
+  ctx.fillStyle='#f0c85a'; ctx.font='bold 64px Amiri, serif';
+  ctx.fillText('🕌',540,150);
+  ctx.fillStyle='#ffffff'; ctx.font='bold 72px Cairo, Arial';
+  ctx.fillText('يوم الجمعة',540,270);
+  ctx.fillStyle='#f0c85a'; ctx.font='bold 58px "Amiri Quran", Amiri, serif';
+  ctx.fillText('سورة الكهف',540,420);
+  ctx.fillText('سورة البقرة',540,510);
+  ctx.fillStyle='#c8b6ff'; ctx.font='34px Cairo, Arial';
+  ctx.fillText('«من قرأ سورة الكهف في يوم الجمعة',540,620);
+  ctx.fillText('أضاء له من النور ما بين الجمعتين»',540,670);
+  ctx.fillText('«اقرءوا البقرة فإن أخذها بركة وتركها حسرة»',540,750);
+  ctx.fillStyle='#f0c85a'; ctx.font='bold 52px Cairo, Arial';
+  ctx.fillText('نور الله',540,930);
+  ctx.fillStyle='rgba(255,255,255,.55)'; ctx.font='26px Cairo, Arial';
+  ctx.fillText('تطبيق نور الله الإسلامي',540,978);
+  return cv;
+}
+function fridayCardInject(force){
+  const el=$('#remindLine'); if(!el||(!force&&new Date().getDay()!==5)||$('#fridayCardImg')) return;
+  const wrap=document.createElement('div'); wrap.className='rem-card';
+  wrap.innerHTML='<img id="fridayCardImg" alt="بطاقة تذكير الجمعة: سورة الكهف وسورة البقرة"><button class="btn gold" id="fridayShare" style="margin-top:8px">📤 مشاركة البطاقة</button>';
+  el.appendChild(wrap);
+  const cv=fridayCanvas();
+  $('#fridayCardImg').src=cv.toDataURL('image/png');
+  $('#fridayShare').onclick=()=>{
+    cv.toBlob(async blob=>{
+      const file=new File([blob],'تذكير-الجمعة-نور-الله.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        try{ await navigator.share({files:[file],title:'تذكير الجمعة — نور الله'}); return; }catch(e){ if(e&&e.name==='AbortError')return; }
+      }
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='تذكير-الجمعة-نور-الله.png'; a.click();
+      toast('اتحفظت البطاقة كصورة ✅');
+    },'image/png');
+  };
+}
+window._fridayCardInject=fridayCardInject;
+document.addEventListener('DOMContentLoaded',()=>{ setTimeout(function(){fridayCardInject(false);},1200); });
+})();
