@@ -505,3 +505,36 @@ function bindScholars(){
 const _show4=window.show;
 window.show=function(v){ _show4(v); if(v==='scholars') bindScholars(); };
 })();
+
+/* ---------- 📜 السيرة النبوية ---------- */
+(function(){
+const $=s=>document.querySelector(s);
+let srhData=null, srhBound=false;
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function renderSeerah(){
+  const box=$('#seerahList'); if(!box) return;
+  if(!srhData){ box.innerHTML='<div class="sr-more">جارٍ التحميل…</div>'; return; }
+  box.innerHTML=srhData.map((c,i)=>'<div class="ah-item" role="button" tabindex="0" data-i="'+i+'"><span class="ah-badge">'+c.id+'</span><span class="ah-snippet">'+esc(c.title)+'<div class="seerah-period">'+esc(c.period)+'</div></span></div>').join('');
+  box.querySelectorAll('.ah-item').forEach(el=>{ el.onclick=()=>openSeerahCh(+el.dataset.i); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openSeerahCh(+el.dataset.i); } }; });
+}
+function openSeerahCh(i){
+  const c=srhData&&srhData[i]; if(!c) return;
+  $('#seerahListCard').style.display='none';
+  $('#seerahReadCard').style.display='block';
+  $('#seerahTitle').textContent=c.title;
+  $('#seerahPeriod').textContent=c.period;
+  $('#seerahBody').innerHTML=c.paras.map(p=>'<p class="seerah-p">'+esc(p)+'</p>').join('');
+  window.scrollTo(0,0);
+}
+async function loadSeerah(){
+  if(!srhData){ const r=await fetch('data/seerah.json'); srhData=await r.json(); }
+  renderSeerah();
+}
+function bindSeerah(){
+  if(srhBound) return; srhBound=true;
+  const b=$('#seerahBack'); if(b) b.onclick=()=>{ $('#seerahReadCard').style.display='none'; $('#seerahListCard').style.display='block'; };
+  loadSeerah();
+}
+const _show5=window.show;
+window.show=function(v){ _show5(v); if(v==='seerah') bindSeerah(); };
+})();

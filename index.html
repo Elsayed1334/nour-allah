@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1QWMDDZC1F"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -228,6 +228,21 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
     </div>
   </section>
 
+  <!-- السيرة النبوية -->
+  <section class="view" id="view-seerah">
+    <div class="card" id="seerahListCard">
+      <div class="card-title">📜 السيرة النبوية</div>
+      <div class="radio-sub">من المولد إلى الوفاة عليه الصلاة والسلام — فصول مرتبة زمنيًا</div>
+      <div id="seerahList"></div>
+    </div>
+    <div class="card" id="seerahReadCard" style="display:none">
+      <button class="btn gold" id="seerahBack" style="margin-bottom:12px">→ رجوع للفصول</button>
+      <div class="reader-title" id="seerahTitle"></div>
+      <div class="reader-info" id="seerahPeriod"></div>
+      <div class="seerah-body" id="seerahBody"></div>
+    </div>
+  </section>
+
   <!-- التقويم الهجري -->
   <section class="view" id="view-hijri">
     <div class="card">
@@ -276,6 +291,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
         <button class="mtile" data-view="hijri">🌙 التقويم الهجري</button>
         <button class="mtile" data-view="makkah">🕋 مكة المكرمة مباشر</button>
         <button class="mtile" data-view="scholars">🎙️ الشعراوي وكشك</button>
+        <button class="mtile" data-view="seerah">📜 السيرة النبوية</button>
       </div>
     </div>
     <div class="card">
@@ -497,8 +513,8 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
   <button class="nav-btn" data-view="more"><span class="nav-ic">⋯</span>المزيد</button>
 </nav>
 
-<script src="app.js?v=31"></script>
+<script src="app.js?v=32"></script>
 <script src="vc.js?v=1"></script>
-<script src="plus2.js?v=31"></script>
+<script src="plus2.js?v=32"></script>
 </body>
 </html>
