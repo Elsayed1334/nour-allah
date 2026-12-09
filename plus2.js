@@ -411,3 +411,59 @@ const _show3=window.show;
 window.show=function(v){ _show3(v); if(v==='makkah') bindMakkah(); else if(mkOn) mkStop(); };
 document.addEventListener('DOMContentLoaded',bindMakkah);
 })();
+
+/* ---------- 🎙️ الشعراوي وكشك ---------- */
+(function(){
+const $=s=>document.querySelector(s);
+const SCH={shaarawy:{url:'data/shaarawy.json',label:'خواطر الشعراوي في التفسير'},kishk:{url:'data/kishk.json',label:'محاضرات الشيخ عبد الحميد كشك'}};
+let schTab='shaarawy', schData={}, schAudio=null, schTimer=null;
+const normAr=s=>String(s).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function renderSch(){
+  const box=$('#schList'); if(!box) return;
+  const d=schData[schTab];
+  if(!d){ box.innerHTML='<div class="sr-more">جارٍ التحميل…</div>'; return; }
+  const q=normAr(($('#schSearch')||{}).value||'');
+  const list=q.length>=2?d.filter(x=>normAr(x.t).includes(q)):d;
+  if(!list.length){ box.innerHTML='<div class="sr-more">لا نتائج</div>'; return; }
+  box.innerHTML=list.slice(0,120).map((x,i)=>'<div class="ah-item sch-item" data-i="'+d.indexOf(x)+'"><span class="ah-badge">▶</span><span class="ah-snippet">'+esc(x.t)+'</span></div>').join('')+(list.length>120?'<div class="sr-more">أول ١٢٠ نتيجة — استخدم البحث للتضييق</div>':'');
+  box.querySelectorAll('.sch-item').forEach(el=>el.onclick=()=>playSch(+el.dataset.i));
+}
+function playSch(i){
+  const tr=schData[schTab][i]; if(!tr) return;
+  if(schAudio){ schAudio.pause(); schAudio=null; }
+  schAudio=new Audio(tr.u);
+  schAudio.onerror=()=>{ $('#schNow').textContent='⚠ تعذر التشغيل — جرّب بعد شوية'; };
+  schAudio.play().catch(()=>{});
+  $('#schPlayer').style.display='flex';
+  $('#schNow').textContent=tr.t;
+  document.querySelectorAll('#schList .sch-item .ah-badge').forEach(b=>b.textContent='▶');
+  const items=document.querySelectorAll('#schList .sch-item');
+  items.forEach(el=>{ if(+el.dataset.i===i) el.querySelector('.ah-badge').textContent='🔊'; });
+}
+function stopSch(){
+  if(schAudio){ schAudio.pause(); schAudio=null; }
+  $('#schPlayer').style.display='none';
+  document.querySelectorAll('#schList .sch-item .ah-badge').forEach(b=>b.textContent='▶');
+}
+async function loadSch(){
+  if(!schData[schTab]){
+    renderSch();
+    const r=await fetch(SCH[schTab].url);
+    schData[schTab]=await r.json();
+  }
+  renderSch();
+}
+function bindScholars(){
+  const tabs=$('#schTabs'); if(!tabs||tabs._bound) return; tabs._bound=true;
+  tabs.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+    tabs.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+    schTab=c.dataset.tab; stopSch(); loadSch();
+  });
+  const inp=$('#schSearch'); if(inp) inp.addEventListener('input',()=>{ clearTimeout(schTimer); schTimer=setTimeout(renderSch,250); });
+  const st=$('#schStop'); if(st) st.onclick=stopSch;
+  loadSch();
+}
+const _show4=window.show;
+window.show=function(v){ _show4(v); if(v==='scholars') bindScholars(); };
+})();

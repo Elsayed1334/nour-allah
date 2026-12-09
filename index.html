@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1QWMDDZC1F"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -207,6 +207,23 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
     </div>
   </section>
 
+  <!-- الشعراوي وكشك -->
+  <section class="view" id="view-scholars">
+    <div class="card">
+      <div class="card-title">🎙️ الشعراوي والشيخ كشك</div>
+      <div class="chips" id="schTabs" style="margin-bottom:10px">
+        <button class="chip on" data-tab="shaarawy">خواطر الشعراوي — التفسير</button>
+        <button class="chip" data-tab="kishk">محاضرات الشيخ كشك</button>
+      </div>
+      <div class="search-box" style="margin-bottom:10px"><input type="search" id="schSearch" placeholder="ابحث في العناوين…" autocomplete="off"></div>
+      <div id="schList"></div>
+    </div>
+    <div class="sch-player" id="schPlayer" style="display:none">
+      <div class="sch-now" id="schNow"></div>
+      <button class="btn gold" id="schStop">⏸ إيقاف</button>
+    </div>
+  </section>
+
   <!-- التقويم الهجري -->
   <section class="view" id="view-hijri">
     <div class="card">
@@ -254,6 +271,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
         <button class="mtile" data-view="radio">📻 إذاعة القرآن المصرية</button>
         <button class="mtile" data-view="hijri">🌙 التقويم الهجري</button>
         <button class="mtile" data-view="makkah">🕋 مكة المكرمة مباشر</button>
+        <button class="mtile" data-view="scholars">🎙️ الشعراوي وكشك</button>
       </div>
     </div>
     <div class="card">
@@ -475,8 +493,8 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
   <button class="nav-btn" data-view="more"><span class="nav-ic">⋯</span>المزيد</button>
 </nav>
 
-<script src="app.js?v=28"></script>
+<script src="app.js?v=29"></script>
 <script src="vc.js?v=1"></script>
-<script src="plus2.js?v=28"></script>
+<script src="plus2.js?v=29"></script>
 </body>
 </html>

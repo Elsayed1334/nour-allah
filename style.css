@@ -410,3 +410,6 @@ body.night-reader #view-reader .ayah-block{border-color:#1c1608}
 body.night-reader #view-reader .bismillah{color:#e9cf9a}
 body.night-reader #view-reader .reader-info{color:#8a7a55}
 body.night-reader #view-reader .tafsir-box{background:#12100a;color:#cbb27f}
+.sch-player{position:sticky;bottom:74px;display:flex;align-items:center;gap:10px;background:#141c46;border:1px solid #2a3468;border-radius:14px;padding:10px 14px;margin-top:12px;z-index:5}
+.sch-player .sch-now{flex:1;font-size:14px;color:#f0c85a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sch-player .btn{width:auto;margin:0;padding:8px 16px;font-size:14px}
