@@ -31,9 +31,17 @@ const RECITERS=[
   {id:'rifai',   name:'هاني الرفاعي',          server:'https://cdn.mp3quran.net/audio/hani-rifai/r1/'},
   {id:'ayyub',   name:'محمد أيوب',             server:'https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/'}
 ];
-// القراء القدامى غير المتاحين كتسجيل كامل — تظهر أسماؤهم مع علامة «لا يوجد»
-const UNAVAILABLE=['طه الفشني','محمد البهتيمي','محمود عبد الحكم','عبد الفتاح الشعشاعي','إبراهيم الشعشاعي','محمد سلامة','عبد العظيم زاهر'];
-let lsSurah=1, lsAudio=null, lsReciter=LS('nour_reciter')||'banna';
+// القراء القدامى — مقاطع حقيقية موثقة من archive.org (data/golden.json)
+let GOLDEN=null;
+async function getGolden(){
+  if(GOLDEN) return GOLDEN;
+  try{ GOLDEN=await (await fetch('data/golden.json?v=1')).json(); }catch(e){ GOLDEN={}; }
+  return GOLDEN;
+}
+function goldenUrl(g,c){ return 'https://archive.org/download/'+(c.item||g.item)+'/'+encodeURIComponent(c.f); }
+let lsSurah=1, lsAudio=null, lsReciter=LS('nour_reciter')||'banna', gClip=0;
+function isGolden(){ return lsReciter.indexOf('g:')===0; }
+function goldenKey(){ return isGolden()?lsReciter.slice(2):null; }
 async function renderListen(){
   const idx=await getIndex();
   const sel=$('#lsSurah');
@@ -44,26 +52,66 @@ async function renderListen(){
   }
   const box=$('#lsReciters');
   box.innerHTML=RECITERS.map(r=>'<button class="chip'+(r.id===lsReciter?' on':'')+'" data-id="'+r.id+'">'+esc(r.name)+'</button>').join('');
-  box.innerHTML+=UNAVAILABLE.map(n=>'<button class="chip off" disabled>'+esc(n)+' <span style="opacity:.7;font-size:11px">(لا يوجد)</span></button>').join('');
+  const g=await getGolden();
+  Object.keys(g).forEach(k=>{
+    box.innerHTML+='<button class="chip gold'+(lsReciter==='g:'+k?' on':'')+'" data-gid="'+k+'">⭐ '+esc(g[k].name)+'</button>';
+  });
   box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
-    lsReciter=b.dataset.id; LS('nour_reciter',lsReciter);
+    lsReciter=b.dataset.id||('g:'+b.dataset.gid); LS('nour_reciter',lsReciter);
+    gClip=0;
     const wasPlaying=lsAudio&&!lsAudio.paused;
     stopListen(); renderListen();
     if(wasPlaying) playListen();
   });
+  const clipsBox=$('#lsClips'), surahSel=$('#lsSurah');
+  if(isGolden()){
+    const gk=g[goldenKey()];
+    if(surahSel) surahSel.style.display='none';
+    if(clipsBox&&gk){
+      clipsBox.style.display='block';
+      clipsBox.innerHTML=gk.clips.map((c,i)=>'<button class="ls-clip'+(i===gClip?' on':'')+'" data-ci="'+i+'">'+esc(c.t)+(c.p?' <span class="ls-part">جزء من السورة</span>':'')+'</button>').join('');
+      clipsBox.querySelectorAll('.ls-clip').forEach(cb=>cb.onclick=()=>{ gClip=+cb.dataset.ci; playListen(); });
+    }
+  } else {
+    if(surahSel) surahSel.style.display='';
+    if(clipsBox){ clipsBox.style.display='none'; clipsBox.innerHTML=''; }
+  }
   updListenUI();
 }
 function updListenUI(){
-  const r=RECITERS.find(x=>x.id===lsReciter);
-  getIndex().then(idx=>{
-    const s=idx.find(x=>x.n===lsSurah);
-    $('#lsNowName').textContent='سورة '+cleanName(s.name);
-  });
-  $('#lsNowReciter').textContent=r?r.name:'';
+  if(isGolden()){
+    getGolden().then(g=>{
+      const gk=g[goldenKey()]; const c=gk&&gk.clips[gClip];
+      $('#lsNowName').textContent=c?c.t+(c.p?' (جزء من السورة)':''):'';
+      $('#lsNowReciter').textContent=gk?gk.name:'';
+    });
+  } else {
+    const r=RECITERS.find(x=>x.id===lsReciter);
+    getIndex().then(idx=>{
+      const s=idx.find(x=>x.n===lsSurah);
+      $('#lsNowName').textContent='سورة '+cleanName(s.name);
+    });
+    $('#lsNowReciter').textContent=r?r.name:'';
+  }
   $('#lsState').textContent=lsAudio? (lsAudio.paused?'متوقف':'جارٍ التشغيل…') : '';
 }
 function playListen(){
   stopListen();
+  if(isGolden()){
+    getGolden().then(g=>{
+      const gk=g[goldenKey()]; if(!gk||!gk.clips[gClip]) return;
+      const c=gk.clips[gClip];
+      lsAudio=new Audio(goldenUrl(gk,c));
+      lsAudio.onerror=()=>{ $('#lsState').textContent='⚠ تعذر تحميل المقطع — جرّب مقطعًا آخر'; };
+      lsAudio.onended=()=>{ if(gClip<gk.clips.length-1){ gClip++; playListen(); renderListen(); } else { stopListen(); updListenUI(); } };
+      lsAudio.play().then(updListenUI).catch(()=>{ $('#lsState').textContent='⚠ اضغط تشغيل مرة أخرى'; });
+      const pb=$('#lsPlayBtn'); if(pb) pb.textContent='⏸ إيقاف';
+      updListenUI();
+      const clipsBox=$('#lsClips');
+      if(clipsBox) clipsBox.querySelectorAll('.ls-clip').forEach((el,i)=>el.classList.toggle('on',i===gClip));
+    });
+    return;
+  }
   const r=RECITERS.find(x=>x.id===lsReciter);
   lsAudio=new Audio(r.server+pad3(lsSurah)+'.mp3');
   lsAudio.onerror=()=>{ $('#lsState').textContent='⚠ تعذر تحميل التلاوة — جرّب شيخًا آخر أو تأكد من الاتصال'; };
@@ -263,8 +311,8 @@ window.show=function(v){
 };
 document.addEventListener('DOMContentLoaded',()=>{
   const b=$('#lsPlayBtn'); if(b) b.onclick=()=>{ if(lsAudio&&!lsAudio.paused){stopListen();updListenUI();} else playListen(); };
-  const nx=$('#lsNext'); if(nx) nx.onclick=()=>{ if(lsSurah<114){lsSurah++;$('#lsSurah').value=String(lsSurah);playListen();} };
-  const pv=$('#lsPrev'); if(pv) pv.onclick=()=>{ if(lsSurah>1){lsSurah--;$('#lsSurah').value=String(lsSurah);playListen();} };
+  const nx=$('#lsNext'); if(nx) nx.onclick=()=>{ if(isGolden()){ getGolden().then(g=>{ const gk=g[goldenKey()]; if(gk&&gClip<gk.clips.length-1){ gClip++; playListen(); renderListen(); } }); } else if(lsSurah<114){lsSurah++;$('#lsSurah').value=String(lsSurah);playListen();} };
+  const pv=$('#lsPrev'); if(pv) pv.onclick=()=>{ if(isGolden()){ if(gClip>0){ gClip--; playListen(); renderListen(); } } else if(lsSurah>1){lsSurah--;$('#lsSurah').value=String(lsSurah);playListen();} };
   const rb=$('#radioBtn'); if(rb) rb.onclick=toggleRadio;
   const pt=$('#prealertToggle'); if(pt) pt.onclick=togglePrealert;
   const btn=$('#dayAyahShare'); if(btn) btn.onclick=ayaCard;

@@ -437,3 +437,10 @@ body.night-reader .seerah-p{color:#e9cf9a}
 .rem-card{margin-top:6px}
 .rem-card img{width:100%;border-radius:14px;border:1px solid #f0c85a66;display:block}
 .ruqya-audio{border:1px solid #f0c85a55}
+
+.ls-clips{max-height:260px;overflow-y:auto;margin:8px 0;border:1px solid #334;border-radius:12px;background:#0d1430}
+.ls-clip{display:block;width:100%;text-align:right;padding:10px 12px;background:transparent;border:0;border-bottom:1px solid #1c2547;color:#e8ecff;font-family:Cairo;font-size:14px;cursor:pointer}
+.ls-clip:last-child{border-bottom:0}
+.ls-clip.on{background:#1a2450;color:#ffd76a}
+.ls-part{opacity:.75;font-size:11px;color:#ffb84d}
+.chip.gold{border-color:#8a6d1d;color:#ffd76a}
