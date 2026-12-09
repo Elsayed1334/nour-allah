@@ -464,8 +464,8 @@ function renderSch(){
   const q=normAr(($('#schSearch')||{}).value||'');
   const list=q.length>=2?d.filter(x=>normAr(x.t).includes(q)):d;
   if(!list.length){ box.innerHTML='<div class="sr-more">لا نتائج</div>'; return; }
-  box.innerHTML=list.slice(0,120).map((x,i)=>'<div class="ah-item sch-item" data-i="'+d.indexOf(x)+'"><span class="ah-badge">▶</span><span class="ah-snippet">'+esc(x.t)+'</span></div>').join('')+(list.length>120?'<div class="sr-more">أول ١٢٠ نتيجة — استخدم البحث للتضييق</div>':'');
-  box.querySelectorAll('.sch-item').forEach(el=>el.onclick=()=>playSch(+el.dataset.i));
+  box.innerHTML=list.slice(0,120).map((x,i)=>'<div class="ah-item sch-item" role="button" tabindex="0" data-i="'+d.indexOf(x)+'"><span class="ah-badge">▶</span><span class="ah-snippet">'+esc(x.t)+'</span></div>').join('')+(list.length>120?'<div class="sr-more">أول ١٢٠ نتيجة — استخدم البحث للتضييق</div>':'');
+  box.querySelectorAll('.sch-item').forEach(el=>{ el.onclick=()=>playSch(+el.dataset.i); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); playSch(+el.dataset.i); } }; });
 }
 function playSch(i){
   const tr=schData[schTab][i]; if(!tr) return;
