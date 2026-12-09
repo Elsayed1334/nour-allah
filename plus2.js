@@ -71,8 +71,13 @@ const RADIO_STREAMS=[
 let radioAudio=null, radioIdx=0;
 function renderRadio(){
   $('#radioNow').textContent=radioAudio?RADIO_STREAMS[radioIdx].name:'';
-  $('#radioState').textContent=radioAudio?(radioAudio.paused?'متوقف':'🟢 بث مباشر — جارٍ الاستماع'):'';
+  const st=!radioAudio?'':radioAudio.paused?'متوقف':(radioAudio._ok?'🟢 بث مباشر — جارٍ الاستماع':'⏳ جارٍ الاتصال بالبث…');
+  $('#radioState').textContent=st;
   $('#radioBtn').textContent=radioAudio?'⏸ إيقاف':'▶ استمع للبث المباشر';
+}
+function radioFail(){
+  if(radioIdx<RADIO_STREAMS.length-1){ radioIdx++; toast('البث الأساسي اتقطع — بنشغّل المحطة الاحتياطية'); tryRadio(); }
+  else { radioAudio=null; renderRadio(); $('#radioState').textContent='⚠ البث مش متاح دلوقتي — جرّب بعد شوية'; }
 }
 function toggleRadio(){
   if(radioAudio){ radioAudio.pause(); radioAudio=null; renderRadio(); return; }
@@ -80,14 +85,11 @@ function toggleRadio(){
 }
 function tryRadio(){
   radioAudio=new Audio(RADIO_STREAMS[radioIdx].url);
-  let ok=false;
-  radioAudio.onplaying=()=>{ ok=true; renderRadio(); };
-  radioAudio.onerror=()=>{
-    if(radioIdx<RADIO_STREAMS.length-1){ radioIdx++; toast('البث الأساسي اتقطع — بنشغّل المحطة الاحتياطية'); tryRadio(); }
-    else { radioAudio=null; $('#radioState').textContent='⚠ البث مش متاح دلوقتي — جرّب بعد شوية'; }
-  };
-  setTimeout(()=>{ if(radioAudio&&!ok&&!radioAudio.paused)return; if(radioAudio&&!ok&&radioAudio.readyState===0&&radioIdx<RADIO_STREAMS.length-1){ /* ننتظر خطأ أو تشغيل */ } },6000);
-  radioAudio.play().catch(()=>{});
+  radioAudio._ok=false;
+  radioAudio.onplaying=()=>{ radioAudio._ok=true; renderRadio(); };
+  radioAudio.onerror=()=>radioFail();
+  const p=radioAudio.play();
+  if(p&&p.catch)p.catch(()=>{ if(radioAudio&&!radioAudio._ok)radioFail(); });
   renderRadio();
 }
 
@@ -255,7 +257,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const pv=$('#lsPrev'); if(pv) pv.onclick=()=>{ if(lsSurah>1){lsSurah--;$('#lsSurah').value=String(lsSurah);playListen();} };
   const rb=$('#radioBtn'); if(rb) rb.onclick=toggleRadio;
   const pt=$('#prealertToggle'); if(pt) pt.onclick=togglePrealert;
-  const ac=$('#dayAyahCard'); if(ac){ const btn=$('#dayAyahShare'); if(btn) btn.onclick=ayaCard; }
+  const btn=$('#dayAyahShare'); if(btn) btn.onclick=ayaCard;
   $$('#moreTiles .mtile').forEach(t=>t.onclick=()=>show(t.dataset.view));
   homeReminders(); hadithOfDay();
 });
