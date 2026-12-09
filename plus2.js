@@ -356,3 +356,53 @@ window.show=function(v){
 };
 document.addEventListener('DOMContentLoaded',()=>{ bindAhSearch(); bindCity(); bindNight(); });
 })();
+
+/* ---------- 🕋 مباشر مكة — بث مرئي من المسجد الحرام ---------- */
+(function(){
+const $=s=>document.querySelector(s);
+const MAKKAH_HLS='https://win.holol.com/live/quran/playlist.m3u8';
+let mkVideo=null, mkHls=null, mkOn=false;
+function mkState(t){ const e=$('#makkahState'); if(e) e.textContent=t; }
+function mkStop(){
+  mkOn=false;
+  if(mkVideo){ mkVideo.pause(); mkVideo.removeAttribute('src'); mkVideo.load(); mkVideo.style.display='none'; }
+  if(mkHls){ try{ mkHls.destroy(); }catch(e){} mkHls=null; }
+  const b=$('#makkahBtn'); if(b) b.textContent='▶ شاهد البث المباشر';
+  mkState('');
+}
+function mkPlay(){
+  mkVideo=$('#makkahVideo'); if(!mkVideo) return;
+  const b=$('#makkahBtn');
+  mkVideo.style.display='block'; mkVideo.muted=false;
+  mkState('⏳ جارٍ الاتصال بالبث…');
+  const fail=()=>{ if(!mkOn) return; mkStop(); mkState('⚠ البث المرئي مش متاح دلوقتي — جرّب بعد شوية'); };
+  mkVideo.onerror=fail;
+  mkVideo.onplaying=()=>{ mkState('🟢 بث مباشر — جارٍ المشاهدة'); };
+  if(mkVideo.canPlayType('application/vnd.apple.mpegurl')){
+    mkVideo.src=MAKKAH_HLS;
+    mkVideo.play().catch(fail);
+  }else{
+    const sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/hls.js@1';
+    sc.onload=()=>{
+      if(window.Hls&&Hls.isSupported()){
+        mkHls=new Hls({liveSyncDurationCount:3});
+        mkHls.loadSource(MAKKAH_HLS);
+        mkHls.attachMedia(mkVideo);
+        mkHls.on(Hls.Events.MANIFEST_PARSED,()=>mkVideo.play().catch(fail));
+        mkHls.on(Hls.Events.ERROR,(e,d)=>{ if(d&&d.fatal) fail(); });
+      }else fail();
+    };
+    sc.onerror=fail;
+    document.head.appendChild(sc);
+  }
+  b.textContent='⏸ إيقاف';
+}
+function bindMakkah(){
+  const b=$('#makkahBtn'); if(!b||b._bound) return; b._bound=true;
+  b.onclick=()=>{ if(mkOn){ mkOn=false; mkStop(); } else { mkOn=true; mkPlay(); } };
+}
+const _show3=window.show;
+window.show=function(v){ _show3(v); if(v==='radio') bindMakkah(); };
+document.addEventListener('DOMContentLoaded',bindMakkah);
+})();
