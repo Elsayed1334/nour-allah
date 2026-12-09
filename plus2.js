@@ -271,24 +271,37 @@ const normAr=s=>String(s).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[�
 
 /* بحث الأحاديث */
 let ahSearchData=null, ahTimer=null;
+function renderAhList(list){
+  const box=$('#ahList'); box.innerHTML='';
+  list.forEach(h=>{
+    const el=document.createElement('div'); el.className='ah-item';
+    el.innerHTML='<span class="ah-badge">'+h.n+'</span><span class="ah-snippet">'+h.t.slice(0,55)+'…</span>';
+    el.onclick=()=>openHadithLocal(h);
+    box.appendChild(el);
+  });
+}
+function openHadithLocal(h){
+  $('#ahNum').textContent='الحديث '+h.n+' — عن '+h.r;
+  $('#ahText').textContent=h.t;
+  $('#ahMeta').textContent=h.src||'';
+  $('#ahListCard').style.display='none';$('#ahReaderCard').style.display='';
+}
 function bindAhSearch(){
   const inp=$('#ahSearch'); if(!inp||inp._bound)return; inp._bound=true;
   inp.addEventListener('input',()=>{
     clearTimeout(ahTimer);
     const q=normAr(inp.value.trim());
-    if(q.length<3){ if(window.loadAhadith)loadAhadith(); return; }
+    if(q.length<3){
+      if(ahSearchData) renderAhList(ahSearchData);
+      else if(window.loadAhadith) loadAhadith();
+      return;
+    }
     ahTimer=setTimeout(async()=>{
       if(!ahSearchData) ahSearchData=await (await fetch('data/ahadith.json')).json();
       const hits=ahSearchData.filter(h=>normAr(h.t).includes(q)||normAr(h.r||'').includes(q));
       const box=$('#ahList');
       if(!hits.length){ box.innerHTML='<div class="sr-more">لا نتائج — جرّب كلمة أخرى</div>'; return; }
-      box.innerHTML='';
-      hits.forEach(h=>{
-        const el=document.createElement('div'); el.className='ah-item';
-        el.innerHTML='<span class="ah-badge">'+h.n+'</span><span class="ah-snippet">'+h.t.slice(0,55)+'…</span>';
-        el.onclick=()=>{ inp.value=''; openHadith(h.n); };
-        box.appendChild(el);
-      });
+      renderAhList(hits);
     },300);
   });
 }
