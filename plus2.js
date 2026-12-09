@@ -262,8 +262,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.addEventListener('click',e=>{
     const t=e.target&&e.target.closest?e.target.closest('#moreTiles .mtile'):null;
     if(!t) return;
-    if(t.dataset.view==='makkah'){ window.show('radio'); setTimeout(()=>{ const b=document.getElementById('makkahBtn'); if(b) b.scrollIntoView({block:'center'}); },400); }
-    else window.show(t.dataset.view);
+    window.show(t.dataset.view);
   });
   homeReminders(); hadithOfDay();
 });
@@ -409,6 +408,6 @@ function bindMakkah(){
   b.onclick=()=>{ if(mkOn){ mkOn=false; mkStop(); } else { mkOn=true; mkPlay(); } };
 }
 const _show3=window.show;
-window.show=function(v){ _show3(v); if(v==='radio') bindMakkah(); };
+window.show=function(v){ _show3(v); if(v==='makkah') bindMakkah(); else if(mkOn) mkStop(); };
 document.addEventListener('DOMContentLoaded',bindMakkah);
 })();
