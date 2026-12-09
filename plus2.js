@@ -259,9 +259,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   const rb=$('#radioBtn'); if(rb) rb.onclick=toggleRadio;
   const pt=$('#prealertToggle'); if(pt) pt.onclick=togglePrealert;
   const btn=$('#dayAyahShare'); if(btn) btn.onclick=ayaCard;
-  $('#moreTiles .mtile').forEach(t=>t.onclick=()=>{
-    if(t.dataset.view==='makkah'){ show('radio'); setTimeout(()=>{ const b=document.getElementById('makkahBtn'); if(b) b.scrollIntoView({block:'center'}); },400); }
-    else show(t.dataset.view);
+  document.addEventListener('click',e=>{
+    const t=e.target&&e.target.closest?e.target.closest('#moreTiles .mtile'):null;
+    if(!t) return;
+    if(t.dataset.view==='makkah'){ window.show('radio'); setTimeout(()=>{ const b=document.getElementById('makkahBtn'); if(b) b.scrollIntoView({block:'center'}); },400); }
+    else window.show(t.dataset.view);
   });
   homeReminders(); hadithOfDay();
 });
