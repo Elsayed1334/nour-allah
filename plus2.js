@@ -28,8 +28,11 @@ const RECITERS=[
   {id:'shuraim', name:'سعود الشريم',           server:'https://cdn.mp3quran.net/audio/saud-shuraim/r1/'},
   {id:'dosari',  name:'ياسر الدوسري',          server:'https://cdn.mp3quran.net/audio/yasser-dosari/r1/'},
   {id:'abbad',   name:'فارس عباد',             server:'https://cdn.mp3quran.net/audio/fares-abbad/r1/'},
-  {id:'rifai',   name:'هاني الرفاعي',          server:'https://cdn.mp3quran.net/audio/hani-rifai/r1/'}
+  {id:'rifai',   name:'هاني الرفاعي',          server:'https://cdn.mp3quran.net/audio/hani-rifai/r1/'},
+  {id:'ayyub',   name:'محمد أيوب',             server:'https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/'}
 ];
+// القراء القدامى غير المتاحين كتسجيل كامل — تظهر أسماؤهم مع علامة «لا يوجد»
+const UNAVAILABLE=['طه الفشني','محمد البهتيمي','محمود عبد الحكم','عبد الفتاح الشعشاعي','إبراهيم الشعشاعي','محمد سلامة','عبد العظيم زاهر'];
 let lsSurah=1, lsAudio=null, lsReciter=LS('nour_reciter')||'banna';
 async function renderListen(){
   const idx=await getIndex();
@@ -41,6 +44,7 @@ async function renderListen(){
   }
   const box=$('#lsReciters');
   box.innerHTML=RECITERS.map(r=>'<button class="chip'+(r.id===lsReciter?' on':'')+'" data-id="'+r.id+'">'+esc(r.name)+'</button>').join('');
+  box.innerHTML+=UNAVAILABLE.map(n=>'<button class="chip off" disabled>'+esc(n)+' <span style="opacity:.7;font-size:11px">(لا يوجد)</span></button>').join('');
   box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
     lsReciter=b.dataset.id; LS('nour_reciter',lsReciter);
     const wasPlaying=lsAudio&&!lsAudio.paused;
