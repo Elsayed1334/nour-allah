@@ -1,3 +1,28 @@
+/* احتياطي: لو fetch مش متاح (التطبيق بيفتح من file://) نقرأ الملفات بـ XHR */
+(function(){
+  if(!window.fetch) return;
+  var _fetch=window.fetch.bind(window);
+  var isFile=(location.protocol==='file:');
+  window.fetch=function(input,init){
+    return _fetch(input,init).catch(function(err){
+      return new Promise(function(res,rej){
+        try{
+          var url=(typeof input==='string')?input:((input&&input.url)||'');
+          if(!url){ rej(err); return; }
+          if(isFile) url=url.split('?')[0];
+          var x=new XMLHttpRequest();
+          x.open('GET',url,true);
+          x.onload=function(){
+            if(x.status===200||x.status===0){ res(new Response(x.responseText,{status:200,headers:{'Content-Type':'application/json; charset=utf-8'}})); }
+            else { rej(err); }
+          };
+          x.onerror=function(){ rej(err); };
+          x.send();
+        }catch(e){ rej(err); }
+      });
+    });
+  };
+})();
 /* نور الله — v1.7.0 */
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
