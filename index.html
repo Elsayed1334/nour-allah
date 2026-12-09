@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1QWMDDZC1F"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -201,7 +201,11 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
     <div class="card radio-card">
       <div class="card-title">🕋 مباشر مكة — المسجد الحرام</div>
       <div class="radio-sub">بث مرئي مباشر من قناة القرآن الكريم — ٢٤ ساعة</div>
-      <video id="makkahVideo" playsinline muted style="display:none;width:100%;border-radius:14px;margin-bottom:10px;background:#000"></video>
+      <div class="mk-stage" id="makkahStage"><video id="makkahVideo" playsinline muted style="width:100%;display:block;background:#000"></video></div>
+      <div class="mk-tools" id="makkahTools" style="display:none">
+        <button class="btn gold" id="makkahFull">⛶ ملء الشاشة</button>
+        <button class="btn gold" id="makkahRot">🔄 تدوير للعرض</button>
+      </div>
       <button class="btn gold radio-btn" id="makkahBtn">▶ شاهد البث المباشر</button>
       <div class="radio-state" id="makkahState"></div>
     </div>
@@ -493,8 +497,8 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
   <button class="nav-btn" data-view="more"><span class="nav-ic">⋯</span>المزيد</button>
 </nav>
 
-<script src="app.js?v=29"></script>
+<script src="app.js?v=30"></script>
 <script src="vc.js?v=1"></script>
-<script src="plus2.js?v=29"></script>
+<script src="plus2.js?v=30"></script>
 </body>
 </html>

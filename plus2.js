@@ -370,15 +370,20 @@ let mkVideo=null, mkHls=null, mkOn=false;
 function mkState(t){ const e=$('#makkahState'); if(e) e.textContent=t; }
 function mkStop(){
   mkOn=false;
-  if(mkVideo){ mkVideo.pause(); mkVideo.removeAttribute('src'); mkVideo.load(); mkVideo.style.display='none'; }
+  mkExitFs();
+  if(mkVideo){ mkVideo.pause(); mkVideo.removeAttribute('src'); mkVideo.load(); }
   if(mkHls){ try{ mkHls.destroy(); }catch(e){} mkHls=null; }
+  const st=$('#makkahStage'); if(st) st.classList.remove('on');
+  const tl=$('#makkahTools'); if(tl) tl.style.display='none';
   const b=$('#makkahBtn'); if(b) b.textContent='▶ شاهد البث المباشر';
   mkState('');
 }
 function mkPlay(){
   mkVideo=$('#makkahVideo'); if(!mkVideo) return;
   const b=$('#makkahBtn');
-  mkVideo.style.display='block'; mkVideo.muted=false;
+  mkVideo.muted=false;
+  const st=$('#makkahStage'); if(st) st.classList.add('on');
+  const tl=$('#makkahTools'); if(tl) tl.style.display='flex';
   mkState('⏳ جارٍ الاتصال بالبث…');
   const fail=()=>{ if(!mkOn) return; mkStop(); mkState('⚠ البث المرئي مش متاح دلوقتي — جرّب بعد شوية'); };
   mkVideo.onerror=fail;
@@ -403,9 +408,42 @@ function mkPlay(){
   }
   b.textContent='⏸ إيقاف';
 }
+function mkUnlock(){ try{ if(screen.orientation&&screen.orientation.unlock) screen.orientation.unlock(); }catch(e){} }
+function mkExitFs(){
+  const st=$('#makkahStage'); if(st) st.classList.remove('mk-fake');
+  mkUnlock();
+  try{ if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+  else if(document.webkitFullscreenElement&&document.webkitExitFullscreen) document.webkitExitFullscreen(); }catch(e){}
+}
+function mkFakeFs(land){
+  const st=$('#makkahStage'); if(!st) return;
+  if(st.classList.contains('mk-fake')){ st.classList.remove('mk-fake'); mkUnlock(); return; }
+  st.classList.add('mk-fake');
+  if(land&&screen.orientation&&screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{});
+}
+function mkFull(land){
+  const st=$('#makkahStage'), v=mkVideo||$('#makkahVideo');
+  if(!st) return;
+  if(st.classList.contains('mk-fake')){ mkFakeFs(land); return; }
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+    if(land&&screen.orientation&&screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{});
+    return;
+  }
+  const lock=()=>{ if(land&&screen.orientation&&screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{}); };
+  if(st.requestFullscreen){ st.requestFullscreen().then(lock).catch(()=>mkFakeFs(land)); }
+  else if(st.webkitRequestFullscreen){ try{ st.webkitRequestFullscreen(); lock(); }catch(e){ mkFakeFs(land); } }
+  else if(v&&v.webkitEnterFullscreen){ try{ v.webkitEnterFullscreen(); }catch(e){ mkFakeFs(land); } }
+  else mkFakeFs(land);
+}
 function bindMakkah(){
   const b=$('#makkahBtn'); if(!b||b._bound) return; b._bound=true;
   b.onclick=()=>{ if(mkOn){ mkOn=false; mkStop(); } else { mkOn=true; mkPlay(); } };
+  const f=$('#makkahFull'); if(f) f.onclick=()=>mkFull(false);
+  const r=$('#makkahRot'); if(r) r.onclick=()=>mkFull(true);
+  const st=$('#makkahStage');
+  if(st) st.addEventListener('click',e=>{ if(st.classList.contains('mk-fake')&&e.target===st) mkFakeFs(false); });
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) mkUnlock(); });
+  document.addEventListener('webkitfullscreenchange',()=>{ if(!document.webkitFullscreenElement) mkUnlock(); });
 }
 const _show3=window.show;
 window.show=function(v){ _show3(v); if(v==='makkah') bindMakkah(); else if(mkOn) mkStop(); };
