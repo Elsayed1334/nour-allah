@@ -1,9 +1,9 @@
-const CACHE='nour-v43';
+const CACHE='nour-v44';
 const SHELL=[
   './','./index.html','./style.css?v=39','./app.js?v=39','./plus2.js?v=40','./manifest.json',
   './img/icon-192.png','./img/icon-512.png',
   './fonts/amiri-quran.woff2','./fonts/cairo-400.woff2','./fonts/cairo-700.woff2',
-  './data/index.json','./data/platforms.json',
+  './data/index.json','./data/platforms.json','./data/quiz.json','./quiz.js?v=1',
   './data/azkar/1_athkar.json','./data/azkar/2_quraan_ad3yah.json',
   './data/azkar/3_sunnah_ad3yah.json','./data/azkar/4_ruqiya.json',
   './data/azkar/6_allah_names.json','./data/salat.json','./data/qisas.json','./data/tahfeez.json','./data/manasik.json','./data/ahadith.json','./data/phrases.json',
