@@ -712,3 +712,49 @@ function fridayCardInject(force){
 window._fridayCardInject=fridayCardInject;
 document.addEventListener('DOMContentLoaded',()=>{ setTimeout(function(){fridayCardInject(false);},1200); });
 })();
+
+/* --- أدعية صوتية (حصن المسلم صوتي) --- */
+let duaData=null, duaAudio=null;
+async function injectDuasTile(){
+  const box=$('#azkarCats'); if(!box||$('#duasAudioTile')) return;
+  const t=document.createElement('div');
+  t.className='azkar-cat'; t.id='duasAudioTile';
+  t.innerHTML='<span class="ic">🎧</span><span class="nm">أدعية صوتية — حصن المسلم</span><span class="ct">١٣٤ دعاءً</span>';
+  box.appendChild(t);
+  t.onclick=openDuasAudio;
+}
+async function openDuasAudio(){
+  if(!duaData){ try{ duaData=await (await fetch('data/duas.json?v=1')).json(); }catch(e){ duaData=null; } }
+  if(!duaData) return;
+  $('#azkarCats').style.display='none';
+  $('#azkarItems').style.display='';
+  $('#azkarTitle').textContent='🎧 '+duaData.name;
+  const list=$('#azkarList');
+  list.innerHTML='<div class="sch-player" id="duaPlayer" style="display:none;position:static;margin-bottom:8px"><div class="sch-now" id="duaNow"></div><button class="btn gold" id="duaStop">⏸ إيقاف</button></div>'+
+    duaData.tracks.map((r,i)=>'<div class="ah-item" role="button" tabindex="0" data-i="'+i+'"><span class="ah-badge">▶</span><span class="ah-snippet">'+esc(r.t)+'</span></div>').join('');
+  list.querySelectorAll('.ah-item').forEach(el=>{ el.onclick=()=>playDua(+el.dataset.i); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); playDua(+el.dataset.i); } }; });
+  $('#duaStop').onclick=stopDua;
+}
+function duaUrl(r){ return 'https://archive.org/download/'+duaData.item+'/'+encodeURIComponent(r.f); }
+function playDua(i){
+  const r=duaData&&duaData.tracks[i]; if(!r) return;
+  stopDua();
+  duaAudio=new Audio(duaUrl(r));
+  duaAudio.onerror=()=>{ $('#duaNow').textContent='⚠ تعذر التشغيل — جرّب بعد شوية'; };
+  duaAudio.onended=()=>{ stopDua(); if(i<duaData.tracks.length-1) playDua(i+1); };
+  duaAudio.play().catch(()=>{});
+  $('#duaPlayer').style.display='flex';
+  $('#duaNow').textContent=r.t;
+  document.querySelectorAll('#azkarList .ah-badge').forEach(b=>b.textContent='▶');
+  const el=document.querySelector('#azkarList .ah-item[data-i="'+i+'"] .ah-badge');
+  if(el) el.textContent='🔊';
+}
+function stopDua(){
+  if(duaAudio){ duaAudio.pause(); duaAudio=null; }
+  const p=$('#duaPlayer'); if(p) p.style.display='none';
+  document.querySelectorAll('#azkarList .ah-badge').forEach(b=>b.textContent='▶');
+}
+const _show7=window.show;
+window.show=function(v){ _show7(v); if(v==='azkar'){ stopDua(); let n=0; const iv=setInterval(()=>{ n++; if($('#azkarCats .azkar-cat')) injectDuasTile(); if($('#duasAudioTile')||n>10) clearInterval(iv); },600); } };
+const _back=$('#azkarBack');
+if(_back){ _back.addEventListener('click',stopDua); }
