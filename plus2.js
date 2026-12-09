@@ -1,0 +1,262 @@
+/* نور الله — مزايا v1.9.0: استمع للقرآن بمشايخ مصر، إذاعة القرآن المصرية، التقويم الهجري، تنبيه قبل الأذان، حديث اليوم، تذكيرات، بطاقة آية */
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const LS=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
+const AR_D='٠١٢٣٤٥٦٧٨٩';
+const arNum=n=>String(n).replace(/\d/g,d=>AR_D[d]);
+const pad3=n=>String(n).padStart(3,'0');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function toast(msg){
+  let t=$('#p2toast');
+  if(!t){ t=document.createElement('div'); t.id='p2toast'; t.style.cssText='position:fixed;bottom:90px;right:16px;left:16px;background:#1a2350;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;z-index:999;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.4);transition:opacity .3s'; document.body.appendChild(t); }
+  t.textContent=msg; t.style.opacity='1'; t.style.display='block';
+  clearTimeout(t._h); t._h=setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.style.display='none',350)},3200);
+}
+
+/* ---------- 🎧 استمع للقرآن — مشايخ مصر ---------- */
+const RECITERS=[
+  {id:'banna',   name:'محمود علي البنا',     server:'https://cdn.mp3quran.net/audio/mahmoud-banna/r1/'},
+  {id:'husary',  name:'محمود خليل الحصري',   server:'https://cdn.mp3quran.net/audio/mahmoud-husary/r1/'},
+  {id:'basit',   name:'عبد الباسط عبد الصمد', server:'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/'},
+  {id:'minshawi',name:'محمد صديق المنشاوي',  server:'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/'},
+  {id:'mustafa', name:'مصطفى إسماعيل',        server:'https://cdn.mp3quran.net/audio/mustafa-ismail/r1/'},
+  {id:'afasy',   name:'مشاري العفاسي',        server:'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/'}
+];
+let lsSurah=1, lsAudio=null, lsReciter=LS('nour_reciter')||'banna';
+async function renderListen(){
+  const idx=await getIndex();
+  const sel=$('#lsSurah');
+  if(!sel.options.length){
+    sel.innerHTML=idx.map(s=>'<option value="'+s.n+'">'+arNum(s.n)+'. '+esc(cleanName(s.name))+'</option>').join('');
+    sel.value=String(lsSurah);
+    sel.onchange=()=>{ lsSurah=+sel.value; stopListen(); updListenUI(); };
+  }
+  const box=$('#lsReciters');
+  box.innerHTML=RECITERS.map(r=>'<button class="chip'+(r.id===lsReciter?' on':'')+'" data-id="'+r.id+'">'+esc(r.name)+'</button>').join('');
+  box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    lsReciter=b.dataset.id; LS('nour_reciter',lsReciter);
+    const wasPlaying=lsAudio&&!lsAudio.paused;
+    stopListen(); renderListen();
+    if(wasPlaying) playListen();
+  });
+  updListenUI();
+}
+function updListenUI(){
+  const r=RECITERS.find(x=>x.id===lsReciter);
+  getIndex().then(idx=>{
+    const s=idx.find(x=>x.n===lsSurah);
+    $('#lsNowName').textContent='سورة '+cleanName(s.name);
+  });
+  $('#lsNowReciter').textContent=r?r.name:'';
+  $('#lsState').textContent=lsAudio? (lsAudio.paused?'متوقف':'جارٍ التشغيل…') : '';
+}
+function playListen(){
+  stopListen();
+  const r=RECITERS.find(x=>x.id===lsReciter);
+  lsAudio=new Audio(r.server+pad3(lsSurah)+'.mp3');
+  lsAudio.onerror=()=>{ $('#lsState').textContent='⚠ تعذر تحميل التلاوة — جرّب شيخًا آخر أو تأكد من الاتصال'; };
+  lsAudio.onended=()=>{ if(lsSurah<114){ lsSurah++; $('#lsSurah').value=String(lsSurah); playListen(); } else { stopListen(); updListenUI(); } };
+  lsAudio.play().then(updListenUI).catch(()=>{ $('#lsState').textContent='⚠ اضغط تشغيل مرة أخرى'; });
+  $('#lsPlayBtn').textContent='⏸ إيقاف';
+}
+function stopListen(){ if(lsAudio){ lsAudio.pause(); lsAudio=null; } const b=$('#lsPlayBtn'); if(b) b.textContent='▶ تشغيل'; }
+
+/* ---------- 📻 إذاعة القرآن الكريم المصرية ---------- */
+const RADIO_STREAMS=[
+  {name:'إذاعة القرآن الكريم المصرية — القاهرة', url:'https://stream.radiojar.com/8s5u5tpdtwzuv'},
+  {name:'إذاعة القرآن الكريم — السعودية (احتياطية)', url:'https://stream.radiojar.com/0tpy1h0kxtzuv'}
+];
+let radioAudio=null, radioIdx=0;
+function renderRadio(){
+  $('#radioNow').textContent=radioAudio?RADIO_STREAMS[radioIdx].name:'';
+  $('#radioState').textContent=radioAudio?(radioAudio.paused?'متوقف':'🟢 بث مباشر — جارٍ الاستماع'):'';
+  $('#radioBtn').textContent=radioAudio?'⏸ إيقاف':'▶ استمع للبث المباشر';
+}
+function toggleRadio(){
+  if(radioAudio){ radioAudio.pause(); radioAudio=null; renderRadio(); return; }
+  radioIdx=0; tryRadio();
+}
+function tryRadio(){
+  radioAudio=new Audio(RADIO_STREAMS[radioIdx].url);
+  let ok=false;
+  radioAudio.onplaying=()=>{ ok=true; renderRadio(); };
+  radioAudio.onerror=()=>{
+    if(radioIdx<RADIO_STREAMS.length-1){ radioIdx++; toast('البث الأساسي اتقطع — بنشغّل المحطة الاحتياطية'); tryRadio(); }
+    else { radioAudio=null; $('#radioState').textContent='⚠ البث مش متاح دلوقتي — جرّب بعد شوية'; }
+  };
+  setTimeout(()=>{ if(radioAudio&&!ok&&!radioAudio.paused)return; if(radioAudio&&!ok&&radioAudio.readyState===0&&radioIdx<RADIO_STREAMS.length-1){ /* ننتظر خطأ أو تشغيل */ } },6000);
+  radioAudio.play().catch(()=>{});
+  renderRadio();
+}
+
+/* ---------- 🌙 التقويم الهجري والمناسبات ---------- */
+const HIJRI_MONTHS=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const OCCASIONS={'1/1':'رأس السنة الهجرية','1/10':'يوم عاشوراء','3/12':'المولد النبوي الشريف','7/27':'الإسراء والمعراج','8/15':'ليلة النصف من شعبان','9/1':'أول رمضان','9/27':'ليلة القدر (المتحرَّى عنها)','10/1':'عيد الفطر المبارك','12/9':'يوم عرفة','12/10':'عيد الأضحى المبارك'};
+function hijriOf(d){
+  const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);
+  const g=t=>+p.find(x=>x.type===t).value;
+  return {day:g('day'),month:g('month'),year:g('year')};
+}
+function renderHijri(){
+  const now=new Date(), h=hijriOf(now);
+  $('#hijriToday').textContent='اليوم: '+arNum(h.day)+' '+HIJRI_MONTHS[h.month-1]+' '+arNum(h.year)+' هـ';
+  const first=new Date(now); first.setDate(first.getDate()-(h.day-1));
+  // عدد أيام الشهر: جرّب 30 ثم تحقق
+  let dim=30;
+  const probe=new Date(first); probe.setDate(probe.getDate()+29);
+  if(hijriOf(probe).month!==h.month) dim=29;
+  const startDow=(first.getDay()+1)%7; // السبت أول الأسبوع
+  const DOW=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+  let html='<div class="hgrid">'+DOW.map(d=>'<div class="hdow">'+d+'</div>').join('');
+  for(let i=0;i<startDow;i++) html+='<div class="hcell empty"></div>';
+  const occList=[];
+  for(let d=1;d<=dim;d++){
+    const occ=OCCASIONS[h.month+'/'+d];
+    if(occ) occList.push({d,occ});
+    html+='<div class="hcell'+(d===h.day?' today':'')+(occ?' occ':'')+'">'+arNum(d)+(occ?'<span class="hstar">★</span>':'')+'</div>';
+  }
+  html+='</div>';
+  $('#hijriGrid').innerHTML=html;
+  $('#hijriTitle').textContent=HIJRI_MONTHS[h.month-1]+' '+arNum(h.year)+' هـ';
+  // مناسبات الشهر + أقرب مناسبة قادمة
+  let listHtml=occList.length?occList.map(o=>'<div class="hocc-row"><span class="hocc-day">'+arNum(o.d)+' '+HIJRI_MONTHS[h.month-1]+'</span><span>'+o.occ+'</span></div>').join(''):'<div class="hocc-none">مفيش مناسبات ثابتة الشهر ده</div>';
+  // أقرب مناسبة جاية (نبص 12 شهر قدام)
+  let next=null;
+  for(let add=0;add<370&&!next;add++){
+    const d=new Date(now); d.setDate(d.getDate()+add);
+    const hd=hijriOf(d), o=OCCASIONS[hd.month+'/'+hd.day];
+    if(o&&add>0) next={o,hd,add};
+  }
+  if(next) listHtml+='<div class="hocc-next">🗓 أقرب مناسبة: <b>'+next.o+'</b> — '+arNum(next.hd.day)+' '+HIJRI_MONTHS[next.hd.month-1]+' (بعد '+arNum(next.add)+' يوم تقريبًا)</div>';
+  $('#hijriOcc').innerHTML=listHtml;
+}
+
+/* ---------- ⏰ تنبيه قبل الأذان بـ ١٠ دقائق ---------- */
+function renderPrealert(){
+  const on=!!LS('nour_prealert');
+  $('#prealertToggle').classList.toggle('on',on);
+  $('#prealertState').textContent=on?'مفعّل — هيذكّرك قبل كل صلاة بـ ١٠ دقائق':'مش مفعّل';
+}
+async function togglePrealert(){
+  const on=!!LS('nour_prealert');
+  if(!on){
+    if('Notification' in window&&Notification.permission==='default'){ try{ await Notification.requestPermission(); }catch(e){} }
+    LS('nour_prealert',true);
+    toast('اتفعّل التنبيه ✅ هيذكّرك قبل الأذان بـ ١٠ دقائق والتطبيق مفتوح');
+  }else{
+    LS('nour_prealert',false);
+    toast('اتقفل التنبيه');
+  }
+  renderPrealert();
+}
+setInterval(()=>{
+  if(!LS('nour_prealert')||!timings)return;
+  const now=new Date();
+  for(const [k,nm] of PRAYERS){
+    if(k==='Sunrise')continue;
+    const at=toDate(timings[k]);
+    const diffMin=Math.round((at-now)/60000);
+    const key='nour_alerted_'+now.toDateString()+'_'+k;
+    if(diffMin===10&&!LS(key)){
+      LS(key,true);
+      const msg='⏰ باقي ١٠ دقائق على أذان '+nm+' ('+timings[k]+')';
+      toast(msg);
+      if('Notification' in window&&Notification.permission==='granted'){ try{ new Notification('نور الله',{body:msg}); }catch(e){} }
+      try{ const a=new Audio('audio/adhan-mulla.mp3'); a.volume=.5; a.play().catch(()=>{}); setTimeout(()=>{a.pause()},12000); }catch(e){}
+    }
+  }
+},20000);
+
+/* ---------- 📿 تذكيرات البيت: الكهف والصيام + حديث اليوم ---------- */
+async function homeReminders(){
+  const now=new Date(), dow=now.getDay(), h=hijriOf(now);
+  const rem=[];
+  if(dow===5) rem.push('📖 النهاردة الجمعة — متنساش سورة الكهف والإكثار من الصلاة على النبي ﷺ');
+  if(dow===1||dow===4) rem.push('🌙 النهاردة '+(dow===1?'الاثنين':'الخميس')+' — يُستحب صيامه');
+  if(h.day===12) rem.push('🌙 بكرة تبدأ الأيام البيض (١٣-١٤-١٥ من الشهر الهجري) — يُستحب صيامها');
+  if([13,14,15].includes(h.day)) rem.push('🌙 النهاردة من الأيام البيض — يُستحب الصيام');
+  const el=$('#remindLine');
+  if(el){ if(rem.length){ el.style.display=''; el.innerHTML=rem.map(r=>'<div class="rem-item">'+r+'</div>').join(''); } else el.style.display='none'; }
+}
+async function hadithOfDay(){
+  try{
+    const data=await (await fetch('data/ahadith.json')).json();
+    const pick=Math.floor(Date.now()/86400000)%data.length;
+    const hd=data[pick];
+    $('#dayHadithText').textContent=hd.t;
+    $('#dayHadithRef').textContent='حديث رقم '+arNum(hd.n)+' — الأربعون النووية';
+  }catch(e){}
+}
+
+/* ---------- 📷 بطاقة آية كصورة ---------- */
+function wrapText(ctx,text,maxW){
+  const words=text.split(' '),lines=[];let line='';
+  for(const w of words){
+    const test=line?line+' '+w:w;
+    if(ctx.measureText(test).width>maxW&&line){ lines.push(line); line=w; } else line=test;
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+async function ayaCard(){
+  const text=$('#dayAyahText').textContent, ref=$('#dayAyahRef').textContent;
+  if(!text){ toast('لسه مفيش آية محملة'); return; }
+  const cv=document.createElement('canvas'); cv.width=1080; cv.height=1080;
+  const ctx=cv.getContext('2d');
+  const g=ctx.createLinearGradient(0,0,1080,1080);
+  g.addColorStop(0,'#0a1230'); g.addColorStop(.55,'#141c46'); g.addColorStop(1,'#2a1a4e');
+  ctx.fillStyle=g; ctx.fillRect(0,0,1080,1080);
+  ctx.strokeStyle='rgba(240,200,90,.85)'; ctx.lineWidth=5;
+  ctx.strokeRect(38,38,1004,1004);
+  ctx.strokeStyle='rgba(240,200,90,.35)'; ctx.lineWidth=2;
+  ctx.strokeRect(56,56,968,968);
+  ctx.textAlign='center'; ctx.direction='rtl';
+  ctx.fillStyle='#f0c85a';
+  ctx.font='bold 46px Cairo, Arial';
+  ctx.fillText('﴿ ﴾',540,150);
+  ctx.fillStyle='#ffffff';
+  const lines=wrapText(ctx,text,880);
+  let fontSize=54;
+  ctx.font='bold '+fontSize+'px "Amiri Quran", Amiri, serif';
+  while(lines.length*(fontSize*1.9)>620&&fontSize>30){ fontSize-=4; ctx.font='bold '+fontSize+'px "Amiri Quran", Amiri, serif'; }
+  let y=540-((lines.length-1)*fontSize*1.9)/2;
+  for(const ln of lines){ ctx.fillText(ln,540,y); y+=fontSize*1.9; }
+  ctx.fillStyle='#c8b6ff'; ctx.font='36px Cairo, Arial';
+  ctx.fillText(ref,540,y+20);
+  ctx.fillStyle='#f0c85a'; ctx.font='bold 52px Cairo, Arial';
+  ctx.fillText('نور الله',540,930);
+  ctx.fillStyle='rgba(255,255,255,.55)'; ctx.font='26px Cairo, Arial';
+  ctx.fillText('تطبيق نور الله الإسلامي',540,978);
+  const fname='بطاقة-آية-نور-الله.png';
+  cv.toBlob(async blob=>{
+    const file=new File([blob],fname,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file],title:'آية من القرآن — نور الله'}); return; }catch(e){ if(e&&e.name==='AbortError')return; }
+    }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname; a.click();
+    toast('اتحفظت البطاقة كصورة ✅');
+  },'image/png');
+}
+
+/* ---------- ربط الشاشات ---------- */
+const _show=window.show;
+window.show=function(v){
+  _show(v);
+  if(v==='listen')renderListen();
+  if(v==='radio')renderRadio();
+  if(v==='hijri')renderHijri();
+  if(v==='times')renderPrealert();
+};
+document.addEventListener('DOMContentLoaded',()=>{
+  const b=$('#lsPlayBtn'); if(b) b.onclick=()=>{ if(lsAudio&&!lsAudio.paused){stopListen();updListenUI();} else playListen(); };
+  const nx=$('#lsNext'); if(nx) nx.onclick=()=>{ if(lsSurah<114){lsSurah++;$('#lsSurah').value=String(lsSurah);playListen();} };
+  const pv=$('#lsPrev'); if(pv) pv.onclick=()=>{ if(lsSurah>1){lsSurah--;$('#lsSurah').value=String(lsSurah);playListen();} };
+  const rb=$('#radioBtn'); if(rb) rb.onclick=toggleRadio;
+  const pt=$('#prealertToggle'); if(pt) pt.onclick=togglePrealert;
+  const ac=$('#dayAyahCard'); if(ac){ const btn=$('#dayAyahShare'); if(btn) btn.onclick=ayaCard; }
+  $$('#moreTiles .mtile').forEach(t=>t.onclick=()=>show(t.dataset.view));
+  homeReminders(); hadithOfDay();
+});
+})();
