@@ -121,33 +121,63 @@ function playListen(){
 }
 function stopListen(){ if(lsAudio){ lsAudio.pause(); lsAudio=null; } const b=$('#lsPlayBtn'); if(b) b.textContent='▶ تشغيل'; }
 
-/* ---------- 📻 إذاعة القرآن الكريم المصرية ---------- */
-const RADIO_STREAMS=[
-  {name:'إذاعة القرآن الكريم المصرية — القاهرة', url:'https://stream.radiojar.com/8s5u5tpdtwzuv'},
-  {name:'إذاعة القرآن الكريم — السعودية (احتياطية)', url:'https://stream.radiojar.com/0tpy1h0kxtzuv'}
+/* ---------- 📻 إذاعات القرآن الكريم ---------- */
+const RADIO_STATIONS=[
+  {n:"إذاعة القرآن الكريم المصرية — القاهرة", s:"بث مباشر ٢٤ ساعة", u:["https://stream.zeno.fm/tv0x28xvyc9uv","https://stream.radiojar.com/8s5u5tpdtwzuv"]},
+  {n:"ختمة القرآن الكامل", s:"مصحف متواصل", u:["https://backup.qurango.net/radio/mix"]},
+  {n:"تفسير القرآن الكريم", s:"تفسير متواصل", u:["https://backup.qurango.net/radio/tafseer","https://backup.qurango.net/radio/mukhtasartafsir"]},
+  {n:"أذكار الصباح", s:"أذكار وأدعية", u:["https://backup.qurango.net/radio/athkar_sabah"]},
+  {n:"أذكار المساء", s:"أذكار وأدعية", u:["https://backup.qurango.net/radio/athkar_masa"]},
+  {n:"الرقية الشرعية", s:"رقية متواصلة", u:["https://backup.qurango.net/radio/roqiah"]},
+  {n:"الشيخ عبد الرحمن السديس", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/abdulrahman_alsudaes"]},
+  {n:"الشيخ ماهر المعيقلي", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/maher"]},
+  {n:"الشيخ محمود خليل الحصري", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/mahmoud_khalil_alhussary","https://backup.qurango.net/radio/mahmoud_khalil_alhussary_mojawwad"]},
+  {n:"الشيخ محمد صديق المنشاوي", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/mohammed_siddiq_alminshawi"]},
+  {n:"الشيخ أحمد العجمي", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/ahmad_alajmy"]},
+  {n:"الشيخ سعد الغامدي", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/saad_alghamdi"]},
+  {n:"الشيخ سعود الشريم", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/saud_alshuraim"]},
+  {n:"الشيخ ياسر الدوسري", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/yasser_aldosari"]},
+  {n:"الشيخ مشاري العفاسي", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/mishary_alafasi"]},
 ];
-let radioAudio=null, radioIdx=0;
-function renderRadio(){
-  $('#radioNow').textContent=radioAudio?RADIO_STREAMS[radioIdx].name:'';
-  const st=!radioAudio?'':radioAudio.paused?'متوقف':(radioAudio._ok?'🟢 بث مباشر — جارٍ الاستماع':'⏳ جارٍ الاتصال بالبث…');
-  $('#radioState').textContent=st;
-  $('#radioBtn').textContent=radioAudio?'⏸ إيقاف':'▶ استمع للبث المباشر';
+let radioAudio=null, radioSel=0, radioTry=0;
+function renderRadioList(){
+  const box=$('#radioStations'); if(!box||box._built) return;
+  box.innerHTML=RADIO_STATIONS.map((st,i)=>'<button class="rad-item'+(i===radioSel?' on':'')+'" data-ri="'+i+'"><span class="rad-n">'+st.n+'</span><span class="rad-s">'+st.s+'</span></button>').join('');
+  box.querySelectorAll('.rad-item').forEach(b=>{ b.onclick=()=>pickRadio(+b.dataset.ri); });
+  box._built=true;
 }
+function markRadioList(){
+  const box=$('#radioStations'); if(!box) return;
+  box.querySelectorAll('.rad-item').forEach((b,i)=>b.classList.toggle('on',i===radioSel));
+}
+function renderRadio(){
+  renderRadioList(); markRadioList();
+  const st=RADIO_STATIONS[radioSel];
+  const now=$('#radioNow'); if(now) now.textContent=radioAudio?st.n:'';
+  const el=$('#radioState');
+  if(el) el.textContent=!radioAudio?'':radioAudio.paused?'متوقف':(radioAudio._ok?'🟢 بث مباشر — جارٍ الاستماع':'⏳ جارٍ الاتصال بالبث…');
+  const b=$('#radioBtn'); if(b) b.textContent=radioAudio?'⏸ إيقاف':'▶ تشغيل';
+}
+function stopRadio(){ if(radioAudio){ try{ radioAudio.pause(); radioAudio.src=''; }catch(e){} radioAudio=null; } }
+function pickRadio(i){ stopRadio(); radioSel=i; radioTry=0; markRadioList(); tryRadio(); }
 function radioFail(){
-  if(radioIdx<RADIO_STREAMS.length-1){ radioIdx++; toast('البث الأساسي اتقطع — بنشغّل المحطة الاحتياطية'); tryRadio(); }
-  else { radioAudio=null; renderRadio(); $('#radioState').textContent='⚠ البث مش متاح دلوقتي — جرّب بعد شوية'; }
+  const st=RADIO_STATIONS[radioSel];
+  if(radioTry<st.u.length-1){ radioTry++; toast('المصدر الأساسي مش شغال — بنجرّب مصدر بديل'); tryRadio(); return; }
+  stopRadio(); renderRadio();
+  const el=$('#radioState'); if(el) el.textContent='⚠ البث مش متاح دلوقتي — جرّب إذاعة تانية أو بعد شوية';
 }
 function toggleRadio(){
-  if(radioAudio){ radioAudio.pause(); radioAudio=null; renderRadio(); return; }
-  radioIdx=0; tryRadio();
+  if(radioAudio){ stopRadio(); renderRadio(); return; }
+  radioTry=0; tryRadio();
 }
 function tryRadio(){
-  radioAudio=new Audio(RADIO_STREAMS[radioIdx].url);
-  radioAudio._ok=false;
-  radioAudio.onplaying=()=>{ radioAudio._ok=true; renderRadio(); };
+  const st=RADIO_STATIONS[radioSel];
+  stopRadio();
+  radioAudio=new Audio(); radioAudio.preload='none'; radioAudio.src=st.u[radioTry]; radioAudio._ok=false;
+  radioAudio.onplaying=()=>{ if(radioAudio) radioAudio._ok=true; renderRadio(); };
   radioAudio.onerror=()=>radioFail();
   const p=radioAudio.play();
-  if(p&&p.catch)p.catch(()=>{ if(radioAudio&&!radioAudio._ok)radioFail(); });
+  if(p&&p.catch) p.catch(()=>{ if(radioAudio&&!radioAudio._ok) radioFail(); });
   renderRadio();
 }
 

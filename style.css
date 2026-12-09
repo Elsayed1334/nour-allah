@@ -444,3 +444,8 @@ body.night-reader .seerah-p{color:#e9cf9a}
 .ls-clip.on{background:#1a2450;color:#ffd76a}
 .ls-part{opacity:.75;font-size:11px;color:#ffb84d}
 .chip.gold{border-color:#8a6d1d;color:#ffd76a}
+.rad-list{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px;text-align:right}
+.rad-item{display:flex;flex-direction:column;gap:2px;width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:right;color:#e8ecff;font-family:Cairo;cursor:pointer}
+.rad-item.on{border-color:var(--gold);background:rgba(212,175,55,.16)}
+.rad-n{font-weight:700;font-size:15px;color:var(--gold2)}
+.rad-s{font-size:12px;opacity:.7}
