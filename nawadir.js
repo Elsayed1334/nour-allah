@@ -26,7 +26,7 @@ function play(i){
   stop();
   const c=g.clips[i];
   audio=new Audio('https://archive.org/download/'+c.i+'/'+encodeURIComponent(c.f));
-  audio.onerror=()=>{ const n=$('#nawNow'); if(n) n.textContent='⚠ تعذر التشغيل — جرّب تلاوة تانية'; };
+  audio.onerror=()=>{ const n=$('#nawNow'); if(n) n.innerHTML='⚠ تعذر التشغيل دلوقتي — <a href="https://archive.org/details/'+c.i+'" target="_blank" rel="noopener" style="color:#d4af37">افتح التلاوة على archive.org</a>'; };
   audio.onended=()=>{ if(i<g.clips.length-1) play(i+1); else stop(); };
   audio.play().catch(()=>{});
   const p=$('#nawPlayer'); if(p) p.style.display='flex';
