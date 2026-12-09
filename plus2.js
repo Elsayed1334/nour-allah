@@ -601,6 +601,23 @@ window.show=function(v){ _show5(v); if(v==='seerah') bindSeerah(); };
 const $=s=>document.querySelector(s);
 /* --- تابات السيرة --- */
 let srhVidLoaded=false;
+/* --- تاب الفيديو: أكتر من شيخ --- */
+const SRH_VID=[
+ {id:'sergany',n:'راغب السرجاني',list:'PL4aBqnO2MtcFT7jgUVs5WwYa9Vi053HeU',d:'السيرة النبوية كاملة — د. راغب السرجاني (٤٦ حلقة بالترتيب)'},
+ {id:'suwaidan',n:'طارق السويدان',list:'PLATlJNRzYr-C4scyewXpY0gQJ2nMB3Wbt',d:'سلسلة السيرة النبوية — د. طارق السويدان'},
+ {id:'awadi',n:'نبيل العوضي',list:'PLL_AO6N0hqD-2j5-VkCCIKBp7Wj2d5dRP',d:'برنامج السيرة النبوية — الشيخ نبيل العوضي'},
+ {id:'samir',n:'سمير مصطفى',list:'PL6C03BCFE87398A78',d:'سلسلة السيرة النبوية — الشيخ سمير مصطفى'}
+];
+let srhVidSel='sergany';
+function renderSeerahVideo(){
+  const box=$('#seerahVideoSeries'); if(!box) return;
+  box.innerHTML=SRH_VID.map(s=>'<button class="chip'+(s.id===srhVidSel?' on':'')+'" data-svid="'+s.id+'">'+s.n+'</button>').join('');
+  box.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ srhVidSel=c.dataset.svid; renderSeerahVideo(); });
+  const s=SRH_VID.find(x=>x.id===srhVidSel)||SRH_VID[0];
+  const note=$('#seerahVideoNote'); if(note) note.textContent=s.d;
+  const wrap=$('#seerahYtWrap');
+  if(wrap) wrap.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+s.list+'" title="'+s.d+'" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+}
 function bindSeerahTabs(){
   const tabs=$('#seerahTabs'); if(!tabs||tabs._bound) return; tabs._bound=true;
   tabs.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
@@ -611,10 +628,7 @@ function bindSeerahTabs(){
     const sa=$('#seerahAudio'); if(sa) sa.style.display=st==='audio'?'block':'none';
     if(st!=='audio') stopSeerahAudio();
     if(st==='audio') renderSeerahAudio();
-    if(st==='video'&&!srhVidLoaded){
-      srhVidLoaded=true;
-      $('#seerahYtWrap').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PL4aBqnO2MtcFT7jgUVs5WwYa9Vi053HeU" title="السيرة النبوية كاملة — راغب السرجاني" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
-    }
+    if(st==='video'&&!srhVidLoaded){ srhVidLoaded=true; renderSeerahVideo(); }
   });
 }
 const _show6=window.show;
