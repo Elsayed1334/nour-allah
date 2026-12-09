@@ -398,3 +398,15 @@ main{padding:14px 14px 20px;max-width:640px;margin:0 auto}
 .rem-item{background:linear-gradient(135deg,#1b2a52,#2a1f4d);border:1px solid #f0c85a55;border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:14px}
 .more-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mtile{background:#1a2350;color:#fff;border:1px solid #334;border-radius:12px;padding:14px 8px;font-size:14px;font-family:Cairo;cursor:pointer}
+
+/* v1.9.1 — دفعة ٢ */
+.city-row{display:flex;gap:8px;margin-top:10px}
+.city-row input{flex:1;background:#141c46;border:1px solid #2a3468;border-radius:12px;color:#fff;padding:10px 14px;font-family:inherit;font-size:15px}
+.city-row .btn{width:auto;margin:0;padding:10px 18px}
+body.night-reader{background:#000}
+body.night-reader #view-reader .reader-body{background:#000}
+body.night-reader #view-reader .ayah-line{color:#e9cf9a;line-height:2.3;text-shadow:none}
+body.night-reader #view-reader .ayah-block{border-color:#1c1608}
+body.night-reader #view-reader .bismillah{color:#e9cf9a}
+body.night-reader #view-reader .reader-info{color:#8a7a55}
+body.night-reader #view-reader .tafsir-box{background:#12100a;color:#cbb27f}

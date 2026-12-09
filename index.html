@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1QWMDDZC1F"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -128,6 +128,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
     <div class="reader-head">
       <button class="btn ghost" id="readerBack">‹ السور</button>
       <div class="reader-title" id="readerTitle"></div>
+      <button class="btn ghost" id="nightToggle">🌙 ليلي</button>
       <button class="btn ghost" id="tafsirToggle">التفسير</button>
     </div>
     <div class="reader-info" id="readerInfo"></div>
@@ -142,6 +143,11 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
       <div class="times-hijri" id="timesHijri"></div>
       <div class="times-list" id="timesList"></div>
       <button class="btn ghost" id="locBtn">تحديد موقعي تلقائيًا</button>
+      <div class="city-row">
+        <input type="text" id="cityInput" placeholder="مواقيت مدينة تانية — اكتب اسمها" autocomplete="off">
+        <button class="btn ghost" id="cityBtn">عرض</button>
+      </div>
+      <button class="btn ghost" id="cityReset" style="display:none">ارجع لموقعي</button>
       <div class="prealert-row">
         <button class="chip toggle" id="prealertToggle">⏰ تنبيه قبل الأذان بـ ١٠ دقائق</button>
         <div class="prealert-state" id="prealertState"></div>
@@ -342,6 +348,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
   <section class="view" id="view-ahadith">
     <div class="card" id="ahListCard">
       <div class="card-title">الأربعون النووية</div>
+      <div class="search-box" style="margin-bottom:10px"><input type="search" id="ahSearch" placeholder="ابحث في الأحاديث بكلمة…" autocomplete="off"></div>
       <p class="src-list">أربعون حديثًا جامعًا في أصول الدين، برواة كل حديث ومصدره.</p>
       <div id="ahList"></div>
     </div>
@@ -456,8 +463,8 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-1QWMDDZC1F');
   <button class="nav-btn" data-view="more"><span class="nav-ic">⋯</span>المزيد</button>
 </nav>
 
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 <script src="vc.js?v=1"></script>
-<script src="plus2.js?v=19"></script>
+<script src="plus2.js?v=20"></script>
 </body>
 </html>

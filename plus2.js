@@ -217,7 +217,7 @@ async function ayaCard(){
   ctx.textAlign='center'; ctx.direction='rtl';
   ctx.fillStyle='#f0c85a';
   ctx.font='bold 46px Cairo, Arial';
-  ctx.fillText('﴿ ﴾',540,150);
+  ctx.font='bold 64px Amiri, serif'; ctx.fillText('۞',540,160);
   ctx.fillStyle='#ffffff';
   const lines=wrapText(ctx,text,880);
   let fontSize=54;
@@ -261,4 +261,85 @@ document.addEventListener('DOMContentLoaded',()=>{
   $$('#moreTiles .mtile').forEach(t=>t.onclick=()=>show(t.dataset.view));
   homeReminders(); hadithOfDay();
 });
+})();
+
+/* ---------- دفعة ٢: بحث الأحاديث + مواقيت أي مدينة + وضع ليلي ---------- */
+(function(){
+
+const $=s=>document.querySelector(s);
+const normAr=s=>String(s).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+
+/* بحث الأحاديث */
+let ahSearchData=null, ahTimer=null;
+function bindAhSearch(){
+  const inp=$('#ahSearch'); if(!inp||inp._bound)return; inp._bound=true;
+  inp.addEventListener('input',()=>{
+    clearTimeout(ahTimer);
+    const q=normAr(inp.value.trim());
+    if(q.length<3){ if(window.loadAhadith)loadAhadith(); return; }
+    ahTimer=setTimeout(async()=>{
+      if(!ahSearchData) ahSearchData=await (await fetch('data/ahadith.json')).json();
+      const hits=ahSearchData.filter(h=>normAr(h.t).includes(q)||normAr(h.r||'').includes(q));
+      const box=$('#ahList');
+      if(!hits.length){ box.innerHTML='<div class="sr-more">لا نتائج — جرّب كلمة أخرى</div>'; return; }
+      box.innerHTML='';
+      hits.forEach(h=>{
+        const el=document.createElement('div'); el.className='ah-item';
+        el.innerHTML='<span class="ah-badge">'+h.n+'</span><span class="ah-snippet">'+h.t.slice(0,55)+'…</span>';
+        el.onclick=()=>{ inp.value=''; openHadith(h.n); };
+        box.appendChild(el);
+      });
+    },300);
+  });
+}
+
+/* مواقيت أي مدينة */
+function bindCity(){
+  const btn=$('#cityBtn'); if(!btn||btn._bound)return; btn._bound=true;
+  btn.onclick=async()=>{
+    const city=$('#cityInput').value.trim();
+    if(city.length<2)return;
+    btn.disabled=true; btn.textContent='جارٍ الجلب…';
+    try{
+      const d0=new Date();
+      const ds=String(d0.getDate()).padStart(2,'0')+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+d0.getFullYear();
+      const ck='nour_times_city_'+ds+'_'+city;
+      let data=JSON.parse(localStorage.getItem(ck)||'null');
+      if(!data){
+        const r=await fetch('https://api.aladhan.com/v1/timingsByCity/'+ds+'?city='+encodeURIComponent(city)+'&country='+encodeURIComponent('Saudi Arabia')+'&method=4');
+        const j=await r.json();
+        if(!j||!j.data||!j.data.timings) throw new Error('bad');
+        data=j.data; localStorage.setItem(ck,JSON.stringify(data));
+      }
+      timings=data.timings;
+      const hj=data.date.hijri;
+      $('#timesLoc').textContent='مدينة '+city+' — طريقة أم القرى';
+      $('#timesHijri').textContent=hj.weekday.ar+'، '+String(hj.day).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+' '+hj.month.ar+' '+String(hj.year).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+' هـ';
+      renderTimes();
+      $('#cityReset').style.display='';
+    }catch(e){
+      $('#timesLoc').textContent='مش قادر أجيب مواقيت «'+city+'» — اتأكد من الاسم أو جرّب بالإنجليزي';
+    }
+    btn.disabled=false; btn.textContent='عرض';
+  };
+  $('#cityInput').addEventListener('keydown',e=>{ if(e.key==='Enter')btn.click(); });
+  const rs=$('#cityReset'); if(rs&&!rs._bound){ rs._bound=true; rs.onclick=()=>{ rs.style.display='none'; $('#cityInput').value=''; loadTimes(false); }; }
+}
+
+/* الوضع الليلي للقراءة */
+function bindNight(){
+  const b=$('#nightToggle'); if(!b||b._bound)return; b._bound=true;
+  const apply=on=>{ document.body.classList.toggle('night-reader',on); b.textContent=on?'☀️ عادي':'🌙 ليلي'; };
+  apply(JSON.parse(localStorage.getItem('nour_night')||'false'));
+  b.onclick=()=>{ const on=!document.body.classList.contains('night-reader'); localStorage.setItem('nour_night',JSON.stringify(on)); apply(on); };
+}
+
+const _show2=window.show;
+window.show=function(v){
+  _show2(v);
+  if(v==='ahadith')bindAhSearch();
+  if(v==='times')bindCity();
+  if(v==='reader'||v==='quran')bindNight();
+};
+document.addEventListener('DOMContentLoaded',()=>{ bindAhSearch(); bindCity(); bindNight(); });
 })();
