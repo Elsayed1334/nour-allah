@@ -260,7 +260,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const pt=$('#prealertToggle'); if(pt) pt.onclick=togglePrealert;
   const btn=$('#dayAyahShare'); if(btn) btn.onclick=ayaCard;
   $('#moreTiles .mtile').forEach(t=>t.onclick=()=>{
-    if(t.dataset.view==='makkah'){ show('radio'); bindMakkah&&bindMakkah(); setTimeout(()=>{ const b=document.getElementById('makkahBtn'); if(b) b.scrollIntoView({block:'center'}); },400); }
+    if(t.dataset.view==='makkah'){ show('radio'); setTimeout(()=>{ const b=document.getElementById('makkahBtn'); if(b) b.scrollIntoView({block:'center'}); },400); }
     else show(t.dataset.view);
   });
   homeReminders(); hadithOfDay();
