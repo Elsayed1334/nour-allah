@@ -123,23 +123,31 @@ function stopListen(){ if(lsAudio){ lsAudio.pause(); lsAudio=null; } const b=$('
 
 /* ---------- 📻 إذاعات القرآن الكريم ---------- */
 const RADIO_STATIONS=[
-  {n:"إذاعة القرآن الكريم المصرية — القاهرة", s:"بث مباشر ٢٤ ساعة", u:["https://stream.zeno.fm/tv0x28xvyc9uv","https://stream.radiojar.com/8s5u5tpdtwzuv"]},
-  {n:"ختمة القرآن الكامل", s:"مصحف متواصل", u:["https://backup.qurango.net/radio/mix"]},
-  {n:"تفسير القرآن الكريم", s:"تفسير متواصل", u:["https://backup.qurango.net/radio/tafseer","https://backup.qurango.net/radio/mukhtasartafsir"]},
-  {n:"أذكار الصباح", s:"أذكار وأدعية", u:["https://backup.qurango.net/radio/athkar_sabah"]},
-  {n:"أذكار المساء", s:"أذكار وأدعية", u:["https://backup.qurango.net/radio/athkar_masa"]},
-  {n:"الرقية الشرعية", s:"رقية متواصلة", u:["https://backup.qurango.net/radio/roqiah"]},
-  {n:"الشيخ عبد الرحمن السديس", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/abdulrahman_alsudaes"]},
-  {n:"الشيخ ماهر المعيقلي", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/maher"]},
-  {n:"الشيخ محمود خليل الحصري", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/mahmoud_khalil_alhussary","https://backup.qurango.net/radio/mahmoud_khalil_alhussary_mojawwad"]},
-  {n:"الشيخ محمد صديق المنشاوي", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/mohammed_siddiq_alminshawi"]},
-  {n:"الشيخ أحمد العجمي", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/ahmad_alajmy"]},
-  {n:"الشيخ سعد الغامدي", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/saad_alghamdi"]},
-  {n:"الشيخ سعود الشريم", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/saud_alshuraim"]},
-  {n:"الشيخ ياسر الدوسري", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/yasser_aldosari"]},
-  {n:"الشيخ مشاري العفاسي", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/mishary_alafasi"]},
+  {n:"إذاعة القرآن الكريم المصرية — القاهرة", s:"بث مباشر ٢٤ ساعة", u:[
+    "https://stream.radiojar.com/8s5u5tpdtwzuv",
+    "https://n02.radiojar.com/8s5u5tpdtwzuv",
+    "https://n0d.radiojar.com/8s5u5tpdtwzuv",
+    "https://n0e.radiojar.com/8s5u5tpdtwzuv",
+    "https://stream.zeno.fm/tv0x28xvyc9uv",
+    "https://stream.zenolive.com/tv0x28xvyc9uv"]},
+  {n:"ختمة القرآن الكامل", s:"مصحف متواصل", u:["https://qurango.net/radio/mix","https://backup.qurango.net/radio/mix"]},
+  {n:"تفسير القرآن الكريم", s:"تفسير متواصل", u:["https://qurango.net/radio/tafseer","https://backup.qurango.net/radio/tafseer","https://qurango.net/radio/mukhtasartafsir"]},
+  {n:"أذكار الصباح", s:"أذكار وأدعية", u:["https://qurango.net/radio/athkar_sabah","https://backup.qurango.net/radio/athkar_sabah"]},
+  {n:"أذكار المساء", s:"أذكار وأدعية", u:["https://qurango.net/radio/athkar_masa","https://backup.qurango.net/radio/athkar_masa"]},
+  {n:"الرقية الشرعية", s:"رقية متواصلة", u:["https://qurango.net/radio/roqiah","https://backup.qurango.net/radio/roqiah"]},
+  {n:"الشيخ عبد الرحمن السديس", s:"تلاوة متواصلة", u:["https://qurango.net/radio/abdulrahman_alsudaes","https://backup.qurango.net/radio/abdulrahman_alsudaes"]},
+  {n:"الشيخ ماهر المعيقلي", s:"تلاوة متواصلة", u:["https://qurango.net/radio/maher","https://backup.qurango.net/radio/maher"]},
+  {n:"الشيخ محمود خليل الحصري", s:"تلاوة متواصلة", u:["https://qurango.net/radio/mahmoud_khalil_alhussary","https://backup.qurango.net/radio/mahmoud_khalil_alhussary","https://qurango.net/radio/mahmoud_khalil_alhussary_mojawwad"]},
+  {n:"الشيخ محمد صديق المنشاوي", s:"تلاوة متواصلة", u:["https://qurango.net/radio/mohammed_siddiq_alminshawi","https://backup.qurango.net/radio/mohammed_siddiq_alminshawi"]},
+  {n:"الشيخ أحمد العجمي", s:"تلاوة متواصلة", u:["https://qurango.net/radio/ahmad_alajmy","https://backup.qurango.net/radio/ahmad_alajmy"]},
+  {n:"الشيخ سعد الغامدي", s:"تلاوة متواصلة", u:["https://backup.qurango.net/radio/saad_alghamdi","https://qurango.net/radio/saad_alghamdi"]},
+  {n:"الشيخ سعود الشريم", s:"تلاوة متواصلة", u:["https://qurango.net/radio/saud_alshuraim","https://backup.qurango.net/radio/saud_alshuraim"]},
+  {n:"الشيخ ياسر الدوسري", s:"تلاوة متواصلة", u:["https://qurango.net/radio/yasser_aldosari","https://backup.qurango.net/radio/yasser_aldosari"]},
+  {n:"الشيخ مشاري العفاسي", s:"تلاوة متواصلة", u:["https://qurango.net/radio/mishary_alafasi","https://backup.qurango.net/radio/mishary_alafasi"]},
 ];
-let radioAudio=null, radioSel=0, radioTry=0;
+let radioAudio=null, radioSel=0, radioTry=0, radioTimer=null, radioWant=false;
+function clearRadioTimer(){ if(radioTimer){ clearTimeout(radioTimer); radioTimer=null; } }
+function nativeRadio(){ return (window.Android && typeof Android.radioPlay === 'function'); }
 function renderRadioList(){
   const box=$('#radioStations'); if(!box||box._built) return;
   box.innerHTML=RADIO_STATIONS.map((st,i)=>'<button class="rad-item'+(i===radioSel?' on':'')+'" data-ri="'+i+'"><span class="rad-n">'+st.n+'</span><span class="rad-s">'+st.s+'</span></button>').join('');
@@ -155,38 +163,67 @@ function renderRadio(){
   const st=RADIO_STATIONS[radioSel];
   const now=$('#radioNow'); if(now) now.textContent=radioAudio?st.n:'';
   const el=$('#radioState');
-  if(el) el.textContent=!radioAudio?'':radioAudio.paused?'متوقف':(radioAudio._ok?'🟢 بث مباشر — جارٍ الاستماع':'⏳ جارٍ الاتصال بالبث…');
+  if(el) el.textContent=!radioAudio?'':(radioAudio._ok?'🟢 بث مباشر — جارٍ الاستماع':'⏳ جارٍ الاتصال بالبث…');
   const b=$('#radioBtn'); if(b) b.textContent=radioAudio?'⏸ إيقاف':'▶ تشغيل';
 }
 function stopRadio(){
+  clearRadioTimer();
+  radioWant=false;
+  if(nativeRadio()){ try{ Android.radioStop(); }catch(e){} }
   if(!radioAudio) return;
   const a=radioAudio; radioAudio=null;
+  if(a._native){ try{ a.pause(); }catch(e){} return; }
   a.onplaying=null; a.onerror=null; a.onended=null;
   try{ a.pause(); a.src=''; }catch(e){}
 }
-function pickRadio(i){ stopRadio(); radioSel=i; radioTry=0; markRadioList(); tryRadio(); }
+function pickRadio(i){ stopRadio(); radioSel=i; radioTry=0; radioWant=true; markRadioList(); tryRadio(); }
+function radioOk(){
+  clearRadioTimer();
+  if(radioAudio) radioAudio._ok=true;
+  renderRadio();
+}
 function radioFail(){
+  clearRadioTimer();
   const st=RADIO_STATIONS[radioSel];
-  if(radioTry<st.u.length-1){ radioTry++; toast('المصدر الأساسي مش شغال — بنجرّب مصدر بديل'); tryRadio(); return; }
+  if(radioTry<st.u.length-1){
+    radioTry++;
+    if(radioTry>0) toast('بننجرب مصدر تاني للبث');
+    tryRadio();
+    return;
+  }
   stopRadio(); renderRadio();
   const el=$('#radioState'); if(el) el.textContent='⚠ البث مش متاح دلوقتي — جرّب إذاعة تانية أو بعد شوية';
 }
 function toggleRadio(){
   if(radioAudio){ stopRadio(); renderRadio(); return; }
-  radioTry=0; tryRadio();
+  radioTry=0; radioWant=true; tryRadio();
 }
 function tryRadio(){
   const st=RADIO_STATIONS[radioSel];
+  const url=st.u[radioTry];
+  clearRadioTimer();
+  if(nativeRadio()){
+    stopRadio();
+    radioWant=true;
+    radioAudio={_ok:false,_native:true,paused:false,pause:function(){ try{ Android.radioStop(); }catch(e){} }};
+    try{ Android.radioPlay(url); }catch(e){ radioFail(); return; }
+    radioTimer=setTimeout(()=>{ if(radioAudio&&!radioAudio._ok) radioFail(); }, 15000);
+    renderRadio();
+    return;
+  }
   stopRadio();
+  radioWant=true;
   const a=new Audio(); a.preload='none'; a._ok=false;
   radioAudio=a;
-  a.onplaying=()=>{ if(radioAudio===a){ a._ok=true; renderRadio(); } };
+  a.onplaying=()=>{ if(radioAudio===a) radioOk(); };
   a.onerror=()=>{ if(radioAudio===a) radioFail(); };
-  a.src=st.u[radioTry];
+  a.src=url;
   const p=a.play();
   if(p&&p.catch) p.catch(()=>{ if(radioAudio===a&&!a._ok) radioFail(); });
+  radioTimer=setTimeout(()=>{ if(radioAudio===a&&!a._ok) radioFail(); }, 15000);
   renderRadio();
 }
+window.NourRadio={onPlaying:function(){ radioOk(); }, onFail:function(){ radioFail(); }};
 
 /* ---------- 🌙 التقويم الهجري والمناسبات ---------- */
 const HIJRI_MONTHS=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
