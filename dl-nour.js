@@ -123,3 +123,45 @@
   document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ mgr(); paintBars(); },800); });
   window.NOUR_DL={download:download,saved:saved,used:used,clearAll:clearAll,fmt:fmt};
 })();
+
+/* ---- «شاهد لاحقًا» لأقسام يوتيوب (محتاجة نت) ---- */
+(function(){
+  var K='nour:later';
+  function list(){ try{ return JSON.parse(localStorage.getItem(K)||'[]'); }catch(e){ return []; } }
+  function save(a){ localStorage.setItem(K,JSON.stringify(a)); }
+  function add(o){ var a=list().filter(function(x){return x.id!==o.id}); a.unshift(o); save(a); }
+  function del(id){ save(list().filter(function(x){return x.id!==id})); }
+  function card(){
+    var host=document.querySelector('#view-more'); if(!host) return;
+    var el=document.getElementById('laterCard');
+    if(!el){ el=document.createElement('div'); el.className='card'; el.id='laterCard'; host.appendChild(el); }
+    var a=list();
+    var h='<div class="card-title">🔖 شاهد لاحقًا</div>';
+    if(!a.length){ h+='<div class="radio-sub" style="opacity:.75">مفيش حاجة محفوظة. من «السيرة» ← «شاهد السلسلة» اضغط «حفظ في شاهد لاحقًا». (الفيديوهات محتاجة نت عشان تتفرج.)</div>'; }
+    else {
+      h+=a.map(function(x){ return '<div class="later-row"><a href="'+x.url+'" target="_blank" rel="noopener">'+x.title+'</a><span class="later-note">محتاج نت</span><button class="btn ghost later-del" data-id="'+x.id+'">✕</button></div>'; }).join('');
+    }
+    el.innerHTML=h;
+    el.querySelectorAll('.later-del').forEach(function(b){ b.onclick=function(){ del(b.dataset.id); card(); }; });
+  }
+  function btnInSeerah(){
+    var wrap=document.getElementById('seerahYtWrap'); if(!wrap) return;
+    var box=document.getElementById('seerahVideo'); if(!box) return;
+    if(box.querySelector('#laterAdd')) return;
+    var b=document.createElement('button');
+    b.className='btn ghost'; b.id='laterAdd'; b.textContent='🔖 حفظ في «شاهد لاحقًا»';
+    b.style.marginTop='8px';
+    b.onclick=function(){
+      var chips=document.querySelectorAll('#seerahVideoSeries .chip');
+      var cur=document.querySelector('#seerahVideoSeries .chip.on');
+      var name=cur?cur.textContent:'سلسلة السيرة';
+      var note=document.getElementById('seerahVideoNote');
+      var ifr=wrap.querySelector('iframe');
+      var url=ifr?ifr.src.replace('/embed/videoseries?list=','/playlist?list=').replace('youtube-nocookie.com','youtube.com'):'https://www.youtube.com/';
+      add({id:'seerah:'+name,title:name,url:url});
+      b.textContent='✓ اتحفظ'; card();
+    };
+    box.appendChild(b);
+  }
+  setInterval(function(){ card(); btnInSeerah(); }, 2500);
+})();
