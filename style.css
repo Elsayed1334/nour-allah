@@ -557,3 +557,5 @@ nav{border-top:2px solid transparent;border-image:linear-gradient(90deg,#8c6239,
   .row:hover,.azkar-cat:hover,.ah-item:hover,.rad-item:hover,.ls-clip:hover{border-color:#c9a227;background:rgba(227,199,102,.08)}
 }
 :focus-visible{outline:2px solid #e3c766;outline-offset:2px}
+/* tap feedback */
+.card:active,.azkar-cat:active,.ah-item:active,.q-row:active{border-color:#e3c766 !important;background:linear-gradient(180deg,#14543f,#0f4735) !important}
