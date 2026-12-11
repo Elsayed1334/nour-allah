@@ -69,6 +69,20 @@ async function getSurah(n){
 function todayLine(){
   const d=new Date();
   $('#todayLine').textContent=d.toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const g=$('#todayGreg');
+  if(g) g.textContent=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+/* ساعة الهيدر: تتحدث كل ثانية */
+function hdrClockTick(){
+  const el=$('#hdrClock'); if(!el) return;
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  el.textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+}
+function hdrClockStart(){
+  hdrClockTick();
+  const now=new Date();
+  const msToNext=1000-now.getMilliseconds();
+  setTimeout(()=>{hdrClockTick();setInterval(hdrClockTick,1000);},msToNext);
 }
 async function ayahOfDay(){
   const idx=await getIndex();
@@ -425,6 +439,7 @@ async function buildPlatforms(){
 
 /* ---------- بدء ---------- */
 todayLine();
+try{hdrClockStart();}catch(e){}
 buildSurahList();
 buildAzkar();
 buildPlatforms();
