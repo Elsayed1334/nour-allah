@@ -155,7 +155,7 @@ async function buildSurahList(){
     '<div class="surah-item" data-n="'+s.n+'">'+
       '<div class="surah-num">'+arNum(s.n)+'</div>'+
       '<div class="surah-name">'+cleanName(s.name)+'</div>'+
-      '<div class="surah-meta">'+s.rev+'<br>'+arNum(s.c)+' '+ayahWord(s.c)+'</div>'+
+      '<div class="surah-meta">'+s.rev+' · '+arNum(s.c)+' '+ayahWord(s.c)+'</div>'+
     '</div>').join('');
   $$('#surahList .surah-item').forEach(el=>el.onclick=()=>openSurah(+el.dataset.n,1));
 }

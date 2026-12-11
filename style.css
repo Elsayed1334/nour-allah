@@ -125,8 +125,8 @@ main{padding:14px 14px 20px;max-width:640px;margin:0 auto}
   display:flex;align-items:center;justify-content:center;
   font-weight:700;font-size:14px;
 }
-.surah-name{flex:1;font-size:17px;font-weight:700}
-.surah-meta{font-size:12px;color:var(--ink-dim);text-align:left}
+.surah-name{flex:1;min-width:0;font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.surah-meta{font-size:12px;color:var(--ink-dim);text-align:center;line-height:1.6;white-space:nowrap;flex:0 0 auto;min-width:62px}
 
 /* Reader */
 .reader-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
@@ -622,3 +622,32 @@ nav{border-top:2px solid transparent;border-image:linear-gradient(90deg,#8c6239,
 .hdr-clock{grid-column:3;justify-self:start}
 .brand{grid-column:1;justify-self:end}
 .hdr-city{grid-column:2;justify-self:center;min-width:60px;max-width:34vw}
+
+
+/* ===== v2.5.10: إطار ذهبي 2px لكل صفوف السور + حشو داخلي مضبوط ===== */
+.surah-item{
+  border:2px solid #e3c766 !important;
+  box-shadow:0 0 0 1px rgba(227,199,102,.14),0 2px 8px rgba(201,162,39,.14) !important;
+  padding:13px 14px !important;gap:10px !important;align-items:center;
+  border-radius:14px;
+}
+.surah-num{flex:0 0 auto;border-width:2px}
+.surah-meta{padding-inline:4px}
+.surah-item:active{border-color:#ffd76a !important;background:linear-gradient(180deg,#14543f,#0f4735) !important}
+/* حشو داخلي موحّد لكل الصفوف عشان مفيش نص لازق في الحدود */
+.ah-item{padding:12px 14px !important}
+.ls-clip{padding:12px 14px !important}
+.rad-item{padding:12px 14px !important}
+.mtile{padding:14px 10px !important}
+.azkar-cat{padding:16px !important}
+.dhikr-card,.ayah-block,.sr-item,.src-list,.tafsir-box{
+  border:2px solid #e3c766 !important;
+  box-shadow:0 0 0 1px rgba(227,199,102,.14),0 2px 8px rgba(201,162,39,.14) !important;
+}
+@media(max-width:400px){
+  .surah-item{padding:12px 12px !important;gap:8px !important}
+  .surah-name{font-size:16px}
+  .surah-meta{font-size:11.5px;min-width:56px}
+  .ah-item,.ls-clip,.rad-item{padding:12px 12px !important}
+  .mtile{padding:12px 8px !important;font-size:13px}
+}
