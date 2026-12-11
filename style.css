@@ -469,5 +469,5 @@ nav{background:linear-gradient(180deg,#08301f,#04140f);border-top:2px solid var(
 .chip{border:1px solid var(--line)}
 .chip.on{background:linear-gradient(180deg,#d9b23a,#b8912a);color:#1b1206}
 /* شكل الكعبة (زخرفة) */
-#topbar .kaaba-deco{position:absolute;top:8px;inset-inline-start:12px;width:36px;height:36px;opacity:.55;pointer-events:none;z-index:0}
+#topbar .kaaba-deco{position:absolute;top:8px;inset-inline-end:14px;width:36px;height:36px;opacity:.55;pointer-events:none;z-index:0}
 .card-kaaba > *:not(.kaaba-deco){position:relative;z-index:1}
