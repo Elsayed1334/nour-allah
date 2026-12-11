@@ -10,7 +10,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 function toast(msg){
   let t=$('#p2toast');
-  if(!t){ t=document.createElement('div'); t.id='p2toast'; t.style.cssText='position:fixed;bottom:90px;right:16px;left:16px;background:#1a2350;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;z-index:999;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.4);transition:opacity .3s'; document.body.appendChild(t); }
+  if(!t){ t=document.createElement('div'); t.id='p2toast'; t.style.cssText='position:fixed;bottom:90px;right:16px;left:16px;background:#0e4636;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;z-index:999;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.4);transition:opacity .3s'; document.body.appendChild(t); }
   t.textContent=msg; t.style.opacity='1'; t.style.display='block';
   clearTimeout(t._h); t._h=setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.style.display='none',350)},3200);
 }
@@ -340,7 +340,7 @@ async function ayaCard(){
   const cv=document.createElement('canvas'); cv.width=1080; cv.height=1080;
   const ctx=cv.getContext('2d');
   const g=ctx.createLinearGradient(0,0,1080,1080);
-  g.addColorStop(0,'#0a1230'); g.addColorStop(.55,'#141c46'); g.addColorStop(1,'#2a1a4e');
+  g.addColorStop(0,'#0a3527'); g.addColorStop(.55,'#0e4636'); g.addColorStop(1,'#12523f');
   ctx.fillStyle=g; ctx.fillRect(0,0,1080,1080);
   ctx.strokeStyle='rgba(240,200,90,.85)'; ctx.lineWidth=5;
   ctx.strokeRect(38,38,1004,1004);
@@ -357,7 +357,7 @@ async function ayaCard(){
   while(lines.length*(fontSize*1.9)>620&&fontSize>30){ fontSize-=4; ctx.font='bold '+fontSize+'px "Amiri Quran", Amiri, serif'; }
   let y=540-((lines.length-1)*fontSize*1.9)/2;
   for(const ln of lines){ ctx.fillText(ln,540,y); y+=fontSize*1.9; }
-  ctx.fillStyle='#c8b6ff'; ctx.font='36px Cairo, Arial';
+  ctx.fillStyle='#cfe0d5'; ctx.font='36px Cairo, Arial';
   ctx.fillText(ref,540,y+20);
   ctx.fillStyle='#f0c85a'; ctx.font='bold 52px Cairo, Arial';
   ctx.fillText('نور الله',540,930);
@@ -760,7 +760,7 @@ function fridayCanvas(){
   const cv=document.createElement('canvas'); cv.width=1080; cv.height=1080;
   const ctx=cv.getContext('2d');
   const g=ctx.createLinearGradient(0,0,1080,1080);
-  g.addColorStop(0,'#0a1230'); g.addColorStop(.55,'#141c46'); g.addColorStop(1,'#1e3a2a');
+  g.addColorStop(0,'#0a3527'); g.addColorStop(.55,'#0e4636'); g.addColorStop(1,'#1e3a2a');
   ctx.fillStyle=g; ctx.fillRect(0,0,1080,1080);
   ctx.strokeStyle='rgba(240,200,90,.85)'; ctx.lineWidth=5; ctx.strokeRect(38,38,1004,1004);
   ctx.strokeStyle='rgba(240,200,90,.35)'; ctx.lineWidth=2; ctx.strokeRect(56,56,968,968);
@@ -772,7 +772,7 @@ function fridayCanvas(){
   ctx.fillStyle='#f0c85a'; ctx.font='bold 58px "Amiri Quran", Amiri, serif';
   ctx.fillText('سورة الكهف',540,420);
   ctx.fillText('سورة البقرة',540,510);
-  ctx.fillStyle='#c8b6ff'; ctx.font='34px Cairo, Arial';
+  ctx.fillStyle='#cfe0d5'; ctx.font='34px Cairo, Arial';
   ctx.fillText('«من قرأ سورة الكهف في يوم الجمعة',540,620);
   ctx.fillText('أضاء له من النور ما بين الجمعتين»',540,670);
   ctx.fillText('«اقرءوا البقرة فإن أخذها بركة وتركها حسرة»',540,750);
