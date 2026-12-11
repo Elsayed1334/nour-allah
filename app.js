@@ -68,7 +68,9 @@ async function getSurah(n){
 /* ---------- الرئيسية: التاريخ وآية اليوم ---------- */
 function todayLine(){
   const d=new Date();
-  $('#todayLine').textContent=d.toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  let hj='';
+  try{ hj=d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }catch(e){ hj=''; }
+  $('#todayLine').textContent=hj?hj+' هـ':d.toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'});
   const g=$('#todayGreg');
   if(g) g.textContent=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
