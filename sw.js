@@ -1,6 +1,6 @@
-const CACHE='nour-v71';
+const CACHE='nour-v72';
 const SHELL=[
-  './','./index.html','./style.css?v=10','./app.js?v=40','./plus2.js?v=44','./manifest.json',
+  './','./index.html','./style.css?v=11','./app.js?v=40','./plus2.js?v=44','./manifest.json',
   './img/icon-192.png','./img/icon-512.png','./img/kaaba.webp','./img/masjid-nabawi.webp',
   './fonts/amiri-quran.woff2','./fonts/cairo-400.woff2','./fonts/cairo-700.woff2',
   './data/index.json','./data/platforms.json','./data/quiz.json','./quiz.js?v=1','./data/cities.json','./mosques.js?v=3','./imsakiya.js?v=1','./wudu.js?v=1','./books.js?v=1','./data/books.json','./miracles.js?v=1','./data/miracles.json','./wallpapers.js?v=1','./fadail.js?v=1','./kids.js?v=1','./data/fadail.json','./data/kids.json','./nawadir.js?v=2','./data/nawadir.json',
