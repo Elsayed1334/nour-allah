@@ -1,4 +1,4 @@
-const CACHE='nour-v83';
+const CACHE='nour-v84';
 const SHELL=[
   './','./index.html','./style.css?v=23','./app.js?v=45','./plus2.js?v=45','./manifest.json',
   './img/icon-192.png','./img/icon-512.png','./img/kaaba.webp','./img/kaaba-card.webp','./img/masjid-nabawi.webp',

@@ -553,7 +553,7 @@ function mkHlsGo(s){
   mkHls=new Hls({liveSyncDurationCount:3});
   mkHls.loadSource(s.u);
   mkHls.attachMedia(v);
-  mkHls.on(Hls.Events.MANIFEST_PARSED,()=>{ v.play().catch(()=>{}); });
+  mkHls.on(Hls.Events.MANIFEST_PARSED,()=>{ try{ if(mkHls.levels&&mkHls.levels.length) mkHls.currentLevel=mkHls.levels.length-1; }catch(e){} v.play().catch(()=>{}); });
   mkHls.on(Hls.Events.ERROR,(e,d)=>{ if(d&&d.fatal&&mkOn) mkTryNext(); });
 }
 function mkStart(i){
