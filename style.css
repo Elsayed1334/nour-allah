@@ -583,7 +583,7 @@ nav{border-top:2px solid transparent;border-image:linear-gradient(90deg,#8c6239,
 }
 .brand-name,.brand-sub,.brand-date{text-shadow:0 2px 8px rgba(0,0,0,.85)}
 .brand-date{font-size:11px;color:#e9dfc4;opacity:.9;margin-top:1px}
-.hdr-clock{position:absolute;top:12px;inset-inline-start:56px;display:flex;align-items:center}
+.hdr-clock{position:absolute;top:16px;inset-inline-end:58px;display:flex;align-items:center}
 .hdr-clock span{
   font-size:15px;font-weight:700;color:#ffd76a;direction:ltr;letter-spacing:.5px;
   background:rgba(4,20,15,.45);border:1px solid rgba(227,199,102,.55);border-radius:10px;padding:3px 9px;
