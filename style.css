@@ -786,3 +786,7 @@ nav{border-top:2px solid transparent;border-image:linear-gradient(90deg,#8c6239,
   .brand-date{font-size:9.5px}
   .hdr-sadaqa{font-size:12.5px}
 }
+
+/* تصنيفات الخلفيات */
+.wp-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.wp-cats .chip{font-size:12.5px;padding:6px 10px}
