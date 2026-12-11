@@ -843,9 +843,11 @@ nav{border-top:2px solid transparent;border-image:linear-gradient(90deg,#8c6239,
 .mw-res{margin-top:16px;border:1px solid rgba(255,207,92,.35);border-radius:14px;padding:12px;background:rgba(255,255,255,.04)}
 .mw-rt{font-weight:800;color:#ffcf5c;margin-bottom:8px}
 .mw-tag{display:inline-block;background:rgba(255,207,92,.16);color:#ffcf5c;border-radius:8px;padding:3px 8px;font-size:12px;margin:0 0 8px 6px}
-.mw-table{width:100%;border-collapse:collapse;font-size:13px}
+.mw-table{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
 .mw-table th{text-align:right;color:#9db0d6;font-weight:700;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.12)}
-.mw-table td{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.07)}
+.mw-table td{padding:8px 3px;border-bottom:1px solid rgba(255,255,255,.07)}
+.mw-table th:nth-child(1),.mw-table td:nth-child(1){width:38%}
+.mw-table th:nth-child(4),.mw-table td:nth-child(4){white-space:nowrap;font-size:12px;width:27%}
 .mw-kind{display:block;font-size:11px;color:#9db0d6}
 .mw-notes{margin-top:10px;font-size:13px;line-height:1.7;color:#dfe6f5}
 .mw-notes ul{margin:6px 18px 0 0;padding:0}
