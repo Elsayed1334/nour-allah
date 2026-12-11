@@ -538,3 +538,22 @@ nav{border-top:2px solid transparent;border-image:linear-gradient(90deg,#8c6239,
 .rem-card img{border:0;border-radius:0}
 .rem-card .btn{margin:8px auto 10px;display:block}
 .img-credit{font-size:11px;color:var(--ink-dim);opacity:.82;margin-top:10px;line-height:1.7}
+
+/* ===== v2.5.4: تحديد/اختيار ذهبي واضح ===== */
+.nav-btn{position:relative;color:#c9a227}
+.nav-btn.active{color:#ffd76a}
+.nav-btn.active::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:3px;border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,#e3c766,#c9a227 60%,#b87333);box-shadow:0 0 6px rgba(227,199,102,.4)}
+.nav-btn.active .nav-ic{filter:drop-shadow(0 0 4px rgba(255,215,106,.55))}
+.chip.on,.mk-tab.active,.tab.on,.seg-btn.on,.tsb-goal.active,.dhikr-count.done{
+  background:linear-gradient(180deg,#e3c766,#c9a227) !important;color:#06231a !important;
+  border:1px solid #f2de9a !important;font-weight:700 !important}
+.rad-item.on,.ls-clip.on,.ah-item.on,.azkar-cat.on,.row.on,.q-row.on,.surah-row.on{
+  border:2px solid #e3c766 !important;background:linear-gradient(180deg,#14543f,#0f4735) !important;color:#ffd76a !important}
+.rad-item.on .rad-n,.row.on .nm,.surah-row.on .nm{color:#ffd76a !important}
+.card:focus-within{border-color:#e3c766}
+@media (hover:hover){
+  .card:hover{border-color:#c9a227;box-shadow:0 4px 18px rgba(201,162,39,.22)}
+  .row:hover,.azkar-cat:hover,.ah-item:hover,.rad-item:hover,.ls-clip:hover{border-color:#c9a227;background:rgba(227,199,102,.08)}
+}
+:focus-visible{outline:2px solid #e3c766;outline-offset:2px}
