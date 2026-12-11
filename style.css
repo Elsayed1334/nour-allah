@@ -618,3 +618,7 @@ nav{border-top:2px solid transparent;border-image:linear-gradient(90deg,#8c6239,
 .hdr-dhikr{position:static;margin:0;font-size:12px;line-height:1.6}
 .hdr-side{display:none !important}
 @media (max-width:360px){.hdr-clock span{font-size:12px}.brand-name{font-size:16px}.hdr-city{max-width:30vw;font-size:11px}}
+/* v2.5.9: الساعة على الشمال فعليًا في RTL + المدينة في النص */
+.hdr-clock{grid-column:3;justify-self:start}
+.brand{grid-column:1;justify-self:end}
+.hdr-city{grid-column:2;justify-self:center;min-width:60px;max-width:34vw}
