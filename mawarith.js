@@ -232,7 +232,7 @@ function calc(inp){
 
 /* ---------- الواجهة ---------- */
 const ST={};
-function money(n){ return n.toLocaleString('ar-EG',{maximumFractionDigits:2}); }
+function money(n){ return n.toLocaleString('en-US',{maximumFractionDigits:2}); }
 
 function renderMawarith(){
   const box=document.getElementById('mwBox'); if(!box) return;
