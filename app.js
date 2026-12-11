@@ -150,10 +150,21 @@ function renderReader(s,scrollTo){
 }
 function applyTafsirAll(){
   $$('#readerBody .tafsir-box').forEach(t=>t.classList.toggle('open',readerState.showTafsir));
-  $('#tafsirToggle').classList.toggle('on',readerState.showTafsir);
+  const _tt=$('#tafsirToggle');const _on=readerState.showTafsir;
+  _tt.classList.toggle('on',_on);
+  _tt.style.background=_on?'linear-gradient(180deg,#e3c766,#c9a227)':'';
+  _tt.style.color=_on?'#06231a':'';
   $('#tafsirToggle').textContent=readerState.showTafsir?'إخفاء التفسير':'التفسير';
 }
-$('#tafsirToggle').onclick=()=>{readerState.showTafsir=!readerState.showTafsir;applyTafsirAll();};
+$('#tafsirToggle').onclick=()=>{
+  readerState.showTafsir=!readerState.showTafsir;applyTafsirAll();
+  const b=$('#tafsirToggle'),on=readerState.showTafsir;
+  b.classList.toggle('on',on);
+  b.style.background=on?'linear-gradient(180deg,#e3c766,#c9a227)':'';
+  b.style.color=on?'#06231a':'';
+  b.style.fontWeight=on?'700':'';
+  b.style.borderColor=on?'#f2de9a':'';
+};
 $('#readerBack').onclick=()=>{
   $$('.view').forEach(e=>e.classList.remove('active'));
   $('#view-quran').classList.add('active');
