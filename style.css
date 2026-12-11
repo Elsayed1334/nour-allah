@@ -828,3 +828,25 @@ nav{border-top:2px solid transparent;border-image:linear-gradient(90deg,#8c6239,
 #topbar .hdr-center{direction:rtl;grid-column:2 !important;grid-row:1 !important;justify-self:center !important}
 #topbar .hdr-dhikr-card{direction:rtl;grid-column:3 !important;grid-row:1 !important;justify-self:end !important;max-width:32vw}
 #topbar .hdr-sadaqa{grid-column:1/-1 !important;grid-row:2 !important;justify-self:end !important}
+
+/* ⚖️ حاسبة المواريث */
+.mw-dis{background:rgba(255,207,92,.10);border:1px solid rgba(255,207,92,.35);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.7;color:#f3e6c8}
+.mw-amount{margin:12px 0}
+.mw-amount label{display:block;font-size:13px;color:#9db0d6;margin-bottom:6px}
+.mw-amount input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:16px}
+.mw-group{margin-top:12px;border:1px solid rgba(255,255,255,.10);border-radius:14px;overflow:hidden}
+.mw-gtitle{background:rgba(255,255,255,.06);padding:8px 12px;font-weight:800;font-size:14px;color:#ffcf5c}
+.mw-row{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-top:1px solid rgba(255,255,255,.07);font-size:14px}
+.mw-ctl{display:flex;align-items:center;gap:12px}
+.mw-ctl b{min-width:22px;text-align:center;font-size:15px;color:#ffcf5c}
+.mw-b{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.mw-res{margin-top:16px;border:1px solid rgba(255,207,92,.35);border-radius:14px;padding:12px;background:rgba(255,255,255,.04)}
+.mw-rt{font-weight:800;color:#ffcf5c;margin-bottom:8px}
+.mw-tag{display:inline-block;background:rgba(255,207,92,.16);color:#ffcf5c;border-radius:8px;padding:3px 8px;font-size:12px;margin:0 0 8px 6px}
+.mw-table{width:100%;border-collapse:collapse;font-size:13px}
+.mw-table th{text-align:right;color:#9db0d6;font-weight:700;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.12)}
+.mw-table td{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.07)}
+.mw-kind{display:block;font-size:11px;color:#9db0d6}
+.mw-notes{margin-top:10px;font-size:13px;line-height:1.7;color:#dfe6f5}
+.mw-notes ul{margin:6px 18px 0 0;padding:0}
+.mw-empty{margin-top:12px;color:#9db0d6;font-size:14px}
