@@ -1,9 +1,9 @@
-const CACHE='nour-v84';
+const CACHE='nour-v85';
 const SHELL=[
-  './','./index.html','./style.css?v=23','./app.js?v=45','./plus2.js?v=45','./manifest.json',
+  './','./index.html','./style.css?v=25','./app.js?v=45','./plus2.js?v=45','./manifest.json',
   './img/icon-192.png','./img/icon-512.png','./img/kaaba.webp','./img/kaaba-card.webp','./img/masjid-nabawi.webp',
   './fonts/amiri-quran.woff2','./fonts/cairo-400.woff2','./fonts/cairo-700.woff2',
-  './data/index.json','./data/platforms.json','./data/quiz.json','./quiz.js?v=1','./data/cities.json','./mosques.js?v=3','./imsakiya.js?v=1','./wudu.js?v=1','./books.js?v=1','./data/books.json','./miracles.js?v=1','./data/miracles.json','./wallpapers.js?v=1','./fadail.js?v=1','./kids.js?v=1','./data/fadail.json','./data/kids.json','./nawadir.js?v=2','./data/nawadir.json',
+  './data/index.json','./data/platforms.json','./data/quiz.json','./quiz.js?v=1','./data/cities.json','./mosques.js?v=3','./imsakiya.js?v=1','./wudu.js?v=1','./books.js?v=1','./data/books.json','./miracles.js?v=1','./data/miracles.json','./wallpapers.js?v=2','./fadail.js?v=1','./kids.js?v=1','./data/fadail.json','./img/wall/kaaba-01.webp','./img/wall/kaaba-01-thumb.webp','./img/wall/hajj-02.webp','./img/wall/hajj-02-thumb.webp','./img/wall/tawaf-03.webp','./img/wall/tawaf-03-thumb.webp','./img/wall/nabawi-04.webp','./img/wall/nabawi-04-thumb.webp','./img/wall/nabawi-05.webp','./img/wall/nabawi-05-thumb.webp','./img/wall/nabawi-06.webp','./img/wall/nabawi-06-thumb.webp','./img/wall/aqsa-07.webp','./img/wall/aqsa-07-thumb.webp','./img/wall/qubba-08.webp','./img/wall/qubba-08-thumb.webp','./img/wall/noor-09.webp','./img/wall/noor-09-thumb.webp','./img/wall/dhikr-10.webp','./img/wall/dhikr-10-thumb.webp','./img/wall/yusr-11.webp','./img/wall/yusr-11-thumb.webp','./img/wall/tasbih-12.webp','./img/wall/tasbih-12-thumb.webp','./data/kids.json','./nawadir.js?v=2','./data/nawadir.json',
   './data/azkar/1_athkar.json','./data/azkar/2_quraan_ad3yah.json',
   './data/azkar/3_sunnah_ad3yah.json','./data/azkar/4_ruqiya.json',
   './data/azkar/6_allah_names.json','./data/salat.json','./data/qisas.json','./data/tahfeez.json','./data/manasik.json','./data/ahadith.json','./data/phrases.json',

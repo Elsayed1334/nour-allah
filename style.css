@@ -656,3 +656,33 @@ nav{border-top:2px solid transparent;border-image:linear-gradient(90deg,#8c6239,
 .mk-stage:fullscreen iframe{width:100%;height:100%;aspect-ratio:auto}
 .mk-stage.mk-fake iframe{width:100%;height:100%;aspect-ratio:auto}
 #makkahYt{display:block}
+
+/* ===== خلفيات إسلامية (صور حقيقية) ===== */
+.wp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.wp-tile{position:relative;padding:0;border:2px solid #e3c766;border-radius:14px;overflow:hidden;background:#0b1a14;display:block;cursor:pointer;aspect-ratio:9/16;line-height:0}
+.wp-tile:active{border-color:#ffd76a;transform:scale(.985)}
+.wp-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.wp-tile-cap{position:absolute;right:0;left:0;bottom:0;padding:16px 8px 7px;font-size:12px;line-height:1.3;color:#fff;
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.82));text-align:center;font-family:"Cairo",sans-serif}
+.wp-credits{margin-top:14px;border:2px solid #e3c766;border-radius:12px;background:rgba(255,255,255,.03);padding:10px 12px}
+.wp-credits>summary{cursor:pointer;color:var(--gold2);font-size:14px;font-weight:700;list-style:none}
+.wp-credits>summary::-webkit-details-marker{display:none}
+.wp-credits>summary:before{content:"◂ ";color:var(--gold2)}
+.wp-credits[open]>summary:before{content:"▾ "}
+.wp-credits-in{margin-top:8px;font-size:12.5px;line-height:1.7;color:#cfe0d5}
+.wp-credits-in p{opacity:.8;margin:0 0 8px}
+.wp-cr-row{padding:4px 0;border-top:1px solid rgba(227,199,102,.18)}
+.wp-cr-row a{color:var(--gold2);text-decoration:none}
+
+/* معاينة الخلفية ملء الشاشة */
+.wp-ov{position:fixed;inset:0;z-index:1200;background:#05100c;display:none;flex-direction:column;padding:10px 12px 14px;gap:8px}
+.wp-ov.on{display:flex}
+.wp-ov-img{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.wp-ov-img img{max-width:100%;max-height:100%;object-fit:contain;border:2px solid #e3c766;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.wp-ov-info{flex:0 0 auto;text-align:center;line-height:1.5}
+.wp-ov-t{color:#f0d48a;font-weight:700;font-size:16px}
+.wp-ov-s{color:#cfe0d5;font-size:13px;font-weight:400}
+.wp-ov-c{color:#9fb5a9;font-size:11.5px;margin-top:2px}
+.wp-ov-btns{flex:0 0 auto;display:flex;gap:8px}
+.wp-ov-btns .btn{flex:1;margin:0;padding:12px 6px;font-size:14px}
+.wp-ov-btns .btn.ghost{flex:0 0 92px}
