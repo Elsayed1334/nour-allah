@@ -561,3 +561,16 @@ nav{border-top:2px solid transparent;border-image:linear-gradient(90deg,#8c6239,
 .card:active,.azkar-cat:active,.ah-item:active,.q-row:active{border-color:#e3c766 !important;background:linear-gradient(180deg,#14543f,#0f4735) !important}
 /* زر مختار (ليلي/التفسير) */
 .btn.on{background:linear-gradient(180deg,#e3c766,#c9a227) !important;color:#06231a !important;border:1px solid #f2de9a !important;font-weight:700 !important}
+
+/* ===== v2.5.5: إطار ذهبي واضح لكل الكروت والصفوف ===== */
+.card{border:2px solid #e3c766 !important;box-shadow:0 0 0 1px rgba(227,199,102,.18),0 2px 12px rgba(201,162,39,.20)}
+.card::before{display:none !important}
+.search-box input,.azkar-cat,.ah-item,.rad-item,.ls-clip,.rem-box,.src-list,.tafsir-box{
+  border:2px solid #e3c766 !important;box-shadow:0 0 0 1px rgba(227,199,102,.14),0 2px 8px rgba(201,162,39,.14)}
+.btn.ghost{border:2px solid #e3c766 !important}
+.card-title{color:#ffd76a}
+/* العنصر المختار/النشط أقوى */
+.card.on,.row.on,.azkar-cat.on,.ah-item.on,.rad-item.on,.ls-clip.on,.q-row.on{
+  border:3px solid #ffd76a !important;
+  background:linear-gradient(180deg,rgba(227,199,102,.18),rgba(201,162,39,.10)) !important;
+  color:#ffd76a !important;box-shadow:0 0 14px rgba(227,199,102,.28)}
