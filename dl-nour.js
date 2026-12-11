@@ -1,0 +1,125 @@
+/* نور الله — تحميل الصوت وحفظه للعمل أوفلاين */
+(function(){
+  var DB='nour-dl', ST='files', dbp=null;
+  function db(){ if(dbp) return dbp; dbp=new Promise(function(res,rej){ var r=indexedDB.open(DB,1); r.onupgradeneeded=function(){r.result.createObjectStore(ST)}; r.onsuccess=function(){res(r.result)}; r.onerror=function(){rej(r.error)}; }); return dbp; }
+  function store(m){ return db().then(function(d){ return d.transaction(ST,m).objectStore(ST); }); }
+  function rq(r){ return new Promise(function(res,rej){ r.onsuccess=function(){res(r.result)}; r.onerror=function(){rej(r.error)}; }); }
+  function get(k){ return store('readonly').then(function(s){ return rq(s.get(k)); }); }
+  function put(k,v){ return store('readwrite').then(function(s){ return rq(s.put(v,k)); }); }
+  function del(k){ return store('readwrite').then(function(s){ return rq(s.delete(k)); }); }
+  function keys(){ return store('readonly').then(function(s){ return rq(s.getAllKeys()); }); }
+  function fmt(n){ if(!n) return ''; return n>=1048576 ? (n/1048576).toFixed(1)+' م.ب' : Math.round(n/1024)+' ك.ب'; }
+  function keyOf(u){ return 'f:'+u; }
+
+  function headSize(u){ var ck='nsz:'+u, c=localStorage.getItem(ck); if(c) return Promise.resolve(+c);
+    return fetch(u,{method:'HEAD'}).then(function(r){ var n=+r.headers.get('content-length')||0; if(n) localStorage.setItem(ck,n); return n; }).catch(function(){return 0}); }
+
+  function download(url,onProg){
+    var k=keyOf(url), pk=k+'.part';
+    return get(pk).then(function(part){
+      var start=(part&&part.size)||0, h={};
+      if(start) h.Range='bytes='+start+'-';
+      return fetch(url,{headers:h}).then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        if(start && r.status===200){ start=0; part=null; }
+        var total=start, cr=r.headers.get('content-range'), cl=+r.headers.get('content-length')||0;
+        if(cr&&/\/(\d+)/.test(cr)) total=+cr.match(/\/(\d+)/)[1]; else if(cl) total=start+cl;
+        var chunks=(start&&part)?[part]:[], got=start, last=start;
+        var rd=r.body.getReader();
+        function pump(){ return rd.read().then(function(x){
+          if(x.done) return;
+          chunks.push(x.value); got+=x.value.length;
+          if(onProg) onProg(got,total);
+          if(got-last>1048576){ last=got; var so=new Blob(chunks); put(pk,so).catch(function(){}); chunks=[so]; }
+          return pump();
+        }); }
+        return pump().then(function(){
+          var b=new Blob(chunks,{type:'audio/mpeg'});
+          return put(k,b).then(function(){ return del(pk); }).then(function(){ if(onProg) onProg(b.size,b.size); return b.size; });
+        });
+      });
+    });
+  }
+
+  function saved(url){ return get(keyOf(url)).then(function(b){ return b?b.size:0; }).catch(function(){return 0}); }
+  function used(){ return keys().then(function(ks){ var t=0; return ks.reduce(function(p,k){ return p.then(function(){ return get(k).then(function(b){ if(b&&b.size&&k.indexOf('.part')<0) t+=b.size; }); }); },Promise.resolve()).then(function(){ return t; }); }).catch(function(){return 0}); }
+  function clearAll(){ return keys().then(function(ks){ return Promise.all(ks.map(del)); }).catch(function(){}); }
+
+  /* ---- اعتراض الصوت: نعرف الملف اللي شغال، ونفضّل النسخة المحفوظة ---- */
+  var OrigAudio=window.Audio;
+  window.__curAudio=null;
+  window.Audio=function(src){
+    var el=new OrigAudio();
+    el.__u=src||'';
+    if(src){
+      el.setAttribute('src',src);
+      saved(src).then(function(n){ if(n){ get(keyOf(src)).then(function(b){ if(b){ try{ el.src=URL.createObjectURL(b); }catch(e){} } }); } });
+    }
+    el.addEventListener('playing',function(){ window.__curAudio={el:el,url:el.__u||el.src}; paintBars(); });
+    return el;
+  };
+  window.Audio.prototype=OrigAudio.prototype;
+
+  /* ---- أزرار التحميل في مشغلات التطبيق ---- */
+  function bar(host){
+    if(!host || host.querySelector('.dlbtn')) return;
+    var b=document.createElement('button');
+    b.className='btn ghost dlbtn';
+    b.textContent='⬇ تحميل';
+    b.style.marginInlineStart='8px';
+    b.onclick=function(){
+      var c=window.__curAudio;
+      if(!c||!c.url){ b.textContent='شغّل الأول'; return; }
+      var u=c.url;
+      b.disabled=true;
+      download(u,function(g,t){ b.textContent = t? ('⏳ '+Math.round(g*100/t)+'%') : ('⏳ '+fmt(g)); })
+        .then(function(n){ b.disabled=false; b.textContent='✓ محفوظ ('+fmt(n)+')'; })
+        .catch(function(){ b.disabled=false; b.textContent='⚠ فشل، جرّب تاني'; });
+    };
+    host.appendChild(b);
+    var sz=document.createElement('span');
+    sz.className='dlsz'; sz.style.cssText='font-size:.72rem;opacity:.7;margin-inline-start:6px';
+    host.appendChild(sz);
+    var c=window.__curAudio;
+    if(c&&c.url) saved(c.url).then(function(n){ if(n){ b.textContent='✓ محفوظ ('+fmt(n)+')'; } else headSize(c.url).then(function(k){ sz.textContent=fmt(k); }); });
+  }
+  function paintBars(){
+    ['#lsPlayBtn','#schPlayer','#seerahAudioPlayer'].forEach(function(sel){
+      var host=document.querySelector(sel);
+      if(!host) return;
+      var parent = sel==='#lsPlayBtn' ? host.parentNode : host;
+      bar(parent);
+      var b=parent.querySelector('.dlbtn'), sz=parent.querySelector('.dlsz');
+      var c=window.__curAudio;
+      if(b&&c&&c.url){
+        saved(c.url).then(function(n){
+          if(n){ b.textContent='✓ محفوظ ('+fmt(n)+')'; if(sz) sz.textContent=''; }
+          else { b.textContent='⬇ تحميل'; headSize(c.url).then(function(k){ if(sz) sz.textContent=fmt(k); }); }
+        });
+      }
+    });
+  }
+
+  /* ---- إدارة التحميلات في قسم «المزيد» ---- */
+  function mgr(){
+    var host=document.querySelector('#view-more');
+    if(!host || document.getElementById('dlMgr')) return;
+    var d=document.createElement('div');
+    d.className='card'; d.id='dlMgr';
+    d.innerHTML='<div class="card-title">📥 التحميلات</div><div class="dlm-row"><span id="dlmSize">…</span><button class="btn ghost" id="dlmClear">مسح التحميلات</button></div><div class="radio-sub" style="opacity:.75">الملفات المحمّلة بتشتغل من غير نت. الحجم بيظهر بعد التحميل.</div>';
+    host.appendChild(d);
+    document.getElementById('dlmClear').onclick=function(){
+      if(!confirm('مسح كل الملفات المحمّلة؟')) return;
+      clearAll().then(function(){ refreshMgr(); });
+    };
+    refreshMgr();
+  }
+  function refreshMgr(){
+    var s=document.getElementById('dlmSize'); if(!s) return;
+    used().then(function(t){ s.textContent = t? ('المساحة المستخدمة: '+fmt(t)) : 'مفيش ملفات محمّلة'; });
+  }
+
+  setInterval(function(){ mgr(); refreshMgr(); paintBars(); }, 2000);
+  document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ mgr(); paintBars(); },800); });
+  window.NOUR_DL={download:download,saved:saved,used:used,clearAll:clearAll,fmt:fmt};
+})();

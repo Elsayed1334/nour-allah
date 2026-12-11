@@ -1,4 +1,4 @@
-const CACHE='nour-v59';
+const CACHE='nour-v60';
 const SHELL=[
   './','./index.html','./style.css?v=40','./app.js?v=40','./plus2.js?v=42','./manifest.json',
   './img/icon-192.png','./img/icon-512.png',
