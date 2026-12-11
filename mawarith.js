@@ -278,12 +278,11 @@ function paint(show){
   let h='<div class="mw-res"><div class="mw-rt">النتيجة</div>';
   if(r.awl) h+='<div class="mw-tag">عول: أصل المسألة '+r.awl.from+' ← '+r.awl.to+'</div>';
   if(r.radd) h+='<div class="mw-tag">ردّ: الباقي رجع لأصحاب الفروض</div>';
-  h+='<table class="mw-table"><thead><tr><th>الوارث</th><th>الكسر</th><th>النسبة</th><th>المبلغ</th></tr></thead><tbody>';
   r.rows.forEach(x=>{
-    const amt=amount? money(amount*x.frac.n/x.frac.d):'—';
-    h+='<tr><td>'+x.label+(x.count>1?' ('+x.count+')':'')+'<span class="mw-kind">'+x.kind+'</span></td><td>'+x.num+'/'+x.den+'</td><td>'+x.pct.toFixed(2)+'%</td><td>'+amt+'</td></tr>';
+    const amt=amount? money(amount*x.frac.n/x.frac.d)+' ريال':'';
+    h+='<div class="mw-item"><div class="mw-it-name">'+x.label+(x.count>1?' ('+x.count+')':'')+' <span class="mw-kind">'+x.kind+'</span></div>'
+      +'<div class="mw-it-val"><b>'+x.num+'/'+x.den+'</b><span>'+x.pct.toFixed(2)+'%</span>'+(amt?'<span>'+amt+'</span>':'')+'</div></div>';
   });
-  h+='</tbody></table>';
   if(r.blocked.length) h+='<div class="mw-notes"><b>حجب:</b><ul>'+r.blocked.map(b=>'<li>'+b+'</li>').join('')+'</ul></div>';
   if(r.notes.length) h+='<div class="mw-notes"><b>ملاحظات:</b><ul>'+r.notes.map(b=>'<li>'+b+'</li>').join('')+'</ul></div>';
   h+='<div class="mw-dis" style="margin-top:10px">راجع النتيجة مع عالم أو المحكمة قبل التنفيذ — الحالات النادرة (الجد مع الإخوة، المشتركة، الحمل، الخنثى) ليها تفاصيل مش داخلة هنا.</div></div>';
