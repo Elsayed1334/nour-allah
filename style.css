@@ -595,3 +595,8 @@ nav{border-top:2px solid transparent;border-image:linear-gradient(90deg,#8c6239,
 .hdr-city{font-size:11px;color:#e9dfc4;text-shadow:0 2px 8px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hdr-dhikr{font-size:12px;color:#ffd76a;margin-top:2px;transition:opacity .4s ease;text-shadow:0 2px 8px rgba(0,0,0,.85);white-space:nowrap}
 .hdr-dhikr.fade{opacity:0}
+/* كل الخانات: إطار ذهبي بارز (يشمل أزرار الأقسام/الشبكات) */
+.mtile,.mk-tab,.chip,.tah-prog,.azkar-cat,.ah-item,.rad-item,.ls-clip,.src-list,.tafsir-box,.search-box input,.time-row{
+  border:2px solid #e3c766 !important;box-shadow:0 0 0 1px rgba(227,199,102,.16),0 2px 8px rgba(201,162,39,.16) !important}
+.mtile{background:linear-gradient(180deg,rgba(18,82,63,.9),rgba(11,58,44,.95));color:#f7f3e8;font-weight:600}
+.mtile:active,.mtile.on{background:linear-gradient(180deg,rgba(227,199,102,.20),rgba(201,162,39,.12)) !important;color:#ffd76a !important;border-width:3px !important}
