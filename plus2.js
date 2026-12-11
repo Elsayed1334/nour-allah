@@ -496,48 +496,26 @@ document.addEventListener('DOMContentLoaded',()=>{ bindAhSearch(); bindCity(); b
 /* ---------- 🕋 مباشر مكة — بث مرئي من المسجد الحرام ---------- */
 (function(){
 const $=s=>document.querySelector(s);
-const MAKKAH_HLS='https://win.holol.com/live/quran/playlist.m3u8';
-let mkVideo=null, mkHls=null, mkOn=false;
+/* المصادر بالترتيب — أول واحد يشتغل هو اللي بيتعرض */
+const MK_SRC=[
+  {k:'hls',u:'https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8',n:'قناة القرآن الكريم — مكة'},
+  {k:'yt', ch:'UCos52azQNBgW63_9uDJoPDA', n:'يوتيوب — قناة القرآن الكريم'},
+  {k:'hls',u:'https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8',n:'قناة القرآن الكريم — قطر'}
+];
+const YT_LIVE='https://www.youtube.com/@SaudiQuranTv/live';
+let mkHls=null, mkFrame=null, mkOn=false, mkIdx=0, mkWatch=null;
+const VID=()=>document.querySelector('#makkahVideo');
 function mkState(t){ const e=$('#makkahState'); if(e) e.textContent=t; }
-function mkStop(){
-  mkOn=false;
-  mkExitFs();
-  if(mkVideo){ mkVideo.pause(); mkVideo.removeAttribute('src'); mkVideo.load(); }
+function mkBtn(t){ const b=$('#makkahBtn'); if(b) b.textContent=t; }
+function mkShowYt(show){ const y=$('#makkahYt'); if(y) y.style.display=show?'':'none'; }
+function mkSnd(show){ const s=$('#makkahSnd'); if(s) s.style.display=show?'':'none'; }
+function mkClearWatch(){ if(mkWatch){ clearTimeout(mkWatch); mkWatch=null; } }
+function mkClean(){
+  mkClearWatch();
   if(mkHls){ try{ mkHls.destroy(); }catch(e){} mkHls=null; }
-  const st=$('#makkahStage'); if(st) st.classList.remove('on');
-  const tl=$('#makkahTools'); if(tl) tl.style.display='none';
-  const b=$('#makkahBtn'); if(b) b.textContent='▶ شاهد البث المباشر';
-  mkState('');
-}
-function mkPlay(){
-  mkVideo=$('#makkahVideo'); if(!mkVideo) return;
-  const b=$('#makkahBtn');
-  mkVideo.muted=false;
-  const st=$('#makkahStage'); if(st) st.classList.add('on');
-  const tl=$('#makkahTools'); if(tl) tl.style.display='flex';
-  mkState('⏳ جارٍ الاتصال بالبث…');
-  const fail=()=>{ if(!mkOn) return; mkStop(); mkState('⚠ البث المرئي مش متاح دلوقتي — جرّب بعد شوية'); };
-  mkVideo.onerror=fail;
-  mkVideo.onplaying=()=>{ mkState('🟢 بث مباشر — جارٍ المشاهدة'); };
-  if(mkVideo.canPlayType('application/vnd.apple.mpegurl')){
-    mkVideo.src=MAKKAH_HLS;
-    mkVideo.play().catch(fail);
-  }else{
-    const sc=document.createElement('script');
-    sc.src='https://cdn.jsdelivr.net/npm/hls.js@1';
-    sc.onload=()=>{
-      if(window.Hls&&Hls.isSupported()){
-        mkHls=new Hls({liveSyncDurationCount:3});
-        mkHls.loadSource(MAKKAH_HLS);
-        mkHls.attachMedia(mkVideo);
-        mkHls.on(Hls.Events.MANIFEST_PARSED,()=>mkVideo.play().catch(fail));
-        mkHls.on(Hls.Events.ERROR,(e,d)=>{ if(d&&d.fatal) fail(); });
-      }else fail();
-    };
-    sc.onerror=fail;
-    document.head.appendChild(sc);
-  }
-  b.textContent='⏸ إيقاف';
+  if(mkFrame){ try{ mkFrame.remove(); }catch(e){} mkFrame=null; }
+  const v=VID();
+  if(v){ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} v.onerror=null; v.onplaying=null; v.style.display=''; }
 }
 function mkUnlock(){ try{ if(screen.orientation&&screen.orientation.unlock) screen.orientation.unlock(); }catch(e){} }
 function mkExitFs(){
@@ -546,6 +524,87 @@ function mkExitFs(){
   try{ if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(()=>{});
   else if(document.webkitFullscreenElement&&document.webkitExitFullscreen) document.webkitExitFullscreen(); }catch(e){}
 }
+function mkStop(){
+  mkOn=false; mkIdx=0;
+  mkClean();
+  const st=$('#makkahStage'); if(st){ st.classList.remove('on'); st.classList.remove('mk-fake'); }
+  const tl=$('#makkahTools'); if(tl) tl.style.display='none';
+  mkBtn('▶ شاهد البث المباشر'); mkShowYt(false); mkSnd(false); mkState('');
+  mkExitFs();
+}
+function mkAllFailed(){
+  mkClean(); mkOn=false;
+  mkBtn('▶ إعادة المحاولة');
+  mkShowYt(true); mkSnd(false);
+  mkState('⚠ كل المصادر مش متاحة دلوقتي — جرّب بعد شوية، أو افتح البث على يوتيوب');
+}
+function mkOk(name){
+  mkClearWatch();
+  mkState('🟢 بث مباشر — '+name);
+}
+function mkTryNext(){
+  if(!mkOn) return;
+  mkIdx++;
+  if(mkIdx>=MK_SRC.length){ mkAllFailed(); return; }
+  mkStart(mkIdx);
+}
+function mkHlsGo(s){
+  const v=VID(); if(!v){ mkTryNext(); return; }
+  mkHls=new Hls({liveSyncDurationCount:3});
+  mkHls.loadSource(s.u);
+  mkHls.attachMedia(v);
+  mkHls.on(Hls.Events.MANIFEST_PARSED,()=>{ v.play().catch(()=>{}); });
+  mkHls.on(Hls.Events.ERROR,(e,d)=>{ if(d&&d.fatal&&mkOn) mkTryNext(); });
+}
+function mkStart(i){
+  const s=MK_SRC[i]; if(!s){ mkAllFailed(); return; }
+  mkClean();
+  const st=$('#makkahStage'); if(st) st.classList.add('on');
+  const tl=$('#makkahTools'); if(tl) tl.style.display='flex';
+  mkBtn('⏸ إيقاف'); mkSnd(false);
+  mkState('⏳ جارٍ الاتصال بالبث… (المصدر '+(i+1)+' من '+MK_SRC.length+')');
+  if(s.k==='yt'){
+    const v=VID(); if(v) v.style.display='none';
+    const f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/live_stream?channel='+s.ch+'&autoplay=1&rel=0&playsinline=1';
+    f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');
+    f.setAttribute('allowfullscreen','');
+    f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;background:#000';
+    const host=(v&&v.parentNode)||st;
+    if(v&&v.nextSibling) host.insertBefore(f,v.nextSibling); else host.appendChild(f);
+    mkFrame=f;
+    f.onload=()=>{ if(mkOn&&mkFrame===f) mkOk(s.n); };
+    return;
+  }
+  const v=VID(); if(!v){ mkTryNext(); return; }
+  v.style.display=''; v.muted=false;
+  v.onplaying=()=>{ if(mkOn) mkOk(s.n); };
+  v.onerror=()=>{ if(mkOn) mkTryNext(); };
+  mkWatch=setTimeout(()=>{ if(mkOn&&!(v.currentTime>0)) mkTryNext(); }, 15000);
+  const playSafe=()=>{
+    v.play().then(()=>{}).catch(()=>{
+      v.muted=true; if(mkSnd) mkSnd(true);
+      const b=$('#makkahSnd'); if(b) b.textContent='🔊 تشغيل الصوت';
+      v.play().catch(()=>{});
+    });
+  };
+  if(v.canPlayType('application/vnd.apple.mpegurl')){
+    v.src=s.u; playSafe();
+  }else if(window.Hls&&Hls.isSupported()){
+    mkHlsGo(s); playSafe();
+  }else{
+    const sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/hls.js@1';
+    sc.onload=()=>{ if(window.Hls&&Hls.isSupported()){ mkHlsGo(s); playSafe(); } else mkTryNext(); };
+    sc.onerror=()=>mkTryNext();
+    document.head.appendChild(sc);
+  }
+}
+function mkPlay(){
+  mkOn=true; mkIdx=0;
+  mkShowYt(false); mkSnd(false);
+  mkStart(0);
+}
 function mkFakeFs(land){
   const st=$('#makkahStage'); if(!st) return;
   if(st.classList.contains('mk-fake')){ st.classList.remove('mk-fake'); mkUnlock(); return; }
@@ -553,7 +612,7 @@ function mkFakeFs(land){
   if(land&&screen.orientation&&screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{});
 }
 function mkFull(land){
-  const st=$('#makkahStage'), v=mkVideo||$('#makkahVideo');
+  const st=$('#makkahStage'), v=VID();
   if(!st) return;
   if(st.classList.contains('mk-fake')){ mkFakeFs(land); return; }
   if(document.fullscreenElement||document.webkitFullscreenElement){
@@ -568,9 +627,11 @@ function mkFull(land){
 }
 function bindMakkah(){
   const b=$('#makkahBtn'); if(!b||b._bound) return; b._bound=true;
-  b.onclick=()=>{ if(mkOn){ mkOn=false; mkStop(); } else { mkOn=true; mkPlay(); } };
+  b.onclick=()=>{ if(mkOn){ mkStop(); } else { mkPlay(); } };
   const f=$('#makkahFull'); if(f) f.onclick=()=>mkFull(false);
   const r=$('#makkahRot'); if(r) r.onclick=()=>mkFull(true);
+  const sd=$('#makkahSnd'); if(sd) sd.onclick=()=>{ const v=VID(); if(!v) return; v.muted=!v.muted; sd.textContent=v.muted?'🔇 الصوت مقفول':'🔊 الصوت شغال'; };
+  const yt=$('#makkahYt'); if(yt) yt.href=YT_LIVE;
   const st=$('#makkahStage');
   if(st) st.addEventListener('click',e=>{ if(st.classList.contains('mk-fake')&&e.target===st) mkFakeFs(false); });
   document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) mkUnlock(); });
@@ -580,7 +641,6 @@ const _show3=window.show;
 window.show=function(v){ _show3(v); if(v==='makkah') bindMakkah(); else if(mkOn) mkStop(); };
 document.addEventListener('DOMContentLoaded',bindMakkah);
 })();
-
 /* ---------- 🎙️ الشعراوي وكشك ---------- */
 (function(){
 const $=s=>document.querySelector(s);
