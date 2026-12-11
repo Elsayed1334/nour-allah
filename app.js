@@ -80,6 +80,41 @@ function hdrClockTick(){
   const d=new Date(),p=n=>String(n).padStart(2,'0');
   el.textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
 }
+/* سطر المدينة في الهيدر (بإذن المستخدم فقط) */
+async function hdrCityLine(){
+  const el=$('#hdrCity'); if(!el) return;
+  let loc=LS('nour_loc');
+  if(!loc&&navigator.geolocation){
+    try{
+      const pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:8000}));
+      loc={lat:+pos.coords.latitude.toFixed(3),lon:+pos.coords.longitude.toFixed(3),label:'حسب موقعك الحالي'};
+      LS('nour_loc',loc);
+    }catch(e){ loc=null; }
+  }
+  if(!loc){ el.textContent='📍 —'; return; }
+  let name=(loc.label&&loc.label.indexOf('افتراضي')<0&&loc.label.indexOf('موقعك')<0)?loc.label:'';
+  if(!name){
+    try{
+      const cs=await (await fetch('data/cities.json')).json();
+      let best=null,bd=1e9;
+      for(const c of cs){ const d=Math.pow(c.lat-loc.lat,2)+Math.pow(c.lon-loc.lon,2); if(d<bd){bd=d;best=c;} }
+      name=best?best.n:'';
+    }catch(e){}
+  }
+  el.textContent='📍 '+(name||'—');
+}
+/* سطر ذكر متغير كل ١٠ ثوانٍ */
+const HDR_ADHKAR=['سبحان الله','الحمد لله','لا إله إلا الله','الله أكبر','لا حول ولا قوة إلا بالله','أستغفر الله'];
+function hdrDhikrStart(){
+  const el=$('#hdrDhikr'); if(!el) return;
+  el.textContent=HDR_ADHKAR[0];
+  let i=0;
+  setInterval(()=>{
+    i=(i+1)%HDR_ADHKAR.length;
+    el.classList.add('fade');
+    setTimeout(()=>{ el.textContent=HDR_ADHKAR[i]; el.classList.remove('fade'); },420);
+  },10000);
+}
 function hdrClockStart(){
   hdrClockTick();
   const now=new Date();
@@ -442,6 +477,7 @@ async function buildPlatforms(){
 /* ---------- بدء ---------- */
 todayLine();
 try{hdrClockStart();}catch(e){}
+try{hdrDhikrStart();hdrCityLine();}catch(e){}
 buildSurahList();
 buildAzkar();
 buildPlatforms();
