@@ -91,7 +91,7 @@ async function hdrCityLine(){
       LS('nour_loc',loc);
     }catch(e){ loc=null; }
   }
-  if(!loc){ el.textContent='📍 —'; return; }
+  if(!loc){ el.textContent='📍 بريدة'; return; }   /* الافتراضي زي المواقيت */
   let name=(loc.label&&loc.label.indexOf('افتراضي')<0&&loc.label.indexOf('موقعك')<0)?loc.label:'';
   if(!name){
     try{
@@ -101,7 +101,7 @@ async function hdrCityLine(){
       name=best?best.n:'';
     }catch(e){}
   }
-  el.textContent='📍 '+(name||'—');
+  el.textContent='📍 '+(name||'بريدة');
 }
 /* سطر ذكر متغير كل ١٠ ثوانٍ */
 const HDR_ADHKAR=['سبحان الله','الحمد لله','لا إله إلا الله','الله أكبر','لا حول ولا قوة إلا بالله','أستغفر الله'];
