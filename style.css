@@ -395,7 +395,7 @@ main{padding:14px 14px 20px;max-width:640px;margin:0 auto}
 .hocc-next{margin-top:10px;padding:10px;border-radius:10px;background:#0a3527;font-size:14px}
 .hocc-none{color:#cfe0d5;text-align:center;padding:8px}
 .rem-box{margin-bottom:12px}
-.rem-item{background:linear-gradient(135deg,#1b2a52,#2a1f4d);border:1px solid #f0c85a55;border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+.rem-item{background:linear-gradient(135deg,#0e4636,#12523f);border:1px solid #c9a22755;border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:14px}
 .more-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mtile{background:#0e4636;color:#fff;border:1px solid #334;border-radius:12px;padding:14px 8px;font-size:14px;font-family:Cairo;cursor:pointer}
 
