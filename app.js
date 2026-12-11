@@ -150,6 +150,7 @@ function renderReader(s,scrollTo){
 }
 function applyTafsirAll(){
   $$('#readerBody .tafsir-box').forEach(t=>t.classList.toggle('open',readerState.showTafsir));
+  $('#tafsirToggle').classList.toggle('on',readerState.showTafsir);
   $('#tafsirToggle').textContent=readerState.showTafsir?'إخفاء التفسير':'التفسير';
 }
 $('#tafsirToggle').onclick=()=>{readerState.showTafsir=!readerState.showTafsir;applyTafsirAll();};

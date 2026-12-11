@@ -559,3 +559,5 @@ nav{border-top:2px solid transparent;border-image:linear-gradient(90deg,#8c6239,
 :focus-visible{outline:2px solid #e3c766;outline-offset:2px}
 /* tap feedback */
 .card:active,.azkar-cat:active,.ah-item:active,.q-row:active{border-color:#e3c766 !important;background:linear-gradient(180deg,#14543f,#0f4735) !important}
+/* زر مختار (ليلي/التفسير) */
+.btn.on{background:linear-gradient(180deg,#e3c766,#c9a227) !important;color:#06231a !important;border:1px solid #f2de9a !important;font-weight:700 !important}

@@ -478,7 +478,7 @@ function bindCity(){
 /* الوضع الليلي للقراءة */
 function bindNight(){
   const b=$('#nightToggle'); if(!b||b._bound)return; b._bound=true;
-  const apply=on=>{ document.body.classList.toggle('night-reader',on); b.textContent=on?'☀️ عادي':'🌙 ليلي'; };
+  const apply=on=>{ document.body.classList.toggle('night-reader',on); b.classList.toggle('on',on); b.textContent=on?'☀️ عادي':'🌙 ليلي'; };
   apply(JSON.parse(localStorage.getItem('nour_night')||'false'));
   b.onclick=()=>{ const on=!document.body.classList.contains('night-reader'); localStorage.setItem('nour_night',JSON.stringify(on)); apply(on); };
 }
