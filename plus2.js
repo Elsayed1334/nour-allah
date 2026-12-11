@@ -756,12 +756,20 @@ if(typeof _openAzkarCat==='function'){
 }
 
 /* --- بطاقة الجمعة: الكهف والبقرة --- */
-function fridayCanvas(){
+function fridayCanvas(photo){
   const cv=document.createElement('canvas'); cv.width=1080; cv.height=1080;
   const ctx=cv.getContext('2d');
   const g=ctx.createLinearGradient(0,0,1080,1080);
   g.addColorStop(0,'#0a3527'); g.addColorStop(.55,'#0e4636'); g.addColorStop(1,'#1e3a2a');
   ctx.fillStyle=g; ctx.fillRect(0,0,1080,1080);
+  if(photo&&photo.width){
+    const sc=Math.max(1080/photo.width,1080/photo.height);
+    const dw=photo.width*sc, dh=photo.height*sc;
+    ctx.drawImage(photo,(1080-dw)/2,(1080-dh)/2,dw,dh);
+    const ov=ctx.createLinearGradient(0,0,0,1080);
+    ov.addColorStop(0,'rgba(4,20,15,.80)'); ov.addColorStop(.45,'rgba(4,20,15,.74)'); ov.addColorStop(1,'rgba(4,20,15,.90)');
+    ctx.fillStyle=ov; ctx.fillRect(0,0,1080,1080);
+  }
   ctx.strokeStyle='rgba(240,200,90,.85)'; ctx.lineWidth=5; ctx.strokeRect(38,38,1004,1004);
   ctx.strokeStyle='rgba(240,200,90,.35)'; ctx.lineWidth=2; ctx.strokeRect(56,56,968,968);
   ctx.textAlign='center'; ctx.direction='rtl';
@@ -787,7 +795,8 @@ function fridayCardInject(force){
   const wrap=document.createElement('div'); wrap.className='rem-card';
   wrap.innerHTML='<img id="fridayCardImg" alt="بطاقة تذكير الجمعة: سورة الكهف وسورة البقرة"><button class="btn gold" id="fridayShare" style="margin-top:8px">📤 مشاركة البطاقة</button>';
   el.appendChild(wrap);
-  const cv=fridayCanvas();
+  const draw=photo=>{
+  const cv=fridayCanvas(photo);
   $('#fridayCardImg').src=cv.toDataURL('image/png');
   $('#fridayShare').onclick=()=>{
     cv.toBlob(async blob=>{
@@ -799,6 +808,11 @@ function fridayCardInject(force){
       toast('اتحفظت البطاقة كصورة ✅');
     },'image/png');
   };
+  };
+  const ph=new Image();
+  ph.onload=()=>draw(ph);
+  ph.onerror=()=>draw(null);
+  ph.src='img/masjid-nabawi.webp';
 }
 window._fridayCardInject=fridayCardInject;
 document.addEventListener('DOMContentLoaded',()=>{ setTimeout(function(){fridayCardInject(false);},1200); });
