@@ -1,5 +1,7 @@
 /* ⚖️ حاسبة المواريث — محرك الحساب + الواجهة
-   المذهب: الجمهور (فروض + عول + رد على طريقة الحنفية/الحنابلة)، والجد يحجب الإخوة على مذهب الحنفية.
+   المذهب: الجمهور (فروض + عول + رد على طريقة الحنفية/الحنابلة).
+   مسألة الجد مع الإخوة: خيار للمستخدم — الحنفية (الجد يحجب الإخوة، وهو الوضع الافتراضي)
+   أو الجمهور (الجد لا يحجب الإخوة، ويأخذ الأحظ له من المقاسمة أو ثلث الباقي أو السدس).
    النتائج استرشادية. */
 (function(){
 'use strict';
@@ -45,12 +47,13 @@ function calc(inp){
   const grandfather = father ? 0 : (inp.grandfather|0);
   const grandmother = mother ? 0 : (inp.grandmother|0);
   const husband=inp.husband|0, wives=inp.wives|0;
+  const school = inp.school==='jumhur' ? 'jumhur' : 'hanafi';
 
   const maleDesc = sons>0 || grandsons>0;
   const femaleDesc = daughters>0 || granddaughters>0;
   const anyDesc = sons+daughters+grandsons+granddaughters>0;
 
-  const sibBlocked = maleDesc || father>0 || grandfather>0;
+  const sibBlocked = maleDesc || father>0 || (grandfather>0 && school!=='jumhur');
   const fullBrothers = sibBlocked?0:(inp.fullBrothers|0);
   const fullSisters  = sibBlocked?0:(inp.fullSisters|0);
   let patBrothers = sibBlocked?0:(inp.patBrothers|0);
@@ -68,7 +71,8 @@ function calc(inp){
   if(inp.grandmother>0 && mother>0) out.blocked.push('الجدة محجوبة بالأم');
   if(inp.sons>0 && (inp.grandsons>0||inp.granddaughters>0)) out.blocked.push('أبناء الابن وبناته محجوبون بالابن');
   if((inp.fullBrothers||inp.fullSisters||inp.patBrothers||inp.patSisters) && maleDesc) out.blocked.push('الإخوة والأخوات محجوبون بالفرع الوارث الذكر');
-  if((inp.fullBrothers||inp.fullSisters||inp.patBrothers||inp.patSisters) && (father||inp.grandfather)) out.blocked.push('الإخوة والأخوات محجوبون بالأب أو الجد');
+  if((inp.fullBrothers||inp.fullSisters||inp.patBrothers||inp.patSisters) && (father || (inp.grandfather && school!=='jumhur'))) out.blocked.push('الإخوة والأخوات محجوبون بالأب أو الجد');
+
   if((inp.matBrothers||inp.matSisters) && (anyDesc||father||inp.grandfather)) out.blocked.push('الإخوة لأم محجوبون بالفرع الوارث أو بالأصل الذكر');
   if(inp.fullBrothers>0 && (inp.patBrothers||inp.patSisters)) out.blocked.push('الإخوة لأب محجوبون بالأخ الشقيق');
   if(inp.uncles && (maleDesc||father||inp.grandfather||sibCount)) out.blocked.push('الأعمام محجوبون');
@@ -101,9 +105,10 @@ function calc(inp){
     else if(femaleDesc) put('father','الأب',1,F(1,6));
     else put('father','الأب',1,F(1,6)); /* مع الباقي عصبة — التفصيل تحت */
   }
-  if(grandfather){
-    if(maleDesc) put('grandfather','الجد',1,F(1,6));
-    else put('grandfather','الجد',1,F(1,6));
+  const jumhurJadd = (school==='jumhur' && grandfather>0 && !father && !maleDesc && (fullBrothers>0 || patBrothers>0));
+  if(jumhurJadd) out.notes.push('مذهب الجمهور: الجد لا يحجب الإخوة، ويأخذ الأحظ له من المقاسمة أو ثلث الباقي أو السدس.');
+  if(grandfather && !jumhurJadd){
+    put('grandfather','الجد',1,F(1,6));
   }
 
   /* البنات */
@@ -159,7 +164,31 @@ function calc(inp){
   }
   fixed.forEach(f=>pushRow(f.key,f.label,f.count,f.frac,'فرض'));
 
-  if(hasResid){
+  if(hasResid && jumhurJadd){
+    /* ===== مذهب الجمهور: الجد مع الإخوة ===== */
+    const brothers = fullBrothers>0 ? fullBrothers : patBrothers;
+    const sisters  = fullBrothers>0 ? fullSisters  : patSisters;
+    let best=null, bestLabel='';
+    if(brothers>0){
+      const parts = 2*(brothers+1) + sisters;          /* الجد كأخ ذكر */
+      const q = mul(resid, F(2,parts));
+      if(!best || cmp(q,best)>0){ best=q; bestLabel='المقاسمة (يعامل كأخ)'; }
+    }
+    const third = mul(resid, F(1,3));
+    if(!best || cmp(third,best)>0){ best=third; bestLabel='ثلث الباقي'; }
+    const sixth = F(1,6);
+    if(cmp(sixth,best)>0){ best=sixth; bestLabel='السدس'; }
+    pushRow('grandfather','الجد (مذهب الجمهور)',1,best,'فرض/تعصيب');
+    const rest = sub(resid,best);
+    if(cmp(rest,F(0,1))>0 && brothers+sisters>0){
+      const parts2 = brothers*2 + sisters;
+      const unit = div(rest, F(parts2,1));
+      if(brothers>0) pushRow(fullBrothers>0?'fullBrothers':'patBrothers', fullBrothers>0?'الإخوة الأشقاء':'الإخوة لأب', brothers, mul(unit,F(brothers*2,1)),'تعصيب — ضعف الأنثى');
+      if(sisters>0)  pushRow(fullBrothers>0?'fullSisters':'patSisters',  fullBrothers>0?'الأخوات الشقيقات':'الأخوات لأب', sisters, mul(unit,F(sisters,1)),'تعصيب');
+    }
+    out.notes.push('الجد أخذ الأحظ له: '+bestLabel+'.');
+    resid=F(0,1);
+  } else if(hasResid){
     let asabaKey=null, asabaLabel='', asabaMales=0, asabaFemales=0, asabaMode='ratio';
     if(sons>0){ asabaKey='sons'; asabaLabel='الأبناء والبنات (تعصيب)'; asabaMales=sons; asabaFemales=daughters; }
     else if(grandsons>0){ asabaKey='grandsons'; asabaLabel='أبناء الابن وبناته (تعصيب)'; asabaMales=grandsons; asabaFemales=granddaughters; }
@@ -231,7 +260,7 @@ function calc(inp){
 }
 
 /* ---------- الواجهة ---------- */
-const ST={};
+const ST={school:'hanafi'};
 function money(n){ return n.toLocaleString('en-US',{maximumFractionDigits:2}); }
 
 function renderMawarith(){
@@ -244,6 +273,10 @@ function shell(){
   let groups={};
   FIELDS.forEach(f=>{ (groups[f.group]=groups[f.group]||[]).push(f); });
   let html='<div class="mw-dis">⚖️ الحساب ده <b>استرشادي</b> ومبني على قواعد الجمهور. القسمة الرسمية بتبقى عن طريق المحكمة أو عالم موثوق.</div>';
+  html+='<div class="mw-group"><div class="mw-gtitle">مذهب مسألة الجد مع الإخوة</div>'
+    +'<label style="display:flex;gap:8px;align-items:center;padding:7px 2px;font-size:.95rem"><input type="radio" name="mwSchool" value="hanafi" checked> الحنفية — الجد يحجب الإخوة</label>'
+    +'<label style="display:flex;gap:8px;align-items:center;padding:7px 2px;font-size:.95rem"><input type="radio" name="mwSchool" value="jumhur"> الجمهور — الجد لا يحجب الإخوة ويقاسمهم</label>'
+    +'<div class="mw-dis" style="margin-top:6px">الفرق باختصار: عند الحنفية الجد يحجب الإخوة فيأخذ الباقي لوحده. عند الجمهور الإخوة يرثون معه، والجد يأخذ الأحظ له من ثلاثة: المقاسمة (يعامل كأخ) أو ثلث الباقي أو السدس.</div></div>';
   html+='<div class="mw-amount"><label>قيمة التركة (ريال)</label><input id="mwAmount" type="number" inputmode="numeric" min="0" placeholder="مثال: 100000"></div>';
   Object.keys(groups).forEach(g=>{
     html+='<div class="mw-group"><div class="mw-gtitle">'+g+'</div>';
@@ -266,6 +299,9 @@ function wire(){
       document.getElementById('mw_'+k).textContent=ST[k];
     };
   });
+  document.querySelectorAll('input[name="mwSchool"]').forEach(r=>{
+    r.onchange=()=>{ ST.school=r.value; if(document.getElementById('mwOut').innerHTML) paint(true); };
+  });
   document.getElementById('mwGo').onclick=()=>{ paint(true); };
 }
 function paint(show){
@@ -285,7 +321,7 @@ function paint(show){
   });
   if(r.blocked.length) h+='<div class="mw-notes"><b>حجب:</b><ul>'+r.blocked.map(b=>'<li>'+b+'</li>').join('')+'</ul></div>';
   if(r.notes.length) h+='<div class="mw-notes"><b>ملاحظات:</b><ul>'+r.notes.map(b=>'<li>'+b+'</li>').join('')+'</ul></div>';
-  h+='<div class="mw-dis" style="margin-top:10px">راجع النتيجة مع عالم أو المحكمة قبل التنفيذ — الحالات النادرة (الجد مع الإخوة، المشتركة، الحمل، الخنثى) ليها تفاصيل مش داخلة هنا.</div></div>';
+  h+='<div class="mw-dis" style="margin-top:10px">راجع النتيجة مع عالم أو المحكمة قبل التنفيذ — الحالات النادرة (الجد مع الأخوات فقط، المشتركة، الحمل، الخنثى) ليها تفاصيل مش داخلة هنا.</div></div>';
   out.innerHTML=h;
 }
 
