@@ -1,10 +1,10 @@
-const CACHE='nour-v99';
+const CACHE='nour-v100';
 const SHELL=[
   './','./index.html','./style.css?v=36','./app.js?v=46','./plus2.js?v=45','./manifest.json',
   './img/icon-192.png','./img/icon-512.png','./img/kaaba.webp','./img/kaaba-card.webp','./img/masjid-nabawi.webp',
   './fonts/amiri-quran.woff2','./fonts/cairo-400.woff2','./fonts/cairo-700.woff2',
   './data/index.json','./data/platforms.json','./data/quiz.json','./quiz.js?v=1','./data/cities.json','./mosques.js?v=3','./imsakiya.js?v=1','./wudu.js?v=1','./books.js?v=1','./data/books.json','./miracles.js?v=2','./data/miracles.json','./data/miracles-videos.json','./wallpapers.js?v=3','./fadail.js?v=1','./kids.js?v=1','./data/fadail.json','./data/wallpapers.json','./data/kids.json','./nawadir.js?v=2','./data/nawadir.json',
-  './wird.js?v=1','./wird-config.json','./data/azkar/1_athkar.json','./data/azkar/2_quraan_ad3yah.json',
+  './wird.js?v=2','./wird-config.json','./data/azkar/1_athkar.json','./data/azkar/2_quraan_ad3yah.json',
   './data/azkar/3_sunnah_ad3yah.json','./data/azkar/4_ruqiya.json',
   './data/azkar/6_allah_names.json','./data/salat.json','./data/qisas.json','./data/tahfeez.json','./data/manasik.json','./data/ahadith.json','./data/phrases.json',
   './audio/adhan-mulla.mp3','./audio/adhan-esam.mp3','./audio/adhan-kurdi.mp3','./audio/adhan-haddad.mp3'

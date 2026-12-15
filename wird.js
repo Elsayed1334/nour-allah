@@ -42,7 +42,7 @@
   const arNum = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const num = n => (lang === 'ar' ? arNum(n) : String(n));
 
-  let CFG = { url: '' };
+  let CFG = { url: '', p: null };
   let S = { code: '', memberId: '', name: '', data: null, busy: false };
 
   function save() {
@@ -107,6 +107,7 @@
   }
 
   async function api(p) {
+    if (CFG.p) { try { await CFG.p; } catch (e) {} }
     if (!CFG.url) return localHandle(p);
     const r = await fetch(CFG.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) });
     return r.json();
@@ -273,6 +274,7 @@
     if (q) { S.code = q.toUpperCase(); save(); }
     const orig = window.show;
     if (typeof orig === 'function') window.show = function (v) { orig(v); if (v === 'wird') refresh(); };
-    fetch('wird-config.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.url) CFG.url = j.url; }).catch(() => {}).then(refresh);
+    CFG.p = fetch('wird-config.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.url) CFG.url = j.url; }).catch(() => {});
+    CFG.p.then(refresh);
   });
 })();
