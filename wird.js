@@ -21,7 +21,8 @@
       privacy: 'المجموعة بالدعوة بس، ومفيش أرقام أو إيميلات بتظهر لحد.', lang: 'EN',
       pagesLeft: 'صفحة', of: 'من', todayIs: 'النهاردة', invite: 'لينك الدعوة',
       doneToast: 'اتسجل وردك ✓', noGroup: 'مفيش مجموعة لسه', name: 'اسمك (اللي هيظهر للأعضاء)',
-      offline: 'المزامنة مش متاحة دلوقتي. اتأكد من الإنترنت وحدّث الصفحة — المجموعات بتتسجل على السيرفر مش على الجهاز.'
+      offline: 'المزامنة مش متاحة دلوقتي. اتأكد من الإنترنت وحدّث الصفحة — المجموعات بتتسجل على السيرفر مش على الجهاز.',
+      alias: '💡 اكتب اسم مستعار لو مش عايز اسمك الحقيقي يظهر لأعضاء المجموعة — مفيش أرقام ولا إيميلات بتظهر أصلًا.'
     },
     en: {
       title: '👥 Wird Group', sub: 'Invite-only group: daily portion, points, ranking, shared khatma.',
@@ -36,7 +37,8 @@
       privacy: 'Invite-only. No phone numbers or emails are shown.', lang: 'ع',
       pagesLeft: 'pages', of: 'of', todayIs: 'today', invite: 'Invite link',
       doneToast: 'Recorded ✓', noGroup: 'No group yet', name: 'Your name (shown to members)',
-      offline: 'Sync is unavailable right now. Check your connection and reload — groups live on the server, not on this device.'
+      offline: 'Sync is unavailable right now. Check your connection and reload — groups live on the server, not on this device.',
+      alias: '💡 Use a nickname if you would rather not show your real name to the group — no phone numbers or emails are shown anyway.'
     }
   };
   let lang = localStorage.getItem(LANG_KEY) || 'ar';
@@ -45,15 +47,15 @@
   const num = n => (lang === 'ar' ? arNum(n) : String(n));
 
   let CFG = { url: '', p: null };
-  let S = { code: '', memberId: '', name: '', data: null, busy: false };
+  let S = { code: '', memberId: '', name: '', token: '', data: null, busy: false };
 
   function save() {
-    localStorage.setItem(LS, JSON.stringify({ code: S.code, memberId: S.memberId, name: S.name, lang }));
+    localStorage.setItem(LS, JSON.stringify({ code: S.code, memberId: S.memberId, name: S.name, token: S.token, lang }));
   }
   function load() {
     try {
       const v = JSON.parse(localStorage.getItem(LS) || '{}');
-      S.code = v.code || ''; S.memberId = v.memberId || ''; S.name = v.name || '';
+      S.code = v.code || ''; S.memberId = v.memberId || ''; S.name = v.name || ''; S.token = v.token || '';
     } catch (e) {}
     if (!S.memberId) S.memberId = 'm' + Math.random().toString(36).slice(2, 10);
   }
@@ -142,6 +144,7 @@
         <div class="wd-card">
           <div class="wd-h">${t('create')}</div>
           <label class="wd-f">${t('name')}<input id="wdMyName" value="${esc(S.name)}" maxlength="24"></label>
+          <div class="wd-note" style="margin:-4px 0 8px">${t('alias')}</div>
           <label class="wd-f">${t('gname')}<input id="wdGName" maxlength="30" placeholder="مجموعة المسجد"></label>
           <div class="wd-row2">
             <label class="wd-f">${t('pages')}<input id="wdPages" type="number" min="1" max="60" value="1"></label>
@@ -226,7 +229,7 @@
     setBusy(true);
     try {
       const r = await api({ action: 'create', name: gname, pagesPerDay: +$('#wdPages').value || 1, totalPages: +$('#wdTotal').value || 604, memberId: S.memberId, memberName: name });
-      if (r && r.ok) { S.code = r.group.code; save(); S.data = r; render(); } else toast(r && r.error ? r.error : 'error');
+      if (r && r.ok) { S.code = r.group.code; if (r.token) S.token = r.token; save(); S.data = r; render(); } else toast(r && r.error ? r.error : 'error');
     } catch (e) { toast(String(e)); }
     setBusy(false);
   }
@@ -239,26 +242,26 @@
     setBusy(true);
     try {
       const r = await api({ action: 'join', code, memberId: S.memberId, memberName: name });
-      if (r && r.ok) { S.code = r.group.code; save(); S.data = r; render(); } else toast(t('err'));
+      if (r && r.ok) { S.code = r.group.code; if (r.token) S.token = r.token; save(); S.data = r; render(); } else toast(t('err'));
     } catch (e) { toast(String(e)); }
     setBusy(false);
   }
   async function doDone() {
     setBusy(true);
     try {
-      const r = await api({ action: 'done', code: S.code, memberId: S.memberId, pages: S.data.group.pagesPerDay });
+      const r = await api({ action: 'done', code: S.code, memberId: S.memberId, token: S.token, pages: S.data.group.pagesPerDay });
       if (r && r.ok) { S.data = r; render(); toast(t('doneToast')); }
     } catch (e) { toast(String(e)); }
     setBusy(false);
   }
   async function doRename(name) {
     S.name = name; save();
-    const r = await api({ action: 'rename', code: S.code, memberId: S.memberId, name });
+    const r = await api({ action: 'rename', code: S.code, memberId: S.memberId, token: S.token, name });
     if (r && r.ok) { S.data = r; render(); }
   }
   async function doLeave() {
-    await api({ action: 'leave', code: S.code, memberId: S.memberId });
-    S.code = ''; S.data = null; save(); render();
+    await api({ action: 'leave', code: S.code, memberId: S.memberId, token: S.token });
+    S.code = ''; S.data = null; S.token = ''; save(); render();
   }
   async function refresh() {
     if (!S.code) return render();
