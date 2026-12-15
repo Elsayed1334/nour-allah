@@ -20,7 +20,8 @@
       err: 'الكود مش صح', need: 'اكتب الاسم الأول', hi: 'أهلاً', you: 'أنت',
       privacy: 'المجموعة بالدعوة بس، ومفيش أرقام أو إيميلات بتظهر لحد.', lang: 'EN',
       pagesLeft: 'صفحة', of: 'من', todayIs: 'النهاردة', invite: 'لينك الدعوة',
-      doneToast: 'اتسجل وردك ✓', noGroup: 'مفيش مجموعة لسه', name: 'اسمك (اللي هيظهر للأعضاء)'
+      doneToast: 'اتسجل وردك ✓', noGroup: 'مفيش مجموعة لسه', name: 'اسمك (اللي هيظهر للأعضاء)',
+      offline: 'المزامنة مش متاحة دلوقتي. اتأكد من الإنترنت وحدّث الصفحة — المجموعات بتتسجل على السيرفر مش على الجهاز.'
     },
     en: {
       title: '👥 Wird Group', sub: 'Invite-only group: daily portion, points, ranking, shared khatma.',
@@ -34,7 +35,8 @@
       err: 'Wrong code', need: 'Enter your name', hi: 'Hi', you: 'you',
       privacy: 'Invite-only. No phone numbers or emails are shown.', lang: 'ع',
       pagesLeft: 'pages', of: 'of', todayIs: 'today', invite: 'Invite link',
-      doneToast: 'Recorded ✓', noGroup: 'No group yet', name: 'Your name (shown to members)'
+      doneToast: 'Recorded ✓', noGroup: 'No group yet', name: 'Your name (shown to members)',
+      offline: 'Sync is unavailable right now. Check your connection and reload — groups live on the server, not on this device.'
     }
   };
   let lang = localStorage.getItem(LANG_KEY) || 'ar';
@@ -108,7 +110,7 @@
 
   async function api(p) {
     if (CFG.p) { try { await CFG.p; } catch (e) {} }
-    if (!CFG.url) return localHandle(p);
+    if (!CFG.url) throw new Error('sync_offline');
     const r = await fetch(CFG.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) });
     return r.json();
   }
@@ -128,6 +130,12 @@
     const box = $('#wirdBox'); if (!box) return;
     const d = S.data;
     if (!d || !d.ok) {
+      if (!CFG.url) {
+        box.innerHTML = `<div class="wd-lang"><button class="wd-lbtn" id="wdLang">${t('lang')}</button></div>
+          <div class="wd-note" style="color:#a33">${t('offline')}</div>`;
+        $('#wdLang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem(LANG_KEY, lang); render(); };
+        return;
+      }
       box.innerHTML = `
         <div class="wd-lang"><button class="wd-lbtn" id="wdLang">${t('lang')}</button></div>
         <div class="wd-sub">${t('sub')}</div>
