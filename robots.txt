@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://elsayed1334.github.io/nour-allah/sitemap.xml
+Sitemap: https://nour.itqan-ifrs.com/sitemap.xml
