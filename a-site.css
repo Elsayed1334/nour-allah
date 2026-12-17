@@ -14,3 +14,4 @@ body.v-a .card{ background:#fffdf8 !important; border-color:#e3dbc9 !important; 
 body.v-a .card-title{ color:#0b6b4f !important; }
 body.v-a .mtile{ background:#fffdf8 !important; color:#1d2a24 !important; border-color:#e3dbc9 !important; }
 body.v-a nav, body.v-a .tabbar{ background:#fffdf8 !important; border-color:#e3dbc9 !important; }
+body.v-a .brand-date, body.v-a .brand-sub{ font-size:12px !important; }
