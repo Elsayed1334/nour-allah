@@ -1,0 +1,16 @@
+/* ===== هوية A على نور الله ===== */
+:root{
+  --bg:#f7f3e9; --bg2:#efe8d8; --card:#fffdf8; --card2:#f7f3e9;
+  --ink:#1d2a24; --ink-dim:#5a6a61; --line:#e3dbc9;
+  --gold:#a97a12; --gold2:#c9a86a; --copper:#8c6239; --copper2:#6b4a2a;
+  --grad-gc:linear-gradient(135deg,#c9a86a 0%,#a97a12 40%,#8c6239 75%,#6b4a2a 100%);
+}
+body.v-a{ background:#f7f3e9; color:#1d2a24; font-family:"Cairo","Noto Sans Arabic","Segoe UI",system-ui,sans-serif; }
+body.v-a .reader-head{ background:rgba(255,253,248,.97); border-bottom:1px solid #e3dbc9; }
+body.v-a .card, body.v-a .mtile{ background:#fffdf8; border-color:#e3dbc9; }
+body.v-a{ background:#f7f3e9 !important; color:#1d2a24 !important; }
+body.v-a::before{ display:none !important; }
+body.v-a .card{ background:#fffdf8 !important; border-color:#e3dbc9 !important; color:#1d2a24 !important; }
+body.v-a .card-title{ color:#0b6b4f !important; }
+body.v-a .mtile{ background:#fffdf8 !important; color:#1d2a24 !important; border-color:#e3dbc9 !important; }
+body.v-a nav, body.v-a .tabbar{ background:#fffdf8 !important; border-color:#e3dbc9 !important; }
