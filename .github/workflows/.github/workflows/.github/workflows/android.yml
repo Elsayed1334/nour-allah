@@ -1,0 +1,67 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/android.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Write project files
+        run: |
+          mkdir -p app/src/main/java/com/itqan/nourallah app/src/main/res/values app/src/main/res/mipmap-xxxhdpi
+          echo cGx1Z2luTWFuYWdlbWVudCB7CiAgICByZXBvc2l0b3JpZXMgeyBnb29nbGUoKTsgbWF2ZW5DZW50cmFsKCk7IGdyYWRsZVBsdWdpblBvcnRhbCgpIH0KfQpkZXBlbmRlbmN5UmVzb2x1dGlvbk1hbmFnZW1lbnQgewogICAgcmVwb3NpdG9yaWVzIHsgZ29vZ2xlKCk7IG1hdmVuQ2VudHJhbCgpIH0KfQpyb290UHJvamVjdC5uYW1lID0gIk5vdXJBbGxhaCIKaW5jbHVkZSAnOmFwcCcK | base64 -d > settings.gradle
+          echo YnVpbGRzY3JpcHQgewogICAgcmVwb3NpdG9yaWVzIHsgZ29vZ2xlKCk7IG1hdmVuQ2VudHJhbCgpIH0KICAgIGRlcGVuZGVuY2llcyB7IGNsYXNzcGF0aCAnY29tLmFuZHJvaWQudG9vbHMuYnVpbGQ6Z3JhZGxlOjguNS4yJyB9Cn0K | base64 -d > build.gradle
+          echo YXBwbHkgcGx1Z2luOiAnY29tLmFuZHJvaWQuYXBwbGljYXRpb24nCgphbmRyb2lkIHsKICAgIG5hbWVzcGFjZSAnY29tLml0cWFuLm5vdXJhbGxhaCcKICAgIGNvbXBpbGVTZGsgMzQKICAgIGRlZmF1bHRDb25maWcgewogICAgICAgIGFwcGxpY2F0aW9uSWQgImNvbS5pdHFhbi5ub3VyYWxsYWgiCiAgICAgICAgbWluU2RrIDIzCiAgICAgICAgdGFyZ2V0U2RrIDM0CiAgICAgICAgdmVyc2lvbkNvZGUgMjY1CiAgICAgICAgdmVyc2lvbk5hbWUgIjIuNi41IgogICAgfQogICAgc2lnbmluZ0NvbmZpZ3MgewogICAgICAgIHJlbGVhc2UgewogICAgICAgICAgICBzdG9yZUZpbGUgcm9vdFByb2plY3QuZmlsZSgnbm91ci5rZXlzdG9yZScpCiAgICAgICAgICAgIHN0b3JlUGFzc3dvcmQgU3lzdGVtLmdldGVudignS1NfUEFTUycpCiAgICAgICAgICAgIGtleUFsaWFzIFN5c3RlbS5nZXRlbnYoJ0tTX0FMSUFTJykKICAgICAgICAgICAga2V5UGFzc3dvcmQgU3lzdGVtLmdldGVudignS1NfUEFTUycpCiAgICAgICAgfQogICAgfQogICAgYnVpbGRUeXBlcyB7CiAgICAgICAgcmVsZWFzZSB7CiAgICAgICAgICAgIG1pbmlmeUVuYWJsZWQgZmFsc2UKICAgICAgICAgICAgc2lnbmluZ0NvbmZpZyBzaWduaW5nQ29uZmlncy5yZWxlYXNlCiAgICAgICAgfQogICAgfQogICAgY29tcGlsZU9wdGlvbnMgewogICAgICAgIHNvdXJjZUNvbXBhdGliaWxpdHkgSmF2YVZlcnNpb24uVkVSU0lPTl8xNwogICAgICAgIHRhcmdldENvbXBhdGliaWxpdHkgSmF2YVZlcnNpb24uVkVSU0lPTl8xNwogICAgfQp9Cg== | base64 -d > app/build.gradle
+          echo PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgICA8dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLklOVEVSTkVUIi8+CiAgICA8dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLkFDQ0VTU19GSU5FX0xPQ0FUSU9OIi8+CiAgICA8dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLkFDQ0VTU19DT0FSU0VfTE9DQVRJT04iLz4KICAgIDxhcHBsaWNhdGlvbgogICAgICAgIGFuZHJvaWQ6YWxsb3dCYWNrdXA9InRydWUiCiAgICAgICAgYW5kcm9pZDpoYXJkd2FyZUFjY2VsZXJhdGVkPSJ0cnVlIgogICAgICAgIGFuZHJvaWQ6aWNvbj0iQG1pcG1hcC9pY19sYXVuY2hlciIKICAgICAgICBhbmRyb2lkOmxhYmVsPSJAc3RyaW5nL2FwcF9uYW1lIgogICAgICAgIGFuZHJvaWQ6c3VwcG9ydHNSdGw9InRydWUiCiAgICAgICAgYW5kcm9pZDp1c2VzQ2xlYXJ0ZXh0VHJhZmZpYz0iZmFsc2UiCiAgICAgICAgYW5kcm9pZDp0aGVtZT0iQGFuZHJvaWQ6c3R5bGUvVGhlbWUuRGV2aWNlRGVmYXVsdC5Ob0FjdGlvbkJhciI+CiAgICAgICAgPGFjdGl2aXR5IGFuZHJvaWQ6bmFtZT0iLk1haW5BY3Rpdml0eSIgYW5kcm9pZDpleHBvcnRlZD0idHJ1ZSIKICAgICAgICAgICAgYW5kcm9pZDpjb25maWdDaGFuZ2VzPSJvcmllbnRhdGlvbnxzY3JlZW5TaXplfGtleWJvYXJkSGlkZGVuIj4KICAgICAgICAgICAgPGludGVudC1maWx0ZXI+CiAgICAgICAgICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuYWN0aW9uLk1BSU4iLz4KICAgICAgICAgICAgICAgIDxjYXRlZ29yeSBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmNhdGVnb3J5LkxBVU5DSEVSIi8+CiAgICAgICAgICAgIDwvaW50ZW50LWZpbHRlcj4KICAgICAgICA8L2FjdGl2aXR5PgogICAgPC9hcHBsaWNhdGlvbj4KPC9tYW5pZmVzdD4K | base64 -d > app/src/main/AndroidManifest.xml
+          echo cGFja2FnZSBjb20uaXRxYW4ubm91cmFsbGFoOwoKaW1wb3J0IGFuZHJvaWQuYXBwLkFjdGl2aXR5OwppbXBvcnQgYW5kcm9pZC5vcy5CdW5kbGU7CmltcG9ydCBhbmRyb2lkLnZpZXcuS2V5RXZlbnQ7CmltcG9ydCBhbmRyb2lkLndlYmtpdC5XZWJTZXR0aW5nczsKaW1wb3J0IGFuZHJvaWQud2Via2l0LldlYlZpZXc7CmltcG9ydCBhbmRyb2lkLndlYmtpdC5XZWJWaWV3Q2xpZW50OwppbXBvcnQgYW5kcm9pZC53ZWJraXQuUGVybWlzc2lvblJlcXVlc3Q7CmltcG9ydCBhbmRyb2lkLndlYmtpdC5HZW9sb2NhdGlvblBlcm1pc3Npb25zOwppbXBvcnQgYW5kcm9pZC53ZWJraXQuV2ViQ2hyb21lQ2xpZW50OwoKcHVibGljIGNsYXNzIE1haW5BY3Rpdml0eSBleHRlbmRzIEFjdGl2aXR5IHsKICAgIHByaXZhdGUgV2ViVmlldyB3ZWI7CgogICAgQE92ZXJyaWRlCiAgICBwcm90ZWN0ZWQgdm9pZCBvbkNyZWF0ZShCdW5kbGUgYikgewogICAgICAgIHN1cGVyLm9uQ3JlYXRlKGIpOwogICAgICAgIHdlYiA9IG5ldyBXZWJWaWV3KHRoaXMpOwogICAgICAgIFdlYlNldHRpbmdzIHMgPSB3ZWIuZ2V0U2V0dGluZ3MoKTsKICAgICAgICBzLnNldEphdmFTY3JpcHRFbmFibGVkKHRydWUpOwogICAgICAgIHMuc2V0RG9tU3RvcmFnZUVuYWJsZWQodHJ1ZSk7CiAgICAgICAgcy5zZXREYXRhYmFzZUVuYWJsZWQodHJ1ZSk7CiAgICAgICAgcy5zZXRHZW9sb2NhdGlvbkVuYWJsZWQodHJ1ZSk7CiAgICAgICAgcy5zZXRNZWRpYVBsYXliYWNrUmVxdWlyZXNVc2VyR2VzdHVyZShmYWxzZSk7CiAgICAgICAgcy5zZXRBbGxvd0ZpbGVBY2Nlc3MoZmFsc2UpOwogICAgICAgIHMuc2V0TWl4ZWRDb250ZW50TW9kZShXZWJTZXR0aW5ncy5NSVhFRF9DT05URU5UX0NPTVBBVElCSUxJVFlfTU9ERSk7CiAgICAgICAgd2ViLnNldFdlYlZpZXdDbGllbnQobmV3IFdlYlZpZXdDbGllbnQoKSk7CiAgICAgICAgd2ViLnNldFdlYkNocm9tZUNsaWVudChuZXcgV2ViQ2hyb21lQ2xpZW50KCkgewogICAgICAgICAgICBAT3ZlcnJpZGUKICAgICAgICAgICAgcHVibGljIHZvaWQgb25HZW9sb2NhdGlvblBlcm1pc3Npb25zU2hvd1Byb21wdChTdHJpbmcgb3JpZ2luLCBHZW9sb2NhdGlvblBlcm1pc3Npb25zLkNhbGxiYWNrIGNiKSB7CiAgICAgICAgICAgICAgICBjYi5pbnZva2Uob3JpZ2luLCB0cnVlLCBmYWxzZSk7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgQE92ZXJyaWRlCiAgICAgICAgICAgIHB1YmxpYyB2b2lkIG9uUGVybWlzc2lvblJlcXVlc3QoZmluYWwgUGVybWlzc2lvblJlcXVlc3QgcmVxdWVzdCkgewogICAgICAgICAgICAgICAgcmVxdWVzdC5ncmFudChyZXF1ZXN0LmdldFJlc291cmNlcygpKTsKICAgICAgICAgICAgfQogICAgICAgIH0pOwogICAgICAgIHNldENvbnRlbnRWaWV3KHdlYik7CiAgICAgICAgd2ViLmxvYWRVcmwoImh0dHBzOi8vbm91ci5pdHFhbi1pZnJzLmNvbS8iKTsKICAgIH0KCiAgICBAT3ZlcnJpZGUKICAgIHB1YmxpYyBib29sZWFuIG9uS2V5RG93bihpbnQgY29kZSwgS2V5RXZlbnQgZSkgewogICAgICAgIGlmIChjb2RlID09IEtleUV2ZW50LktFWUNPREVfQkFDSyAmJiB3ZWIgIT0gbnVsbCAmJiB3ZWIuY2FuR29CYWNrKCkpIHsKICAgICAgICAgICAgd2ViLmdvQmFjaygpOwogICAgICAgICAgICByZXR1cm4gdHJ1ZTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHN1cGVyLm9uS2V5RG93bihjb2RlLCBlKTsKICAgIH0KfQo= | base64 -d > app/src/main/java/com/itqan/nourallah/MainActivity.java
+          echo PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxzdHJpbmcgbmFtZT0iYXBwX25hbWUiPtmG2YjYsSDYp9mE2YTZhzwvc3RyaW5nPgo8L3Jlc291cmNlcz4K | base64 -d > app/src/main/res/values/strings.xml
+          curl -sL https://elsayed1334.github.io/nour-allah/img/icon-512.png -o app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+
+      - name: Decode keystore
+        env:
+          SIGNING: ${{ secrets.ANDROID_SIGNING }}
+        run: |
+          echo "$SIGNING" | python3 -c "import sys,json,base64;d=json.load(sys.stdin);open('nour.keystore','wb').write(base64.b64decode(d['b64']))"
+          ls -l nour.keystore
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Build release APK
+        env:
+          SIGNING: ${{ secrets.ANDROID_SIGNING }}
+        run: |
+          export KS_PASS=$(echo "$SIGNING" | python3 -c "import sys,json;print(json.load(sys.stdin)['pass'])")
+          export KS_ALIAS=nour
+          gradle assembleRelease --no-daemon
+
+      - name: Fingerprint
+        run: |
+          keytool -list -v -keystore nour.keystore -storepass "$(echo "$SIGNING" | python3 -c "import sys,json;print(json.load(sys.stdin)['pass'])")" | grep -E "SHA1:|SHA256:" || true
+        env:
+          SIGNING: ${{ secrets.ANDROID_SIGNING }}
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-v2.6.5
+          name: NourAllah 2.6.5 APK
+          body: "APK built from main with the زكن redesign."
+          files: app/build/outputs/apk/release/app-release.apk
