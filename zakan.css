@@ -355,12 +355,12 @@ body::before{display:none !important}
 
 /* شريط الشبكة الإيمانية فوق الهيدر */
 #eimanNet{
-  background:linear-gradient(180deg,#fdf7e6,#f4ead1) !important;
+  background:#04140f !important;
   border-bottom:1px solid rgba(201,162,39,.4) !important;
-  color:#0d4a36 !important;
+  color:#f3ead6 !important;
 }
-#eimanNet span,#eimanNet a{color:#0d4a36 !important}
-#eimanNet span[style*="c9a227"]{color:#a9822a !important}
+#eimanNet span,#eimanNet a{color:#f3ead6 !important}
+#eimanNet span[style*="c9a227"],#eimanNet span[style*="e8c877"]{color:#e8c877 !important}
 .zp-times{grid-template-columns:repeat(6,minmax(0,1fr))}
 .rem-box{background:transparent;border:0;padding:0;margin:0 0 12px}
 .rem-box .rem-item{
