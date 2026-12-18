@@ -317,39 +317,18 @@
   };
 
   /* ============ سلوت الإعلان: حاوية محدودة أسفل الهيرو ============ */
-  function fitAds() {
+  function placeAds() {
+    var main = doc.querySelector('main') || doc.body;
     var ads = doc.querySelectorAll('.adsx');
     Array.prototype.forEach.call(ads, function (ad) {
       ad.classList.add('z-ad');
-      var box = ad.querySelector('.adsx-slot'); if (!box) return;
-      box.style.height = '90px'; box.style.maxHeight = '90px'; box.style.overflow = 'hidden';
-      var inner = box.firstElementChild;
-      if (!inner || inner.dataset.zfit === '1') return;
-      var h = inner.getBoundingClientRect().height || inner.offsetHeight || 0;
-      var w = inner.getBoundingClientRect().width || 0;
-      if (h > 96 && h > 0) {
-        var sc = Math.min(1, 90 / h);
-        inner.style.transformOrigin = 'top center';
-        inner.style.transform = 'scale(' + sc.toFixed(3) + ')';
-        inner.style.width = (w / sc).toFixed(0) + 'px';
-        inner.style.height = (h / sc).toFixed(0) + 'px';
-        inner.dataset.zfit = '1';
+      if (ad.parentNode !== main || ad.nextElementSibling) {
+        try { main.appendChild(ad); } catch (e) {}
       }
+      var box = ad.querySelector('.adsx-slot');
+      if (box) { box.style.height = 'auto'; box.style.maxHeight = '280px'; box.style.overflow = 'hidden'; }
     });
   }
-  function placeAds() {
-    var anchor = el('nextPrayerCard');
-    if (!anchor || !anchor.parentNode) return;
-    var ads = doc.querySelectorAll('.adsx');
-    Array.prototype.forEach.call(ads, function (ad) {
-      if (ad.parentNode === anchor.parentNode && ad.previousElementSibling === anchor) return;
-      try { anchor.parentNode.insertBefore(ad, anchor.nextSibling); } catch (e) {}
-    });
-    fitAds();
-  }
-  try {
-    new MutationObserver(function () { placeAds(); }).observe(doc.body, { childList: true, subtree: true });
-  } catch (e) {}
   var _adTries = 0;
   var _adIv = setInterval(function () { placeAds(); if (++_adTries > 45) clearInterval(_adIv); }, 700);
   doc.addEventListener('scroll', function () { if (_adTries < 60) placeAds(); }, { passive: true });

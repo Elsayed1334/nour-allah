@@ -446,3 +446,18 @@ html[lang="en"] .zp-times .zt b{font-size:10px !important}
   max-height:90px !important;display:block;
 }
 .adsx .adsx-slot>*{margin:0 auto !important}
+
+/* ===== سلوت الإعلان: مقاس طبيعي آخر الصفحة قبل الفوتر ===== */
+.adsx,.adsx.on{
+  max-width:340px !important;width:100% !important;margin:18px auto 14px !important;padding:0 !important;
+  height:auto !important;overflow:visible !important;box-sizing:border-box !important;
+}
+.adsx .adsx-slot{
+  height:auto !important;min-height:250px !important;max-height:280px !important;
+  overflow:hidden !important;border-radius:16px !important;
+  border:1px solid rgba(201,162,39,.35) !important;
+  background:#fffdf7 !important;box-shadow:0 6px 18px rgba(96,72,18,.10) !important;
+}
+.adsx .adsx-slot ins,.adsx .adsx-slot iframe,.adsx .adsx-slot img,.adsx .adsx-slot canvas,.adsx .adsx-slot video{
+  max-height:280px !important;transform:none !important;display:block;margin:0 auto !important;
+}
