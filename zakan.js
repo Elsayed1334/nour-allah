@@ -315,4 +315,40 @@
       if (nm && AR2EN[nm.textContent.trim()]) nm.textContent = AR2EN[nm.textContent.trim()];
     }
   };
+
+  /* ============ سلوت الإعلان: حاوية محدودة أسفل الهيرو ============ */
+  function fitAds() {
+    var ads = doc.querySelectorAll('.adsx');
+    Array.prototype.forEach.call(ads, function (ad) {
+      ad.classList.add('z-ad');
+      var box = ad.querySelector('.adsx-slot'); if (!box) return;
+      box.style.height = '90px'; box.style.maxHeight = '90px'; box.style.overflow = 'hidden';
+      var inner = box.firstElementChild;
+      if (!inner || inner.dataset.zfit === '1') return;
+      var h = inner.getBoundingClientRect().height || inner.offsetHeight || 0;
+      var w = inner.getBoundingClientRect().width || 0;
+      if (h > 96 && h > 0) {
+        var sc = Math.min(1, 90 / h);
+        inner.style.transformOrigin = 'top center';
+        inner.style.transform = 'scale(' + sc.toFixed(3) + ')';
+        inner.style.width = (w / sc).toFixed(0) + 'px';
+        inner.style.height = (h / sc).toFixed(0) + 'px';
+        inner.dataset.zfit = '1';
+      }
+    });
+  }
+  function placeAds() {
+    var anchor = el('nextPrayerCard');
+    if (!anchor || !anchor.parentNode) return;
+    var ads = doc.querySelectorAll('.adsx');
+    Array.prototype.forEach.call(ads, function (ad) {
+      if (ad.parentNode === anchor.parentNode && ad.previousElementSibling === anchor) return;
+      try { anchor.parentNode.insertBefore(ad, anchor.nextSibling); } catch (e) {}
+    });
+    fitAds();
+  }
+  try {
+    new MutationObserver(function () { placeAds(); }).observe(doc.body, { childList: true, subtree: true });
+  } catch (e) {}
+  [400, 1200, 2500, 5000].forEach(function (t) { setTimeout(placeAds, t); });
 })();

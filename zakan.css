@@ -430,3 +430,19 @@ body{overflow-x:hidden}
 .zp-times .zt svg{width:17px !important;height:17px !important}
 html[lang="en"] .zp-times .zt span{font-size:8px !important;letter-spacing:-.3px !important}
 html[lang="en"] .zp-times .zt b{font-size:10px !important}
+
+/* ===== سلوت الإعلان: حاوية صغيرة محترمة أسفل الهيرو ===== */
+.adsx,.adsx.on{
+  max-width:640px !important;margin:10px auto 6px !important;padding:0 14px !important;
+  overflow:hidden !important;box-sizing:border-box !important;
+}
+.adsx .adsx-label{display:none !important}
+.adsx .adsx-slot{
+  height:90px !important;max-height:90px !important;min-height:90px !important;
+  overflow:hidden !important;border-radius:14px;border:1px solid rgba(201,162,39,.35);
+  background:linear-gradient(180deg,#fffdf7,#f7efdb);
+}
+.adsx .adsx-slot ins,.adsx .adsx-slot iframe,.adsx .adsx-slot img,.adsx .adsx-slot canvas,.adsx .adsx-slot video{
+  max-height:90px !important;display:block;
+}
+.adsx .adsx-slot>*{margin:0 auto !important}
