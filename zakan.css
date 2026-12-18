@@ -461,3 +461,5 @@ html[lang="en"] .zp-times .zt b{font-size:10px !important}
 .adsx .adsx-slot ins,.adsx .adsx-slot iframe,.adsx .adsx-slot img,.adsx .adsx-slot canvas,.adsx .adsx-slot video{
   max-height:280px !important;transform:none !important;display:block;margin:0 auto !important;
 }
+/* سلوت إعلان واحد فقط: أي إعلان بعد الأول يختفي */
+.adsx ~ .adsx{display:none !important}
