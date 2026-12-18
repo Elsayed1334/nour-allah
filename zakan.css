@@ -431,47 +431,19 @@ body{overflow-x:hidden}
 html[lang="en"] .zp-times .zt span{font-size:8px !important;letter-spacing:-.3px !important}
 html[lang="en"] .zp-times .zt b{font-size:10px !important}
 
-/* ===== سلوت الإعلان: حاوية صغيرة محترمة أسفل الهيرو ===== */
-.adsx,.adsx.on{
-  max-width:640px !important;margin:10px auto 6px !important;padding:0 14px !important;
-  overflow:hidden !important;box-sizing:border-box !important;
+/* ===== إعلانات (نسخة نهائية 18 ديسمبر): مقاس الشبكة زي ما هو، متمركز، بدون قص ===== */
+html body .adsx,html body .adsx-slot,html body [data-adsx-slot],html body [class*="ad-slot"],html body [class*="adslot"]{
+  display:block!important;width:auto!important;max-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  margin:14px auto!important;padding:0!important;overflow:visible!important;
+  border-radius:14px;box-shadow:0 6px 18px rgba(15,42,29,.10);background:transparent;text-align:center;
 }
-.adsx .adsx-label{display:none !important}
-.adsx .adsx-slot{
-  height:90px !important;max-height:90px !important;min-height:90px !important;
-  overflow:hidden !important;border-radius:14px;border:1px solid rgba(201,162,39,.35);
-  background:linear-gradient(180deg,#fffdf7,#f7efdb);
+html body .adsx iframe,html body .adsx-slot iframe,html body [data-adsx-slot] iframe,html body [class*="ad-slot"] iframe,html body [class*="adslot"] iframe{
+  max-width:100%!important;border:0!important;border-radius:12px!important;display:block!important;margin:0 auto!important;
 }
-.adsx .adsx-slot ins,.adsx .adsx-slot iframe,.adsx .adsx-slot img,.adsx .adsx-slot canvas,.adsx .adsx-slot video{
-  max-height:90px !important;display:block;
-}
-.adsx .adsx-slot>*{margin:0 auto !important}
-
-/* ===== سلوت الإعلان: مقاس طبيعي آخر الصفحة قبل الفوتر ===== */
-.adsx,.adsx.on{
-  max-width:340px !important;width:100% !important;margin:18px auto 14px !important;padding:0 !important;
-  height:auto !important;overflow:visible !important;box-sizing:border-box !important;
-}
-.adsx .adsx-slot{
-  height:auto !important;min-height:250px !important;max-height:280px !important;
-  overflow:hidden !important;border-radius:16px !important;
-  border:1px solid rgba(201,162,39,.35) !important;
-  background:#fffdf7 !important;box-shadow:0 6px 18px rgba(96,72,18,.10) !important;
-}
-.adsx .adsx-slot ins,.adsx .adsx-slot iframe,.adsx .adsx-slot img,.adsx .adsx-slot canvas,.adsx .adsx-slot video{
-  max-height:280px !important;transform:none !important;display:block;margin:0 auto !important;
-}
-/* سلوت إعلان واحد فقط: أي إعلان بعد الأول يختفي */
-.adsx ~ .adsx{display:none !important}
-
-/* ===== إعلانات: حجم طبيعي بلا فراغات (الكونتينر على قد الكريات) ===== */
-html body .adsx,html body .adsx-slot,html body [data-adsx-slot]{
-  height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;
-  padding:0!important;margin:14px auto!important;
-}
-html body .adsx iframe,html body .adsx-slot iframe,html body [data-adsx-slot] iframe,
-html body .adsx img,html body .adsx-slot img{
-  width:auto!important;max-width:100%!important;height:auto!important;max-height:280px!important;min-height:0!important;
-  display:block!important;margin:0 auto!important;border:0!important;border-radius:12px!important;
-}
-html body .adsx:empty,html body .adsx-slot:empty{display:none!important;min-height:0!important}
+html body .adsx img,html body .adsx-slot img,html body [data-adsx-slot] img{max-width:100%!important;height:auto!important;display:block!important;margin:0 auto!important;border-radius:12px!important}
+html body .adsx:empty,html body .adsx-slot:empty,html body [data-adsx-slot]:empty{display:none!important}
+body:has([data-adsx-slot="end-of-main"]) > .adsx[data-adsx-slot="before-main"],
+body:has([data-adsx-slot="end-of-main"]) > .adsx-top{display:none!important}
+#app:has(> .adsx-top),.app:has(> .adsx-top){display:flex!important;flex-direction:column!important}
+#app > .adsx-top,.app > .adsx-top,#app > .adsx[data-adsx-slot="before-main"],.app > .adsx[data-adsx-slot="before-main"]{order:9!important}
