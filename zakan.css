@@ -447,3 +447,52 @@ body:has([data-adsx-slot="end-of-main"]) > .adsx[data-adsx-slot="before-main"],
 body:has([data-adsx-slot="end-of-main"]) > .adsx-top{display:none!important}
 #app:has(> .adsx-top),.app:has(> .adsx-top){display:flex!important;flex-direction:column!important}
 #app > .adsx-top,.app > .adsx-top,#app > .adsx[data-adsx-slot="before-main"],.app > .adsx[data-adsx-slot="before-main"]{order:9!important}
+
+/* ===== تباين النصوص على الثيم الفاتح (WCAG AA) ===== */
+:root{--z-ink2:#3d5a4b;--z-gold-d:#8a6a1c}
+.radio-sub{color:var(--z-ink2) !important}
+.ah-snippet,.qisas-sub,.seerah-period,.src-list,.prealert-note,.ls-state,.radio-state{color:var(--z-ink2) !important}
+.wp-cr-row,.wp-cr-row b,.wp-cr-row span,.wp-cr-row div{color:var(--z-ink2) !important}
+.wp-cr-row a{color:var(--z-gold-d) !important}
+.hcell{color:#f6efd8 !important}
+.hcell.empty{background:transparent !important;color:var(--z-ink2) !important}
+.hcell.today{color:#06231a !important}
+.rad-s{opacity:1 !important;color:var(--z-ink2) !important}
+.mw-gtitle{background:rgba(13,74,54,.08) !important;color:var(--z-gold-d) !important}
+.mir-card{background:#fffaf0 !important;border-color:#d9bd6a !important}
+.mir-t{color:var(--z-gold-d) !important}
+.mir-c{color:#6b5a20 !important}
+.mir-d{color:#1d4a39 !important}
+.mv-row{background:#0d4a36 !important;border-color:rgba(201,162,39,.5) !important}
+.mv-row:active{background:#12573f !important}
+.mv-sheikh{color:#f2d894 !important}
+.mv-name{color:#dcecdf !important}
+.mv-note{color:#c6dccb !important}
+.mv-meta{color:#aec6b4 !important}
+
+/* ===== تباين إضافي: متغيرات الثيم القديم على الخلفية الفاتحة ===== */
+.card .qisas-sub,.card .ah-snippet,.card .seerah-period,.card .radio-sub,.card .src-list,.card .bank-lbl,
+.card p,.card label,.card .mu-desc,.card .salat-note,.card .hd,.card .prealert-note{color:#3d5a4b}
+.card .salat-time,.card .bank-val,.card .ah-badge,.card .mw-gtitle,.card .mir-t,.card .mir-c{color:#6f5516}
+.hdow{color:#3d5a4b !important}
+.mw-dis{color:#4a3d20 !important}
+.mw-gtitle{color:#6f5516 !important}
+.wudu-step span,.wudu-steps span,.card .wudu-txt span{color:#3d5a4b !important}
+
+/* عنوان الكارت: ذهبي فاتح على الشريط الأخضر الداكن */
+.card-title{color:#f2d894 !important}
+.zg-sub{color:#6f5516 !important}
+.prealert-state{color:#3d5a4b !important}
+span[style*="color:#d4af37"]{color:#6f5516 !important}
+
+/* آخر دفعة تباين */
+.hijri-today,.hocc-day,.ls-rec{color:#8a6a1c !important}
+.rad-n{color:#6f5516 !important}
+.hocc-next,.hocc-next b,.hocc-next strong{color:#f6efd8 !important}
+.mk-b-s{color:#e7f0e9 !important}
+.rad-item.on .rad-n{color:#f2d894 !important}
+.rad-item.on{background:#0d4a36 !important;border-color:rgba(201,162,39,.5) !important}
+.rad-item.on .rad-s{color:#dcecdf !important}
+
+/* عنوان الكارت: بدون شريط داكن — ذهبي غامق على فاتح */
+.card-title{background:transparent !important;color:#6f5516 !important;padding:0 0 8px !important}
