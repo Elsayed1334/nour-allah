@@ -1041,3 +1041,7 @@ html body .adsx img,html body .adsx-slot img{
   display:block!important;margin:0 auto!important;border:0!important;border-radius:12px!important;
 }
 html body .adsx:empty,html body .adsx-slot:empty{display:none!important;min-height:0!important}
+
+/* ===== إصلاح التباين (18 ديسمبر): استرجاع توكنات الثيم الداكن — كانت الطبقة الفاتحة تجعل البطاقات بيضاء والنص فاتح ===== */
+:root{--v2-pri:#0E4636;--v2-pri2:#12523F;--v2-acc:#E3C766;--v2-gold:#C9A227;--v2-bg:#04140F;--v2-ink:#F7F3E8;--v2-card:#0E4636;--v2-line:rgba(201,162,39,.32)}
+.card,.std,.topic-item,.level-item,.num div,.card-title{background:var(--v2-card);color:var(--v2-ink)}
