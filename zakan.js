@@ -320,8 +320,9 @@
   function placeAds() {
     var main = doc.querySelector('main') || doc.body;
     var ads = doc.querySelectorAll('.adsx');
-    Array.prototype.forEach.call(ads, function (ad) {
+    Array.prototype.forEach.call(ads, function (ad, idx) {
       ad.classList.add('z-ad');
+      if (idx > 0) { ad.style.display = 'none'; return; }
       if (ad.parentNode !== main || ad.nextElementSibling) {
         try { main.appendChild(ad); } catch (e) {}
       }
