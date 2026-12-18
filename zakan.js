@@ -350,5 +350,7 @@
   try {
     new MutationObserver(function () { placeAds(); }).observe(doc.body, { childList: true, subtree: true });
   } catch (e) {}
-  [400, 1200, 2500, 5000].forEach(function (t) { setTimeout(placeAds, t); });
+  var _adTries = 0;
+  var _adIv = setInterval(function () { placeAds(); if (++_adTries > 45) clearInterval(_adIv); }, 700);
+  doc.addEventListener('scroll', function () { if (_adTries < 60) placeAds(); }, { passive: true });
 })();
