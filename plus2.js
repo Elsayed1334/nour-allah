@@ -342,9 +342,9 @@ async function ayaCard(){
   const g=ctx.createLinearGradient(0,0,1080,1080);
   g.addColorStop(0,'#0a3527'); g.addColorStop(.55,'#0e4636'); g.addColorStop(1,'#12523f');
   ctx.fillStyle=g; ctx.fillRect(0,0,1080,1080);
-  ctx.strokeStyle='rgba(240,200,90,.85)'; ctx.lineWidth=5;
+  ctx.strokeStyle='rgba(201,162,39,.9)'; ctx.lineWidth=6;
   ctx.strokeRect(38,38,1004,1004);
-  ctx.strokeStyle='rgba(240,200,90,.35)'; ctx.lineWidth=2;
+  ctx.strokeStyle='rgba(201,162,39,.45)'; ctx.lineWidth=2;
   ctx.strokeRect(56,56,968,968);
   ctx.textAlign='center'; ctx.direction='rtl';
   ctx.fillStyle='#f0c85a';
@@ -359,9 +359,9 @@ async function ayaCard(){
   for(const ln of lines){ ctx.fillText(ln,540,y); y+=fontSize*1.9; }
   ctx.fillStyle='#cfe0d5'; ctx.font='36px Cairo, Arial';
   ctx.fillText(ref,540,y+20);
-  ctx.fillStyle='#f0c85a'; ctx.font='bold 52px Cairo, Arial';
+  ctx.fillStyle='#0d4a36'; ctx.font='bold 52px Cairo, Arial';
   ctx.fillText('نور الله',540,930);
-  ctx.fillStyle='rgba(255,255,255,.55)'; ctx.font='26px Cairo, Arial';
+  ctx.fillStyle='rgba(13,74,54,.65)'; ctx.font='26px Cairo, Arial';
   ctx.fillText('تطبيق نور الله الإسلامي',540,978);
   const fname='بطاقة-آية-نور-الله.png';
   cv.toBlob(async blob=>{
@@ -820,33 +820,33 @@ function fridayCanvas(photo){
   const cv=document.createElement('canvas'); cv.width=1080; cv.height=1080;
   const ctx=cv.getContext('2d');
   const g=ctx.createLinearGradient(0,0,1080,1080);
-  g.addColorStop(0,'#0a3527'); g.addColorStop(.55,'#0e4636'); g.addColorStop(1,'#1e3a2a');
+  g.addColorStop(0,'#fdf8ea'); g.addColorStop(.55,'#f8f1de'); g.addColorStop(1,'#f3e8cd');
   ctx.fillStyle=g; ctx.fillRect(0,0,1080,1080);
   if(photo&&photo.width){
     const sc=Math.max(1080/photo.width,1080/photo.height);
     const dw=photo.width*sc, dh=photo.height*sc;
     ctx.drawImage(photo,(1080-dw)/2,(1080-dh)/2,dw,dh);
     const ov=ctx.createLinearGradient(0,0,0,1080);
-    ov.addColorStop(0,'rgba(4,20,15,.80)'); ov.addColorStop(.45,'rgba(4,20,15,.74)'); ov.addColorStop(1,'rgba(4,20,15,.90)');
+    ov.addColorStop(0,'rgba(253,248,234,.90)'); ov.addColorStop(.45,'rgba(250,244,228,.86)'); ov.addColorStop(1,'rgba(245,236,214,.94)');
     ctx.fillStyle=ov; ctx.fillRect(0,0,1080,1080);
   }
-  ctx.strokeStyle='rgba(240,200,90,.85)'; ctx.lineWidth=5; ctx.strokeRect(38,38,1004,1004);
-  ctx.strokeStyle='rgba(240,200,90,.35)'; ctx.lineWidth=2; ctx.strokeRect(56,56,968,968);
+  ctx.strokeStyle='rgba(201,162,39,.9)'; ctx.lineWidth=6; ctx.strokeRect(38,38,1004,1004);
+  ctx.strokeStyle='rgba(201,162,39,.45)'; ctx.lineWidth=2; ctx.strokeRect(56,56,968,968);
   ctx.textAlign='center'; ctx.direction='rtl';
-  ctx.fillStyle='#f0c85a'; ctx.font='bold 64px Amiri, serif';
-  ctx.fillText('🕌',540,150);
-  ctx.fillStyle='#ffffff'; ctx.font='bold 72px Cairo, Arial';
-  ctx.fillText('يوم الجمعة',540,270);
-  ctx.fillStyle='#f0c85a'; ctx.font='bold 58px "Amiri Quran", Amiri, serif';
+  ctx.fillStyle='#c9a227'; ctx.font='bold 40px Cairo, Arial';
+  ctx.fillText('◆  ◆  ◆',540,150);
+  ctx.fillStyle='#0d4a36'; ctx.font='bold 78px Cairo, Arial';
+  ctx.fillText('يوم الجمعة',540,280);
+  ctx.fillStyle='#a9822a'; ctx.font='bold 58px "Amiri Quran", Amiri, serif';
   ctx.fillText('سورة الكهف',540,420);
   ctx.fillText('سورة البقرة',540,510);
-  ctx.fillStyle='#cfe0d5'; ctx.font='34px Cairo, Arial';
+  ctx.fillStyle='#3f6353'; ctx.font='34px Cairo, Arial';
   ctx.fillText('«من قرأ سورة الكهف في يوم الجمعة',540,620);
   ctx.fillText('أضاء له من النور ما بين الجمعتين»',540,670);
   ctx.fillText('«اقرءوا البقرة فإن أخذها بركة وتركها حسرة»',540,750);
-  ctx.fillStyle='#f0c85a'; ctx.font='bold 52px Cairo, Arial';
+  ctx.fillStyle='#0d4a36'; ctx.font='bold 52px Cairo, Arial';
   ctx.fillText('نور الله',540,930);
-  ctx.fillStyle='rgba(255,255,255,.55)'; ctx.font='26px Cairo, Arial';
+  ctx.fillStyle='rgba(13,74,54,.65)'; ctx.font='26px Cairo, Arial';
   ctx.fillText('تطبيق نور الله الإسلامي',540,978);
   return cv;
 }

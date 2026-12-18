@@ -91,7 +91,7 @@ async function hdrCityLine(){
       LS('nour_loc',loc);
     }catch(e){ loc=null; }
   }
-  if(!loc){ el.textContent='📍 بريدة'; return; }   /* الافتراضي زي المواقيت */
+  if(!loc){ el.textContent='📍 حائل'; return; }   /* الافتراضي زي المواقيت */
   let name=(loc.label&&loc.label.indexOf('افتراضي')<0&&loc.label.indexOf('موقعك')<0)?loc.label:'';
   if(!name){
     try{
@@ -101,7 +101,7 @@ async function hdrCityLine(){
       name=best?best.n:'';
     }catch(e){}
   }
-  el.textContent='📍 '+(name||'بريدة');
+  el.textContent='📍 '+(name||'حائل');
 }
 /* سطر ذكر متغير كل ١٠ ثوانٍ */
 const HDR_ADHKAR=['سبحان الله','الحمد لله','لا إله إلا الله','الله أكبر','لا حول ولا قوة إلا بالله','أستغفر الله'];
@@ -254,7 +254,7 @@ $('#quranSearch').addEventListener('input',e=>{
 
 /* ---------- مواقيت الصلاة ---------- */
 const PRAYERS=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
-const DEFAULT_LOC={lat:26.33,lon:43.97,label:'بريدة (افتراضي)'};
+const DEFAULT_LOC={lat:27.5219,lon:41.6907,label:'حائل (افتراضي)'};
 let timings=null,locLabel='';
 async function loadTimes(forceGeo){
   let loc=LS('nour_loc')||DEFAULT_LOC;
