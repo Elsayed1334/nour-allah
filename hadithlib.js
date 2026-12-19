@@ -62,7 +62,7 @@ async function renderBooks(){
       idx.books.map(b=>
         '<div class="hl-row" data-k="'+b.k+'">'+
           '<div><div class="hl-name">'+esc(b.n)+'</div>'+
-          '<div class="hl-sub">'+arNum(b.c)+' حديثًا · '+arNum(b.kitabs)+' كتابًا · '+arNum(b.babs)+' بابًا</div></div>'+
+          '<div class="hl-sub"><span class="hl-stat">'+arNum(b.c)+' حديثًا</span> · <span class="hl-stat">'+arNum(b.kitabs)+' كتابًا</span> · <span class="hl-stat">'+arNum(b.babs)+' بابًا</span></div></div>'+
           '<div class="hl-arrow">›</div>'+
         '</div>').join('')+
       '<p class="src-list" style="margin-top:12px">النص من غير تشكيل كامل، وبدون أحكام المحدّثين (غير متوفرة في نسخة النشر المُرخصة). الأحاديث اللي نصها غير موجود في الطبعة مكتوب عليها ذلك صريحًا.</p>'+
@@ -89,7 +89,7 @@ async function openBook(k){
       b.kb.map(x=>{
         const n=(b._byKitab[x[0]]||[]).length;
         return '<div class="hl-row" data-kb="'+x[0]+'"><div><div class="hl-name">'+esc(x[1]||('كتاب '+x[0]))+'</div>'+
-        '<div class="hl-sub">'+arNum(n)+' حديثًا</div></div><div class="hl-arrow">›</div></div>';
+        '<div class="hl-sub"><span class="hl-stat">'+arNum(n)+' حديثًا</span></div></div><div class="hl-arrow">›</div></div>';
       }).join('')+
     '</div>';
   $('#hlBackBooks').onclick=renderBooks;
@@ -109,7 +109,7 @@ async function openKitab(k,kn){
     (babs.length?babs.map(x=>{
       const n=(b._byBab[kn+'|'+x[1]]||[]).length;
       return '<div class="hl-row" data-bab="'+x[1]+'"><div><div class="hl-name">'+esc(x[2]||('باب '+x[1]))+'</div>'+
-      '<div class="hl-sub">'+arNum(n)+' حديثًا</div></div><div class="hl-arrow">›</div></div>';
+      '<div class="hl-sub"><span class="hl-stat">'+arNum(n)+' حديثًا</span></div></div><div class="hl-arrow">›</div></div>';
     }).join(''):'<div class="hl-row" data-bab="0"><div><div class="hl-name">كل أحاديث الكتاب</div></div><div class="hl-arrow">›</div></div>')+
     '</div>';
   $('#hlBackBook').onclick=()=>openBook(k);
@@ -149,10 +149,10 @@ async function openHadith(k,n){
   $('#hlBody').innerHTML='<div class="card">'+
     '<button class="btn ghost" id="hlBackBab" style="width:auto;margin-bottom:10px">‹ رجوع</button>'+
     '<div class="ah-num">'+esc(b.n)+' — حديث رقم '+arNum(n)+'</div>'+
-    (txt?'<p class="ah-text" style="line-height:2.1;font-size:17px">'+esc(txt)+'</p>':'<p class="ah-text" style="color:#d4af37">نص غير متوفر في الطبعة</p>')+
-    '<div class="ah-meta" style="margin-top:10px">'+
-      '<div>الكتاب: '+esc(b._kbName[kn]||'')+'</div>'+
-      (bn?'<div>الباب: '+esc(b._babName[kn+'|'+bn]||'')+'</div>':'')+
+    (txt?'<p class="ah-text">'+esc(txt)+'</p>':'<p class="ah-text" style="color:#d4af37">نص غير متوفر في الطبعة</p>')+
+    '<div class="ah-meta hl-meta" style="margin-top:14px;padding-top:12px">'+
+      '<div>الكتاب: <b>'+esc(b._kbName[kn]||'')+'</b></div>'+
+      (bn?'<div>الباب: <b>'+esc(b._babName[kn+'|'+bn]||'')+'</b></div>':'')+
       '<div>الطبعة: '+esc(b.e||'')+'</div>'+
       '<div style="opacity:.7">المصدر: open-hadith-data v0.1.0 (CC BY 4.0)</div>'+
     '</div>'+
@@ -229,7 +229,15 @@ function injectCss(){
   if(document.getElementById('hlCss')) return;
   const st=document.createElement('style'); st.id='hlCss';
   st.textContent=`
-  .hl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;margin-bottom:8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.18);cursor:pointer}
+  .hl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;margin-bottom:10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.18);cursor:pointer}
+  #hlCrumb{font-size:14.5px !important;line-height:1.95 !important;word-break:normal !important;overflow-wrap:normal !important}
+  .hl-name{line-height:1.7}
+  .hl-sub{line-height:1.85 !important;font-size:13px !important;word-break:keep-all !important;overflow-wrap:normal !important}
+  .hl-stat{display:inline-block;white-space:nowrap}
+  .ah-text{font-size:calc(19px * var(--rs,1)) !important;line-height:2.25 !important;word-break:normal !important;overflow-wrap:break-word !important;hyphens:none !important;letter-spacing:0 !important;text-align:start;padding:0 2px}
+  .ah-num{font-size:calc(17px * var(--rs,1)) !important;line-height:1.8 !important;margin-bottom:10px !important}
+  .hl-meta{font-size:calc(14px * var(--rs,1));line-height:2;color:rgba(247,243,232,.72)}
+  .hl-meta b{color:#e3c766;font-weight:700}
   .hl-row:active{background:rgba(212,175,55,.12)}
   .hl-name{font-weight:700;font-size:15px}
   .hl-sub{font-size:12px;opacity:.7;margin-top:2px}
