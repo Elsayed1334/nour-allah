@@ -259,7 +259,7 @@ function renderList(){
       +'<p class="sah-tag">'+esc(p.tag)+'</p>'
       +'<div class="sah-badges"><span class="sah-badge">القصص '+ar(p.stories.length)+'</span>'
       +(p.voice===false?'':'<span class="sah-badge ghost">🎧 صوت</span>')+'</div></div></div>'
-      +'<button class="sah-play">▶ اسمع الحكاية</button>';
+      +'<button class="sah-play">القصة كاملة ›</button>';
     card.querySelector('.sah-play').onclick=function(){
       var open=el('sahDetail');
       openPerson(p.id);
