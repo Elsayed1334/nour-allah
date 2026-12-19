@@ -93,10 +93,10 @@
 
   function renderList(){
     const b = box(); if(!b) return;
-    b.innerHTML = '<div class="card"><div class="card-title">💡 ماذا أفعل؟</div>'+
+    b.innerHTML = '<div class="card"><div class="card-title">ماذا أفعل؟</div>'+
       '<div class="radio-sub" style="margin-bottom:10px;opacity:.8">اختار حالتك، وهتلاقي آيات تقراها وأدعية وأقسام جاهزة توصلك على طول.</div>'+
-      SIT.map((x,i)=>'<div class="maf-item" data-i="'+i+'"><span class="maf-ic">'+x.ic+'</span>'+
-        '<span class="maf-tx"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+'</small></span><span class="maf-ar">›</span></div>').join('')+
+      SIT.map((x,i)=>'<div class="maf-item" data-i="'+i+'"><span class="maf-num">'+AR(i+1)+'</span>'+
+        '<span class="maf-tx"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+'</small></span><span class="maf-ar">‹</span></div>').join('')+
       '</div>';
     b.querySelectorAll('.maf-item').forEach(el=>el.onclick=()=>open(+el.dataset.i));
   }
@@ -106,7 +106,7 @@
     const b = box(), d = det();
     b.style.display='none'; d.style.display='';
     d.innerHTML = '<div class="card"><button class="btn ghost" id="mafBack" style="width:auto;margin-bottom:10px">‹ كل الحالات</button>'+
-      '<div class="maf-h"><span class="maf-ic big">'+x.ic+'</span><div><div class="card-title" style="margin:0">'+esc(x.t)+'</div>'+
+      '<div class="maf-h"><span class="maf-num big">'+AR(i+1)+'</span><div><div class="card-title" style="margin:0">'+esc(x.t)+'</div>'+
       '<div class="radio-sub" style="opacity:.75">'+esc(x.s)+'</div></div></div>'+
       '<div id="mafVerses" class="maf-verses"><div class="azkar-loading">جارٍ التحميل…</div></div>'+
       '<div id="mafDuas"></div>'+
