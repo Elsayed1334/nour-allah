@@ -1044,6 +1044,7 @@ html body img,html body video,html body iframe,html body canvas,html body svg{ma
   background:rgba(9,42,32,.94);border:1px solid rgba(232,181,74,.45);border-radius:999px;padding:5px 8px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .font-ctl[hidden]{display:none}
 body.has-fc footer{padding-bottom:78px}
+body.has-fc .foot-line{padding-bottom:100px!important}
 .font-ctl button{border:0;background:rgba(232,181,74,.16);color:#f0c878;font-family:inherit;font-weight:800;font-size:14px;border-radius:999px;min-width:38px;min-height:34px;cursor:pointer}
 .font-ctl button:active{background:rgba(232,181,74,.35)}
 .font-ctl span{color:#e9dcc0;font-size:12px;font-weight:700;min-width:38px;text-align:center}
