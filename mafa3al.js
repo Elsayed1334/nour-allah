@@ -1,4 +1,4 @@
-/* 🧭 ماذا أفعل — دليل عملي للحالات اللي بتقابلك، كل خطوة بتوصل لقسم موجود بالفعل.
+/* 💡 ماذا أفعل — دليل عملي للحالات اللي بتقابلك، كل خطوة بتوصل لقسم موجود بالفعل.
    مفيش نص جديد: الآيات بتتقري من ملفات المصحف نفسها، والأدعية من ملفات الأذكار نفسها. */
 (function(){
   const esc = window.esc || (s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])));
@@ -93,7 +93,7 @@
 
   function renderList(){
     const b = box(); if(!b) return;
-    b.innerHTML = '<div class="card"><div class="card-title">🧭 ماذا أفعل؟</div>'+
+    b.innerHTML = '<div class="card"><div class="card-title">💡 ماذا أفعل؟</div>'+
       '<div class="radio-sub" style="margin-bottom:10px;opacity:.8">اختار حالتك، وهتلاقي آيات تقراها وأدعية وأقسام جاهزة توصلك على طول.</div>'+
       SIT.map((x,i)=>'<div class="maf-item" data-i="'+i+'"><span class="maf-ic">'+x.ic+'</span>'+
         '<span class="maf-tx"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+'</small></span><span class="maf-ar">›</span></div>').join('')+
