@@ -1048,3 +1048,21 @@ body.has-fc .foot-line{padding-bottom:100px!important}
 .font-ctl button{border:0;background:rgba(232,181,74,.16);color:#f0c878;font-family:inherit;font-weight:800;font-size:14px;border-radius:999px;min-width:38px;min-height:34px;cursor:pointer}
 .font-ctl button:active{background:rgba(232,181,74,.35)}
 .font-ctl span{color:#e9dcc0;font-size:12px;font-weight:700;min-width:38px;text-align:center}
+
+/* ===== ماذا أفعل ===== */
+.maf-item{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--card2,#fff);border:1px solid rgba(212,175,55,.35);margin-bottom:8px;cursor:pointer}
+.maf-item:active{transform:scale(.995)}
+.maf-ic{font-size:22px;line-height:1;flex:0 0 auto}
+.maf-ic.big{font-size:34px}
+.maf-tx{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+.maf-tx b{font-size:15.5px;color:var(--ink,#123)}
+.maf-tx small{font-size:12.5px;opacity:.7;color:var(--ink,#123);margin-top:2px}
+.maf-ar{color:#d4af37;font-size:20px;flex:0 0 auto}
+.maf-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.maf-lbl{font-size:13px;font-weight:700;color:#d4af37;margin:14px 0 8px}
+.maf-ayah{background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.3);border-radius:14px;padding:12px;margin-bottom:8px}
+.maf-ayah-t{font-family:'Amiri Quran','Cairo',serif;font-size:calc(20px*var(--rs,1));line-height:2.1;text-align:right;word-break:normal;overflow-wrap:break-word}
+.maf-ayah-r{font-size:12.5px;color:#d4af37;margin-top:6px;font-weight:700}
+.maf-acts{display:flex;flex-direction:column;gap:8px}
+.maf-act{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 14px;border-radius:14px;border:1px solid rgba(212,175,55,.5);background:transparent;font-family:inherit;font-size:15px;color:inherit;text-align:right;cursor:pointer}
+.maf-act:active{background:rgba(212,175,55,.12)}
