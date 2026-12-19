@@ -11,7 +11,8 @@ function S(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 const MUEZZINS=[
   {id:'beautiful',name:'أذان هادئ (تسجيل مستقل)',file:'audio/adhan/beautiful.mp3',lic:'CC0 1.0 — Adam-synagda، ويكيميديا كومنز'},
   {id:'sabah',name:'أذان الشيخ صباح فخري',file:'audio/adhan/sabah.mp3',lic:'ملك عام (Public domain) — ويكيميديا كومنز'},
-  {id:'aaqib',name:'أذان عاقب عزيز',file:'audio/adhan/aaqib.mp3',lic:'CC0 1.0 — Atcovi، ويكيميديا كومنز'}
+  {id:'aaqib',name:'أذان عاقب عزيز',file:'audio/adhan/aaqib.mp3',lic:'CC0 1.0 — Atcovi، ويكيميديا كومنز'},
+  {id:'makkah',name:'أذان الحرم المكي — المغرب',file:'audio/adhan/makkah.mp3',lic:'CC BY 3.0 — 3omar Faruq، ويكيميديا كومنز'}
 ];
 const PRAYERS=[{id:'fajr',n:'الفجر'},{id:'dhuhr',n:'الظهر'},{id:'asr',n:'العصر'},{id:'maghrib',n:'المغرب'},{id:'isha',n:'العشاء'}];
 
