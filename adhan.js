@@ -19,9 +19,25 @@ let cfg=LS('nour_adhan_cfg',{on:false,muezzin:'beautiful',prayers:{fajr:true,dhu
 if(!cfg.prayers) cfg.prayers={fajr:true,dhuhr:false,asr:false,maghrib:true,isha:false};
 let audio=null, playing=null;
 
+const NAME2KEY={'الفجر':'fajr','الظهر':'dhuhr','العصر':'asr','المغرب':'maghrib','العشاء':'isha'};
+function collectTimes(){
+  const out={};
+  document.querySelectorAll('#timesList .time-row').forEach(r=>{
+    const nm=(r.querySelector('.t-name')||{}).textContent||'';
+    const tm=(r.querySelector('.t-time')||{}).textContent||'';
+    const k=NAME2KEY[nm.trim()];
+    if(k&&tm.trim()) out[k]=tm.trim().replace(/[^0-9:]/g,'');
+  });
+  return out;
+}
 function saveCfg(){
   S('nour_adhan_cfg',cfg);
-  try{ if(window.Android&&window.Android.setAdhanConfig) window.Android.setAdhanConfig(JSON.stringify(cfg)); }catch(e){}
+  try{
+    if(window.Android&&window.Android.setAdhanConfig){
+      const payload={on:cfg.on,muezzin:cfg.muezzin,prayers:cfg.prayers,times:collectTimes()};
+      window.Android.setAdhanConfig(JSON.stringify(payload));
+    }
+  }catch(e){}
   const st=$('#adhanState');
   if(st) st.textContent = (window.Android&&window.Android.setAdhanConfig)
     ? 'الإعدادات محفوظة في التطبيق — الأذان هيشتغل حتى لو التطبيق مقفول.'
@@ -73,7 +89,11 @@ function render(){
   if(st && !st.textContent) st.textContent='الإعدادات بتتحفظ تلقائيًا.';
 }
 
-function init(){ render(); }
+function init(){
+  render();
+  // نبعت المواقيت للـShell أول ما تتوفر عشان يجدول حتى لو المستخدم ما لمسش الإعدادات
+  setTimeout(()=>{ try{ if(window.Android&&window.Android.setAdhanConfig) saveCfg(); }catch(e){} },1500);
+}
 const _show=window.show;
 window.show=function(v){ _show(v); if(v==='times') init(); };
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
