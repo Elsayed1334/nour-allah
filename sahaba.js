@@ -195,7 +195,7 @@ function renderList(){
       +'<h3 class="sah-name">'+esc(p.name)+'</h3>'
       +'<p class="sah-tag">'+esc(p.tag)+'</p>'
       +'<div class="sah-badges"><span class="sah-badge">القصص '+ar(p.stories.length)+'</span>'
-      +'<span class="sah-badge ghost">بدون صوت بعد</span></div></div></div>'
+      +'<span class="sah-badge ghost">🎧 صوت</span></div></div></div>'
       +'<button class="sah-play">▶ اسمع الحكاية</button>';
     card.querySelector('.sah-play').onclick=function(){
       var open=el('sahDetail');

@@ -28,6 +28,20 @@
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const LS=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
 
+
+/* ---------- حجم خط القراءة ---------- */
+const READ_VIEWS=['qisas','sahaba','azkar','reader','seerah','ahadith','manasik','fadail','books'];
+function rsGet(){const v=parseFloat(localStorage.getItem('nour-rs')||'1.08');return isFinite(v)?v:1.08;}
+function rsSet(v){
+  v=Math.max(0.9,Math.min(1.7,Math.round(v*100)/100));
+  localStorage.setItem('nour-rs',String(v));
+  document.documentElement.style.setProperty('--rs',String(v));
+  const lbl=document.getElementById('fontVal');
+  if(lbl)lbl.textContent=String(Math.round(v*100)).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'٪';
+}
+function rsApply(){rsSet(rsGet());}
+function rsShow(on){const c=document.getElementById('fontCtl');if(c)c.hidden=!on;}
+
 /* ---------- تنقل ---------- */
 let currentView='home';
 function show(v){
@@ -41,9 +55,20 @@ function show(v){
   if(v==='qibla')renderQibla();
   if(v==='adhan')renderAdhan();
   if(v==='sahaba'&&window.renderSahaba)renderSahaba();
+  if(typeof rsShow==='function')rsShow(READ_VIEWS.indexOf(v)>=0);
   window.scrollTo(0,0);
 }
 $$('.nav-btn').forEach(b=>b.onclick=()=>show(b.dataset.view));
+/* أزرار حجم الخط — بعد ما الصفحة تحمّل كاملة (الزرار متأخر في الـHTML) */
+function rsWire(){
+  const mi=document.getElementById('fontMinus'), pl=document.getElementById('fontPlus');
+  if(mi&&!mi.onclick)mi.onclick=()=>rsSet(rsGet()-0.08);
+  if(pl&&!pl.onclick)pl.onclick=()=>rsSet(rsGet()+0.08);
+  rsApply();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rsWire);
+else rsWire();
+window.addEventListener('load',rsWire);
 
 /* ---------- أدوات ---------- */
 const AR_D='٠١٢٣٤٥٦٧٨٩';
