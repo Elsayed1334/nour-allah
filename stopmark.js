@@ -89,11 +89,22 @@ function decorateIndex(){
   const el=list.querySelector('.surah-item[data-n="'+mark.s+'"]');
   if(!el) return;
   el.classList.add('has-stop');
-  const meta=el.querySelector('.surah-meta');
+  // نجمع الاسم والوصف في عمود واحد عشان سطر الوقف ياخد سطر لوحده والاسم ما يتقصّش
+  let body=el.querySelector('.sm-body');
+  if(!body){
+    const name=el.querySelector('.surah-name');
+    const meta=el.querySelector('.surah-meta');
+    if(name){
+      body=document.createElement('div'); body.className='sm-body';
+      name.parentNode.insertBefore(body,name);
+      body.appendChild(name);
+      if(meta) body.appendChild(meta);
+    }
+  }
   const badge=document.createElement('div');
   badge.className='stop-badge';
   badge.textContent='◉ وقفت عند الآية '+arNum(mark.a);
-  if(meta&&meta.parentNode) meta.parentNode.insertBefore(badge, meta.nextSibling); else el.appendChild(badge);
+  if(body) body.appendChild(badge); else el.appendChild(badge);
 }
 
 /* ---------- تتبّع السورة المفتوحة ---------- */
@@ -126,7 +137,10 @@ function css(){
   .ayah-block.is-stop{outline:2px solid rgba(227,199,102,.55);outline-offset:4px;border-radius:10px}
   .pg-ayah.is-stop{background:rgba(227,199,102,.22);border-radius:6px;box-shadow:0 0 0 2px rgba(227,199,102,.45)}
   .surah-item.has-stop{border:1px solid rgba(201,162,39,.75);background:rgba(201,162,39,.10)}
-  .stop-badge{margin-top:4px;font-size:11.5px;font-weight:700;color:#e3c766}
+  .stop-badge{margin-top:3px;font-size:11.5px;font-weight:700;color:#e3c766}
+  .sm-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .sm-body .surah-name{white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+  .surah-item.has-stop{align-items:center}
   `;
   document.head.appendChild(st);
 }
