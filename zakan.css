@@ -80,8 +80,11 @@ main{padding:0 14px 18px;max-width:640px;margin:0 auto}
 .zsadaqa{
   background:linear-gradient(180deg,#fdf7e6,#f6ecd2);
   border-bottom:1px solid rgba(201,162,39,.35);
-  color:#8a6a1c;font-size:11px;font-weight:700;text-align:center;padding:6px 10px;
+  color:#7a5c14;font-size:15px;font-weight:800;text-align:center;
+  padding:10px 14px;line-height:1.95;letter-spacing:0;
+  text-wrap:balance;overflow-wrap:break-word;
 }
+@media (max-width:360px){ .zsadaqa{font-size:13.5px;line-height:1.85;padding:9px 10px} }
 
 /* ---------------- الترحيب ---------------- */
 .zgreet{text-align:center;padding:16px 8px 4px}

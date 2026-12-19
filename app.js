@@ -30,7 +30,7 @@ const LS=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localS
 
 
 /* ---------- حجم خط القراءة ---------- */
-const READ_VIEWS=['qisas','sahaba','azkar','reader','seerah','ahadith','manasik','fadail','books'];
+const READ_VIEWS=['qisas','sahaba','azkar','reader','seerah','ahadith','manasik','fadail','books','hadithlib'];
 function rsGet(){const v=parseFloat(localStorage.getItem('nour-rs')||'1.08');return isFinite(v)?v:1.08;}
 function rsSet(v){
   v=Math.max(0.9,Math.min(1.7,Math.round(v*100)/100));
