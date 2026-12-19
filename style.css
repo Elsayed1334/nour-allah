@@ -992,3 +992,40 @@ html,body{max-width:100%;overflow-x:hidden}
 html body > main,html body > #app,html body > #main,html body > .app,html body > .wrap,html body > .page{
   width:100%!important;box-sizing:border-box}
 html body img,html body video,html body iframe,html body canvas,html body svg{max-width:100%}
+
+/* ===== قسم الصحابة والتابعون (٢٠ ديسمبر) ===== */
+.sah-list{display:grid;gap:14px}
+.sah-card{background:#0b3a2c;border:1px solid rgba(184,115,51,.42);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.sah-scene{position:relative;aspect-ratio:5/3;overflow:hidden}
+.sah-scene.small{aspect-ratio:16/7;border-radius:12px;margin:10px 0 14px}
+.sah-scene svg{display:block;width:100%;height:100%}
+.sah-scene-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,15,0) 30%,rgba(4,20,15,.72) 72%,rgba(4,20,15,.92) 100%)}
+.sah-scene-txt{position:absolute;inset-inline:14px;bottom:12px;text-align:center;color:#fff}
+.sah-role{color:#f0c878;font-weight:700;font-size:13.5px;margin-bottom:2px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.sah-name{margin:0;font-size:27px;font-weight:800;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.sah-scene.small .sah-name{font-size:23px}
+.sah-tag{margin:5px 0 8px;font-size:13.5px;opacity:.95;line-height:1.5;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.sah-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sah-badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700}
+.sah-badge.ghost{background:transparent;opacity:.85}
+.sah-play{display:block;width:100%;border:0;border-bottom-left-radius:16px;border-bottom-right-radius:16px;padding:15px;font-family:inherit;font-size:16px;font-weight:800;color:#2a1e00;background:linear-gradient(135deg,#ffe6a6,#e8b54a 55%,#c79433);cursor:pointer}
+.sah-play.playing{background:linear-gradient(135deg,#f6d0d0,#e07b7b)}
+.sah-play.small{width:auto;display:inline-block;border-radius:10px;padding:9px 16px;font-size:14px;margin-top:6px}
+.sah-detail .sah-stories{margin-top:6px}
+.sah-story{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.sah-story:last-child{border-bottom:0}
+.sah-story-n{flex:0 0 30px;height:30px;border-radius:50%;background:rgba(232,181,74,.18);color:#f0c878;display:grid;place-items:center;font-weight:800;font-size:14px}
+.sah-story-b h4{margin:0 0 4px;font-size:15.5px;color:#f0c878}
+.sah-story-b p{margin:0 0 4px;font-size:14.5px;line-height:1.85;opacity:.95}
+.sah-warn{margin:10px 0 0;font-size:13px;color:#f0c878;opacity:.9;min-height:18px}
+.sah-full h4,.sah-hadiths h4,.sah-stories h4{margin:16px 0 6px;font-size:15.5px;color:#f0c878}
+.sah-full p{margin:0 0 10px;font-size:15px;line-height:1.95;opacity:.96}
+.sah-had{background:rgba(255,255,255,.04);border:1px solid rgba(232,181,74,.22);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.sah-had b{display:block;font-size:14px;color:#f0c878;margin-bottom:4px}
+.sah-had p{margin:0;font-size:14px;line-height:1.9;opacity:.95}
+/* تباين نص الكارت فوق الصورة */
+.sah-scene-txt,.sah-scene-txt .sah-name,.sah-scene-txt .sah-tag,.sah-scene-txt .sah-role{color:#fff!important}
+.sah-scene-txt .sah-role{color:#f7d78a!important}
+.sah-scene-txt .sah-name{text-shadow:0 2px 12px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
+.sah-scene-txt .sah-tag{text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.6)}
+.sah-scene-ov{background:linear-gradient(180deg,rgba(4,20,15,.15) 0%,rgba(4,20,15,.55) 45%,rgba(4,20,15,.9) 100%)!important}

@@ -40,6 +40,7 @@ function show(v){
   if(v==='tahfeez')renderTahfeez();
   if(v==='qibla')renderQibla();
   if(v==='adhan')renderAdhan();
+  if(v==='sahaba'&&window.renderSahaba)renderSahaba();
   window.scrollTo(0,0);
 }
 $$('.nav-btn').forEach(b=>b.onclick=()=>show(b.dataset.view));
