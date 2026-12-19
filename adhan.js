@@ -1,4 +1,4 @@
-/* 🕌 الأذان — اختيار المؤذن + مفاتيح لكل صلاة
+/* الأذان — اختيار المؤذن + مفاتيح لكل صلاة
    التسجيلات كلها برخص حرة (CC0 / ملك عام / CC BY 3.0) والمصدر مكتوب تحت كل واحد.
    في تطبيق أندرويد: الإعدادات بتتبعت للـShell عشان يشتغل والتطبيق مقفول. */
 (function(){
@@ -53,6 +53,27 @@ function play(id){
   audio.onended=()=>{ playing=null; render(); };
 }
 
+
+/* تصريح «المنبهات الدقيقة»: أندرويد 12+ محتاجه عشان الأذان يضرب في وقته بالثانية.
+   من غيره الأذان بيشتغل كمان، بس ممكن يتأخر دقيقة أو دقيقتين. */
+function hasBridge(){ return !!(window.Android && window.Android.requestExactAlarm); }
+function exactAllowed(){ try{ return !!(window.Android && window.Android.exactAlarmAllowed && window.Android.exactAlarmAllowed()); }catch(e){ return true; } }
+function exactBlock(){
+  if(!hasBridge()) return '';
+  if(exactAllowed()){
+    return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(0,128,0,.06);border:1px solid rgba(0,128,0,.2)">'+
+      '<b>تصريح المنبهات الدقيقة: مفعّل ✓</b>'+
+      '<div class="radio-sub" style="margin:4px 0 0;line-height:1.9">الأذان هيضرب في وقته بالظبط، والتطبيق مقفول كمان.</div></div>';
+  }
+  return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.45)">'+
+    '<b>محتاجين تصريح «المنبهات والتذكيرات الدقيقة»</b>'+
+    '<div class="radio-sub" style="margin:4px 0 8px;line-height:1.9">'+
+      'عشان الأذان يضرب في وقته بالثانية — والتطبيق مقفول كمان — أندرويد من إصدار ١٢ بيطلب من المستخدم يسمح بالتصريح ده بنفسه. '+
+      'لو ما سمحتش، الأذان هيشتغل برضه، بس ممكن يتأخر دقيقة أو دقيقتين عن وقت الصلاة.'+
+    '</div>'+
+    '<button class="btn gold" id="adhanExactBtn" style="width:auto;padding:8px 14px">اسمح بالمنبهات الدقيقة</button></div>';
+}
+
 function render(){
   let box=$('#adhanBox');
   if(!box){
@@ -62,7 +83,7 @@ function render(){
     host.appendChild(box);
   }
   box.innerHTML='<div class="card">'+
-    '<div class="card-title">🕌 الأذان — اختيار المؤذن</div>'+
+    '<div class="card-title">الأذان — اختيار المؤذن</div>'+
     '<div class="prealert-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0">'+
       '<div><b>تشغيل الأذان</b><div class="radio-sub" style="margin:0">يشتغل في وقت كل صلاة مفعّلة تحت</div></div>'+
       '<button class="chip toggle '+(cfg.on?'on':'')+'" id="adhanMaster">'+(cfg.on?'مفعّل':'مقفول')+'</button>'+
@@ -77,12 +98,15 @@ function render(){
       PRAYERS.map(p=>'<button class="chip toggle '+(cfg.prayers[p.id]?'on':'')+'" data-p="'+p.id+'">'+p.n+'</button>').join('')+
     '</div>'+
     '<div class="radio-sub" id="adhanState" style="margin-top:8px"></div>'+
+    exactBlock()+
     '<div class="radio-sub" style="margin-top:10px;opacity:.8;line-height:1.9">'+
       'ملاحظة مهمة: في نسخة الأندرويد الأذان بيشتغل والتطبيق مقفول، بشرط إن النظام ما يوقفش التطبيق لتوفير البطارية. '+
       'افتح إعدادات الموبايل ← البطارية ← نور الله ← «بدون قيود / غير محسّن»، واسمح بالإشعارات، عشان الأذان ما يتأخرش.'+
     '</div>'+
   '</div>';
-  const master=$('#adhanMaster'); if(master) master.onclick=()=>{ cfg.on=!cfg.on; saveCfg(); render(); };
+  const master=$('#adhanMaster'); if(master) master.onclick=()=>{ cfg.on=!cfg.on; saveCfg(); render();
+    if(cfg.on && hasBridge() && !exactAllowed()){ try{ setTimeout(()=>{ try{window.Android.requestExactAlarm();}catch(e){} }, 400); }catch(e){} } };
+  const exb=$('#adhanExactBtn'); if(exb) exb.onclick=()=>{ try{ window.Android.requestExactAlarm(); }catch(e){} setTimeout(()=>{ render(); }, 1200); };
   box.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
   box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{ cfg.muezzin=b.dataset.pick; saveCfg(); render(); });
   box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ cfg.prayers[b.dataset.p]=!cfg.prayers[b.dataset.p]; saveCfg(); render(); });
