@@ -40,7 +40,7 @@ function rsSet(v){
   if(lbl)lbl.textContent=String(Math.round(v*100)).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];})+'٪';
 }
 function rsApply(){rsSet(rsGet());}
-function rsShow(on){const c=document.getElementById('fontCtl');if(c)c.hidden=!on;}
+function rsShow(on){const c=document.getElementById('fontCtl');if(c)c.hidden=!on;document.body.classList.toggle('has-fc',!!on);}
 
 /* ---------- تنقل ---------- */
 let currentView='home';
