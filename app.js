@@ -211,6 +211,14 @@ function renderReader(s,scrollTo){
   $$('#readerBody .tafsir-btn').forEach(b=>b.onclick=()=>{
     $('#tf'+b.dataset.a).classList.toggle('open');
   });
+  /* ضغطة على الآية نفسها تفتح تفسيرها في مكانه */
+  $$('#readerBody .ayah-line').forEach(l=>{
+    l.style.cursor='pointer';
+    l.onclick=()=>{
+      const blk=l.closest('.ayah-block'); if(!blk) return;
+      const box=blk.querySelector('.tafsir-box'); if(box) box.classList.toggle('open');
+    };
+  });
   applyTafsirAll();
   // حفظ موضع القراءة عند التمرير
   const blocks=$$('#readerBody .ayah-block');
