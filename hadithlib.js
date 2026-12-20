@@ -4,7 +4,7 @@
 (function(){
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const BASE='data/hadith/';
+const BASE='/data/hadith/'; /* مسار مطلق عشان مايتأثرش بأي تغيير في عنوان الصفحة */
 /* التخزين الأوفلاين بيتعمل في الـ Service Worker (sw.js) لكل مسارات /data/ —
    فمش بنكرر الكاش هنا عشان منستهلكش مساحة المستخدم مرتين. */
 async function fetchJSON(url){
@@ -46,7 +46,7 @@ async function renderBooks(){
  const body=$('#hlBody');
  body.innerHTML='<div class="radio-sub">جارٍ التحميل…</div>';
  let idx;
- try{ idx=await getIndex(); }catch(e){ body.innerHTML='<div class="radio-sub">تعذر تحميل البيانات — تأكد من الاتصال لو بتستخدم الموقع.</div>'; return; }
+ try{ idx=await getIndex(); }catch(e){ body.innerHTML='<div class="radio-sub">تعذر تحميل البيانات — تأكد من الاتصال لو بتستخدم الموقع.</div>'; if(window.HL_DEBUG) console.log('HL index error:',e&&e.message); return; }
  const total=idx.books.reduce((a,b)=>a+b.c,0);
  body.innerHTML=
  '<div class="card">'+
