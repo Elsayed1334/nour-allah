@@ -5,29 +5,24 @@
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const BASE='data/hadith/';
-const cache={}; // k -> book object
-let IDX=null; // {books:[...]}
-let cur={book:null,kitab:null,bab:null,page:0};
-const PAGE=20;
-
-function norm(s){
- return String(s||'')
- .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'')
- .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
- .replace(/ة/g,'ه').replace(/[^\u0621-\u064A0-9\s]/g,' ')
- .replace(/\s+/g,' ').trim();
+/* التخزين الأوفلاين بيتعمل في الـ Service Worker (sw.js) لكل مسارات /data/ —
+   فمش بنكرر الكاش هنا عشان منستهلكش مساحة المستخدم مرتين. */
+async function fetchJSON(url){
+ const r=await fetch(url);
+ if(!r.ok) throw new Error('HTTP '+r.status);
+ return await r.json();
 }
+
 function arNum(n){ try{ return Number(n).toLocaleString('ar-EG'); }catch(e){ return String(n); } }
 
 async function getIndex(){
  if(IDX) return IDX;
- IDX=await (await fetch(BASE+'index.json')).json();
+ IDX=await fetchJSON(BASE+'index.json');
  return IDX;
 }
 async function getBook(k){
  if(cache[k]) return cache[k];
- const r=await fetch(BASE+k+'.json');
- const b=await r.json();
+ const b=await fetchJSON(BASE+k+'.json');
  // فهارس سريعة
  b._kbName={}; b.kb.forEach(x=>b._kbName[x[0]]=x[1]);
  b._babName={}; b.bb.forEach(x=>b._babName[x[0]+'|'+x[1]]=x[2]);
@@ -57,7 +52,9 @@ async function renderBooks(){
  '<div class="card">'+
  '<div class="card-title"> الأحاديث النبوية — الكتب التسعة</div>'+
  '<div class="radio-sub" style="margin-bottom:10px">'+arNum(total)+' حديثًا كاملة بالنص، مرتبة كتابًا وبابًا، من غير اختصار. المصدر: open-hadith-data (CC BY 4.0) من المكتبة الشاملة.</div>'+
- '<div class="search-box" style="margin-bottom:10px"><input type="search" id="hlSearch" placeholder="ابحث في كتاب واحد أو في التسعة…" autocomplete="off"></div>'+
+ '<div class="search-box" style="margin-bottom:6px"><input type="search" id="hlSearch" placeholder="ابحث في كتاب واحد أو في التسعة…" autocomplete="off"></div>'+
+ '<div class="hl-filters"><select id="hlBookSel"><option value="all">كل الكتب التسعة</option>'+idx.books.map(b=>'<option value="'+b.k+'">'+esc(b.n)+'</option>').join('')+'</select>'+
+ '<label class="hl-chk"><input type="checkbox" id="hlMatn"> متن فقط (من غير الإسناد)</label></div>'+
  '<div id="hlSearchBox"></div>'+
  idx.books.map(b=>
  '<div class="hl-row" data-k="'+b.k+'">'+
@@ -69,6 +66,8 @@ async function renderBooks(){
  '</div>';
  body.querySelectorAll('.hl-row').forEach(el=>el.onclick=()=>openBook(el.dataset.k));
  const inp=$('#hlSearch'); if(inp) inp.oninput=()=>runSearch(inp.value);
+ const bs=$('#hlBookSel'); if(bs) bs.onchange=()=>runSearch(inp?inp.value:'');
+ const mt=$('#hlMatn'); if(mt) mt.onchange=()=>runSearch(inp?inp.value:'');
 }
 
 /* ---------- ٢) فهرس الكتاب ---------- */
@@ -84,7 +83,8 @@ async function openBook(k){
  '<button class="btn ghost" id="hlBackBooks" style="width:auto;margin-bottom:10px">‹ كل الكتب</button>'+
  '<div class="card-title">'+esc(b.n)+'</div>'+
  '<div class="radio-sub" style="margin-bottom:10px">'+arNum(b.c)+' حديثًا · الطبعة: '+esc(b.e||'')+'</div>'+
- '<div class="search-box" style="margin-bottom:10px"><input type="search" id="hlBookSearch" placeholder="ابحث في '+esc(b.n)+'…" autocomplete="off"></div>'+
+ '<div class="search-box" style="margin-bottom:6px"><input type="search" id="hlBookSearch" placeholder="ابحث في '+esc(b.n)+'…" autocomplete="off"></div>'+
+ '<div class="hl-filters"><label class="hl-chk"><input type="checkbox" id="hlBookMatn"> متن فقط (من غير الإسناد)</label></div>'+
  '<div id="hlBookSearchBox"></div>'+
  b.kb.map(x=>{
  const n=(b._byKitab[x[0]]||[]).length;
@@ -95,6 +95,7 @@ async function openBook(k){
  $('#hlBackBooks').onclick=renderBooks;
  body.querySelectorAll('.hl-row[data-kb]').forEach(el=>el.onclick=()=>openKitab(k,+el.dataset.kb));
  const inp=$('#hlBookSearch'); if(inp) inp.oninput=()=>bookSearch(k,inp.value);
+ const mt2=$('#hlBookMatn'); if(mt2) mt2.onchange=()=>bookSearch(k,inp?inp.value:'');
 }
 
 /* ---------- ٣) الأبواب ---------- */
@@ -173,55 +174,85 @@ async function openHadith(k,n){
  window.scrollTo(0,0);
 }
 
-/* ---------- البحث ---------- */
-function hlMatch(b,q){
- const nq=norm(q); if(nq.length<2) return [];
- const out=[];
- for(const h of b.h){
- const t=norm(h[3]);
- if(t.indexOf(nq)>=0) out.push(h);
- if(out.length>=200) break;
+/* ---------- البحث بالفهرس ---------- */
+const IDXC={};
+async function getIdx(k){
+ if(IDXC[k]) return IDXC[k];
+ const j=await fetchJSON(BASE+'idx-'+k+'.json');
+ j._hk=j.hk.split('.'); j._hn=j.hn.split('.');
+ IDXC[k]=j; return j;
+}
+function qtokens(q){ return norm(q).split(' ').filter(t=>t.length>=2); }
+function findTokens(idx,tok){
+ const t=idx.t; let lo=0,hi=t.length-1,pos=-1;
+ while(lo<=hi){ const m=(lo+hi)>>1; if(t[m]<tok) lo=m+1; else { if(t[m]===tok) pos=m; hi=m-1; } }
+ if(pos>=0) return [pos];
+ const out=[]; let i=lo;
+ while(i<t.length&&t[i].startsWith(tok)&&out.length<6){ out.push(i); i++; }
+ return out;
+}
+function postings(idx,ti,matn){
+ const src=matn?idx.pm:idx.p;
+ const s=src[ti]; if(!s) return [];
+ const out=[]; let prev=-1;
+ for(const part of s.split('.')){ prev+=parseInt(part,36); out.push(prev); }
+ return out;
+}
+async function searchBooks(q,opt){
+ opt=opt||{};
+ const toks=qtokens(q); if(!toks.length) return [];
+ const list=(opt.book&&opt.book!=='all')?[opt.book]:['bukhari','muslim','abudawud','tirmidhi','nasai','ibnmajah','malik','darimi','ahmad'];
+ const out=[]; const CAP=60;
+ for(const k of list){
+  let idx; try{ idx=await getIdx(k); }catch(e){ continue; }
+  let cand=null;
+  for(const tk of toks){
+   const ids=findTokens(idx,tk);
+   if(!ids.length){ cand=[]; break; }
+   const set=new Set(); ids.forEach(i=>postings(idx,i,!!opt.matn).forEach(v=>set.add(v)));
+   cand = cand===null ? set : new Set([...cand].filter(v=>set.has(v)));
+   if(!cand.size) break;
+  }
+  if(!cand||!cand.size) continue;
+  let arr=[...cand].sort((a,b)=>a-b).slice(0,CAP);
+  const idxName=(opt.names&&opt.names[k])||k;
+  arr.forEach(i=>out.push({k,name:idxName,num:parseInt(idx._hn[i],36),kitab:idx.kb[idx._hk[i]]||'',i}));
+  if(out.length>=120) break;
  }
  return out;
 }
-function renderResults(container,results,label,book){
+function renderResults(container,results,label){
  if(!results.length){ container.innerHTML='<div class="radio-sub">مفيش نتائج.</div>'; return; }
- container.innerHTML='<div class="radio-sub" style="margin-bottom:6px">'+esc(label)+'</div>'+
- results.map(h=>'<div class="hl-h" data-n="'+h[0]+'" data-k="'+book.k+'">'+
- '<div class="hl-hn">'+arNum(h[0])+'</div><div class="hl-ht">'+esc((h[3]||'').slice(0,160))+'…</div></div>').join('');
- container.querySelectorAll('.hl-h').forEach(el=>el.onclick=async()=>{
- await openHadith(book.k,+el.dataset.n);
- });
+ container.innerHTML='<div class="radio-sub" style="margin-bottom:6px">'+esc(label)+' ('+arNum(results.length)+')</div>'+
+ results.map(x=>'<div class="hl-h" data-k="'+x.k+'" data-n="'+x.num+'">'+
+ '<div class="hl-hn">'+esc(x.name)+' · '+arNum(x.num)+'</div>'+
+ '<div class="hl-ht">'+esc(x.kitab)+'</div></div>').join('');
+ container.querySelectorAll('.hl-h').forEach(el=>el.onclick=()=>openHadith(el.dataset.k,+el.dataset.n));
 }
-let searchTimer=null;
+let searchTimer=null, searchSeq=0;
 function runSearch(q){
  clearTimeout(searchTimer);
  const box=$('#hlSearchBox'); if(!box) return;
  if(!q||norm(q).length<2){ box.innerHTML=''; return; }
  searchTimer=setTimeout(async()=>{
- const idx=await getIndex();
- const found=[];
- for(const meta of idx.books){
- let b;
- try{ b=await getBook(meta.k); }catch(e){ continue; }
- const r=hlMatch(b,q);
- r.forEach(h=>found.push({k:meta.k,n:meta.n,h}));
- if(found.length>=100) break;
- }
- if(!found.length){ box.innerHTML='<div class="radio-sub">مفيش نتائج في التسعة.</div>'; return; }
- box.innerHTML='<div class="radio-sub" style="margin-bottom:6px">نتائج في الكتب التسعة ('+arNum(found.length)+')</div>'+
- found.slice(0,100).map(x=>'<div class="hl-h" data-k="'+x.k+'" data-n="'+x.h[0]+'">'+
- '<div class="hl-hn">'+esc(x.n)+' · '+arNum(x.h[0])+'</div>'+
- '<div class="hl-ht">'+esc((x.h[3]||'').slice(0,150))+'…</div></div>').join('');
- box.querySelectorAll('.hl-h').forEach(el=>el.onclick=()=>openHadith(el.dataset.k,+el.dataset.n));
- },400);
+  const seq=++searchSeq;
+  const bookSel=$('#hlBookSel'), matn=$('#hlMatn');
+  box.innerHTML='<div class="radio-sub">جارٍ البحث…</div>';
+  const idx=await getIndex();
+  const names={}; idx.books.forEach(b=>names[b.k]=b.n);
+  const res=await searchBooks(q,{book:bookSel?bookSel.value:'all',matn:matn?matn.checked:false,names});
+  if(seq!==searchSeq) return;
+  const lbl=(bookSel&&bookSel.value!=='all')?('نتائج في '+names[bookSel.value]):'نتائج في الكتب التسعة';
+  renderResults(box,res,lbl+(matn&&matn.checked?' — متن فقط':''));
+ },350);
 }
 async function bookSearch(k,q){
  const box=$('#hlBookSearchBox'); if(!box) return;
  if(!q||norm(q).length<2){ box.innerHTML=''; return; }
+ const matn=$('#hlBookMatn');
  const b=await getBook(k);
- const r=hlMatch(b,q);
- renderResults(box,r,'نتائج في '+b.n+' ('+arNum(r.length)+')',b);
+ const res=await searchBooks(q,{book:k,matn:matn?matn.checked:false,names:{[k]:b.n}});
+ renderResults(box,res,'نتائج في '+b.n+(matn&&matn.checked?' — متن فقط':''));
 }
 
 /* ---------- التنسيق ---------- */
@@ -245,6 +276,10 @@ function injectCss(){
  .hl-h{display:flex;gap:10px;padding:10px;margin-bottom:8px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);cursor:pointer}
  .hl-hn{color:#d4af37;font-weight:700;font-size:12px;min-width:44px}
  .hl-ht{font-size:14px;line-height:1.9;flex:1}
+ .hl-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+ .hl-filters select{flex:1;min-width:150px;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(212,175,55,.25);font-size:13px}
+ .hl-chk{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;opacity:.9}
+ .hl-chk input{width:auto}
  `;
  document.head.appendChild(st);
 }
