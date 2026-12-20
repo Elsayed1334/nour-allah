@@ -5,6 +5,10 @@
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const BASE='/data/hadith/'; /* مسار مطلق عشان مايتأثرش بأي تغيير في عنوان الصفحة */
+let IDX=null;                 // فهرس الكتب (index.json)
+const cache={};               // k -> book object
+let cur={book:null,kitab:null,bab:null,page:0};
+const PAGE=20;
 /* التخزين الأوفلاين بيتعمل في الـ Service Worker (sw.js) لكل مسارات /data/ —
    فمش بنكرر الكاش هنا عشان منستهلكش مساحة المستخدم مرتين. */
 async function fetchJSON(url){
