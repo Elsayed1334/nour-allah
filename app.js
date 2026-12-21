@@ -11,12 +11,26 @@
  if(!url){ rej(err); return; }
  if(isFile) url=url.split('?')[0];
  var x=new XMLHttpRequest();
+ /* احتياطي تاني: لو الملف مش موجود جوه الـAPK (نسخة مخففة) نجيبه من الموقع */
+ function remote(){
+   if(!isFile||!/^data\//.test(url)){ rej(err); return; }
+   try{
+     var r=new XMLHttpRequest();
+     r.open('GET','https://nour.itqan-ifrs.com/'+url,true);
+     r.onload=function(){
+       if(r.status===200){ res(new Response(r.responseText,{status:200,headers:{'Content-Type':'application/json; charset=utf-8'}})); }
+       else { rej(err); }
+     };
+     r.onerror=function(){ rej(err); };
+     r.send();
+   }catch(e2){ rej(err); }
+ }
  x.open('GET',url,true);
  x.onload=function(){
  if(x.status===200||x.status===0){ res(new Response(x.responseText,{status:200,headers:{'Content-Type':'application/json; charset=utf-8'}})); }
- else { rej(err); }
+ else { remote(); }
  };
- x.onerror=function(){ rej(err); };
+ x.onerror=function(){ remote(); };
  x.send();
  }catch(e){ rej(err); }
  });
