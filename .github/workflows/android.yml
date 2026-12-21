@@ -49,7 +49,7 @@ jobs:
           cp -r srcsite/data srcsite/img srcsite/fonts srcsite/audio app/src/main/assets/site/ 2>/dev/null || true
           rm -f app/src/main/assets/site/data/hadith/ahmad.json app/src/main/assets/site/data/hadith/idx-ahmad.json
           rm -rf app/src/main/assets/site/audio/sahaba
-          for f in app/src/main/assets/site/audio/*.mp3 app/src/main/assets/site/audio/adhan/*.mp3; do [ -f "$f" ] || continue; ffmpeg -y -loglevel error -i "$f" -ac 1 -b:a 48k -ar 32000 "$f.tmp.mp3" && mv "$f.tmp.mp3" "$f"; done
+          for f in app/src/main/assets/site/audio/*.mp3 app/src/main/assets/site/audio/adhan/*.mp3; do [ -f "$f" ] || continue; ffmpeg -y -loglevel error -i "$f" -ac 1 -b:a 32k -ar 24000 "$f.tmp.mp3" && mv "$f.tmp.mp3" "$f"; done
           python3 -m pip install --quiet pillow
           python3 tools/shrink.py
           du -sh app/src/main/assets/site

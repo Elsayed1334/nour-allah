@@ -1,8 +1,8 @@
 import os, sys
 from PIL import Image
 root = sys.argv[1] if len(sys.argv) > 1 else 'app/src/main/assets/site/img'
-MAX = 760
-Q = 62
+MAX = 700
+Q = 58
 n = 0
 for dp, dn, fn in os.walk(root):
     for f in fn:
