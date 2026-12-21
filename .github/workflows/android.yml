@@ -37,6 +37,9 @@ jobs:
           echo PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxzdHJpbmcgbmFtZT0iYXBwX25hbWUiPtmG2YjYsSDYp9mE2YTZhzwvc3RyaW5nPgo8L3Jlc291cmNlcz4K | base64 -d > app/src/main/res/values/strings.xml
           curl -sL https://elsayed1334.github.io/nour-allah/img/icon-512.png -o app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
 
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+
       - name: Bundle site into assets
         run: |
           curl -sL https://codeload.github.com/Elsayed1334/nour-allah/tar.gz/refs/heads/main -o site.tgz
