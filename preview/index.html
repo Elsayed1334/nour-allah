@@ -10,7 +10,7 @@
   --ink:#eaf3ee;
 }
 html,body{background:#06140f}
-body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--ink);padding:12px 12px 92px;min-height:100vh;
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--ink);padding:12px 12px 16px;min-height:100vh;
   background-image:radial-gradient(120% 55% at 50% -5%,#10442f 0%,#08201a 45%,#06140f 100%)}
 .goldt{background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent;
   text-shadow:0 1px 0 rgba(0,0,0,.35)}
@@ -117,8 +117,16 @@ body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--ink);padding
 .prog-lbl{font-size:10.5px;color:#9fbdb0}
 .wide{margin-bottom:8px}
 
+
+.kaabawrap{display:flex;justify-content:center;margin:2px 0 0;position:relative;z-index:1}
+.kaaba{width:142px;height:98px;filter:drop-shadow(0 6px 16px rgba(201,162,39,.45))}
+.sadaqa{padding:12px 14px;text-align:center;
+  background:linear-gradient(180deg,#123528 0%,#0a241c 60%,#071a14 100%) padding-box, var(--goldrim) border-box}
+.sadaqa .sq{font-size:14px;line-height:2;font-weight:700;
+  background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
 /* ===== الشريط السفلي ===== */
-.bar{position:fixed;left:12px;right:12px;bottom:12px;display:flex;gap:9px;padding:9px;border-radius:24px;border:1.4px solid transparent;
+.bar{position:static;margin-top:10px;display:flex;gap:9px;padding:9px;border-radius:24px;border:1.4px solid transparent;
   background:linear-gradient(180deg,rgba(8,30,22,.97),rgba(4,18,13,.97)) padding-box, var(--goldrim) border-box;
   box-shadow:0 16px 34px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.14)}
 .bar button{flex:1;border:0;border-radius:17px;padding:12px 8px;font-family:inherit;font-size:13.5px;font-weight:800;background:transparent;color:#cfe3d8}
@@ -138,6 +146,42 @@ body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--ink);padding
   <div class="pname">المغرب</div>
   <div class="psub">باقي على الأذان</div>
   <div class="count">02:14:36</div>
+
+  <div class="kaabawrap">
+    <svg class="kaaba" viewBox="0 0 150 104" aria-label="الكعبة المشرفة">
+      <defs>
+        <linearGradient id="kg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fffbe6"/><stop offset=".4" stop-color="#f0d585"/>
+          <stop offset=".75" stop-color="#c9a227"/><stop offset="1" stop-color="#8a6a16"/>
+        </linearGradient>
+        <linearGradient id="kg2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f7e6ae"/><stop offset="1" stop-color="#a8801d"/>
+        </linearGradient>
+        <radialGradient id="kglow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="rgba(242,213,133,.45)"/><stop offset="1" stop-color="rgba(242,213,133,0)"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="75" cy="60" rx="72" ry="52" fill="url(#kglow)"/>
+      <g class="halo" fill="none" stroke="#f2d585" stroke-width="7" stroke-linejoin="round" opacity=".5" style="filter:blur(5px)">
+        <polygon points="30,42 60,24 120,24 90,42"/>
+        <polygon points="30,42 90,42 90,94 30,94"/>
+        <polygon points="90,42 120,24 120,76 90,94"/>
+      </g>
+      <g fill="rgba(8,32,24,.55)" stroke="url(#kg)" stroke-width="2.2" stroke-linejoin="round">
+        <polygon points="30,42 60,24 120,24 90,42"/>
+        <polygon points="30,42 90,42 90,94 30,94"/>
+        <polygon points="90,42 120,24 120,76 90,94"/>
+      </g>
+      <g stroke="url(#kg2)" stroke-width="2.6" stroke-linecap="round">
+        <line x1="30" y1="55" x2="90" y2="55"/>
+        <line x1="90" y1="55" x2="120" y2="37"/>
+        <line x1="30" y1="62" x2="90" y2="62"/>
+        <line x1="90" y1="62" x2="120" y2="44"/>
+      </g>
+      <rect x="52" y="72" width="17" height="22" rx="1.5" fill="rgba(242,213,133,.18)" stroke="url(#kg2)" stroke-width="1.8"/>
+      <line x1="30" y1="94" x2="90" y2="94" stroke="url(#kg)" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+  </div>
   <div class="cap">أذان المغرب 18:24</div>
   <svg viewBox="0 0 300 80" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:74px;opacity:.16" aria-hidden="true">
     <path fill="#f2d585" d="M0 80V56c0-6 6-8 10-10 3-2 4-5 4-9 0-5 4-8 8-8s8 3 8 8c0 4 1 7 4 9 4 2 10 4 10 10v24zM60 80V50c0-7 7-9 12-12 4-3 5-7 5-12 0-6 5-10 10-10s10 4 10 10c0 5 1 9 5 12 5 3 12 5 12 12v30zM140 80V44c0-8 8-10 14-14 5-4 6-9 6-15 0-7 6-12 12-12s12 5 12 12c0 6 1 11 6 15 6 4 14 6 14 14v36zM230 80V52c0-6 6-8 10-10 3-2 4-5 4-9 0-5 4-8 8-8s8 3 8 8c0 4 1 7 4 9 4 2 10 4 10 10v28z"/>
@@ -192,5 +236,7 @@ body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--ink);padding
   <div class="prog-lbl">١٢ من ٢٠ صفحة · الجزء ١٥</div>
 </div>
 
+
+<div class="card wide sadaqa"><div class="sq">صدقة جارية عن نفسي وعلى روح أمي وأختي رحمهم الله، أسألكم الدعاء</div></div>
 <div class="bar"><button>المحطات</button><button class="on">الرئيسية</button></div>
 </body></html>
