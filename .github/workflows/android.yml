@@ -48,20 +48,7 @@ jobs:
           rm -rf app/src/main/assets/site/audio/sahaba
           for f in app/src/main/assets/site/audio/*.mp3 app/src/main/assets/site/audio/adhan/*.mp3; do [ -f "$f" ] || continue; ffmpeg -y -loglevel error -i "$f" -ac 1 -b:a 48k -ar 32000 "$f.tmp.mp3" && mv "$f.tmp.mp3" "$f"; done
           python3 -m pip install --quiet pillow
-          python3 - <<'PYEOF'
-import os
-from PIL import Image
-root='app/src/main/assets/site/img'
-for dp,dn,fn in os.walk(root):
-    for f in fn:
-        p=os.path.join(dp,f)
-        try:
-            im=Image.open(p); w,h=im.size; m=max(w,h)
-            if m>760:
-                k=760/m; im=im.resize((max(1,int(w*k)),max(1,int(h*k))), Image.LANCZOS)
-            im.convert('RGB').save(p,'WEBP',quality=62,method=4) if im.mode not in ('RGBA','P','LA') else im.save(p,'WEBP',quality=62,method=4)
-        except Exception: pass
-PYEOF
+          python3 tools/shrink.py
           du -sh app/src/main/assets/site
           ls app/src/main/assets/site | head
 
