@@ -3,74 +3,148 @@
 <title>معاينة تصميم نور الله</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{--pad:10px;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#06140f;color:#eaf3ee;padding:14px 12px 96px;min-height:100vh;
-background-image:radial-gradient(120% 60% at 50% 0%,#0d3a2c 0%,#06140f 60%);}
-.top{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#cfe3d8;margin-bottom:10px;gap:8px}
-.top .loc{display:flex;align-items:center;gap:6px;font-weight:700;color:#f3e6bd}
-.top .date{font-size:11.5px;color:#9fbdb0;margin-top:3px}
-.ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,162,39,.5);background:rgba(255,255,255,.04);font-size:14px;color:#e3c766}
-.hero{position:relative;margin-bottom:2px;border-radius:22px;overflow:hidden;border:1px solid rgba(227,199,102,.55);
-box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.03);padding:16px 14px 14px;
-background-image:radial-gradient(120% 80% at 70% 0%,rgba(201,162,39,.18),transparent 60%),linear-gradient(180deg,#0b3d2e 0%,#07211a 55%,#04140f 100%)}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#0d2c22;background:linear-gradient(180deg,#f6e5b2,#c9a227);padding:4px 10px;border-radius:999px;font-weight:800}
-.pname{font-size:20px;font-weight:800;color:#f3e6bd;margin:8px 0 2px}
-.psub{font-size:11.5px;color:#a9c8ba}
-.count{font-size:40px;font-weight:800;letter-spacing:1.5px;direction:ltr;text-align:center;margin:6px 0 2px;color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.8);font-variant-numeric:tabular-nums}
-.cap{text-align:center;font-size:11.5px;color:#b9d4c6;margin-bottom:10px}
-.row2{display:flex;gap:8px}
-.mini{background:#12261c;flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;
-background:rgba(255,255,255,.06);border:1px solid rgba(201,162,39,.35);border-radius:12px;padding:7px 9px;color:#dcefe4}
-.mini b{color:#f3e6bd}
-.times{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 10px}
-.t{background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.28);border-radius:14px;padding:8px 2px;text-align:center}
-.t.on{background:linear-gradient(180deg,#efd9a0,#c9a227);border-color:#f6e5b2;color:#0d2c22;box-shadow:0 6px 16px rgba(201,162,39,.35)}
-.t .n{font-size:10.5px;opacity:.9}.t .v{font-size:13.5px;font-weight:800;direction:ltr;margin-top:3px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(201,162,39,.35);border-radius:18px;padding:10px 11px}
-.card h4{font-size:11.5px;color:#e3c766;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:6px}
-.hj{display:flex;align-items:center;justify-content:space-between}
-.hj .d{font-size:26px;font-weight:800;color:#fff}.hj .m{font-size:11px;color:#a9c8ba}
-.qib{display:flex;align-items:center;gap:8px}
-.dial{width:64px;height:64px;border-radius:50%;border:2px solid rgba(227,199,102,.6);display:grid;place-items:center;position:relative;background:radial-gradient(circle,rgba(227,199,102,.15),transparent 70%)}
-.dial .arw{width:2px;height:26px;background:linear-gradient(180deg,#f6e5b2,#c9a227);transform:rotate(46deg);transform-origin:bottom center;position:absolute;bottom:50%}
-.dial .k{width:8px;height:8px;background:#c9a227;border-radius:2px;position:absolute;top:8px}
-.qdeg{font-size:22px;font-weight:800;color:#fff;direction:ltr}.qlbl{font-size:10.5px;color:#a9c8ba}
-.ayah{display:flex;align-items:center;gap:10px}
-.ayah .play{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#efd9a0,#c9a227);display:grid;place-items:center;color:#0d2c22;font-weight:800;flex:0 0 auto}
-.ayah .txt{font-size:13.5px;line-height:1.7;color:#f6efdc}
-.ayah .src{font-size:10.5px;color:#9fbdb0;margin-top:3px}
-.bar{position:fixed;left:12px;right:12px;bottom:12px;display:flex;gap:10px;background:rgba(6,20,15,.92);border:1px solid rgba(201,162,39,.35);border-radius:22px;padding:8px;backdrop-filter:blur(8px)}
-.bar button{flex:1;border:0;border-radius:16px;padding:12px 8px;font-family:inherit;font-size:13.5px;font-weight:800;background:transparent;color:#cfe3d8}
-.bar button.on{background:linear-gradient(180deg,#efd9a0,#c9a227);color:#0d2c22}
+:root{
+  --g1:#fff6cf; --g2:#f2d585; --g3:#d4ac3c; --g4:#a8801d; --g5:#6f5310;
+  --goldtxt:linear-gradient(180deg,#fffbe6 0%,#f6e3a4 30%,#d9b64a 62%,#a8801d 88%,#8a6a16 100%);
+  --goldrim:linear-gradient(155deg,#fdf3c8 0%,#e8cd7a 22%,#c39c2c 50%,#7d5f11 78%,#e2c46e 100%);
+  --ink:#eaf3ee;
+}
+html,body{background:#06140f}
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--ink);padding:12px 12px 92px;min-height:100vh;
+  background-image:radial-gradient(120% 55% at 50% -5%,#10442f 0%,#08201a 45%,#06140f 100%)}
+.goldt{background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 1px 0 rgba(0,0,0,.35)}
 
-.mini{background:#12261c;border:1px solid rgba(227,199,102,.55);border-radius:12px;padding:8px 10px;font-family:inherit;font-size:11.5px;color:#dcefe4;display:flex;align-items:center;justify-content:space-between;gap:6px}
-.mini b{color:#f3e6bd;font-weight:800}
-.sm{font-size:13px;color:#f2ecdc;line-height:1.7}
-.sm.big{font-size:20px;font-weight:800;color:#f3e6bd}
-.src2{font-size:10.5px;color:#9fbdb0;margin-top:5px}
-.prog{height:8px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;margin:8px 0 6px}
-.prog-fill{width:60%;height:100%;background:linear-gradient(90deg,#efd9a0,#c9a227)}
+/* ===== الهيدر ===== */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.top .loc{font-size:13px;font-weight:800;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .date{font-size:11.5px;color:#9fbdb0;margin-top:4px}
+.ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;position:relative;
+  background:linear-gradient(180deg,#f7e6ae,#d9b64a 45%,#9c7a1c);
+  color:#123024;font-weight:800;
+  box-shadow:0 4px 10px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.75), inset 0 -2px 3px rgba(0,0,0,.28), 0 0 0 1px rgba(111,83,16,.6)}
+.ic::after{content:"";position:absolute;inset:2.5px;border-radius:50%;border:1px solid rgba(255,255,255,.35);pointer-events:none}
+
+/* ===== كارت الصلاة القادمة ===== */
+.hero{position:relative;border-radius:24px;overflow:hidden;padding:13px 14px 12px;margin-bottom:9px;
+  border:1.5px solid transparent;
+  background:
+    radial-gradient(120% 80% at 72% -10%,rgba(212,172,60,.22),transparent 62%) padding-box,
+    linear-gradient(180deg,#0d4534 0%,#08281f 52%,#04160f 100%) padding-box,
+    var(--goldrim) border-box;
+  box-shadow:0 18px 40px rgba(0,0,0,.55), 0 2px 0 rgba(255,255,255,.05) inset, inset 0 1px 0 rgba(255,255,255,.16)}
+.hero::after{content:"";position:absolute;inset:5px;border-radius:19px;border:1px solid rgba(212,172,60,.28);pointer-events:none}
+.hero .glow{position:absolute;left:0;right:0;top:0;height:52%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),transparent)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#0d2c22;padding:5px 12px;border-radius:999px;
+  background:linear-gradient(180deg,#fff3c0,#e6c569 45%,#bb9424);
+  box-shadow:0 3px 8px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 2px rgba(0,0,0,.22)}
+.pname{font-size:21px;font-weight:900;margin:9px 0 1px;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
+.psub{font-size:11.5px;color:#a9c8ba}
+.count{font-size:39px;font-weight:900;letter-spacing:1.5px;direction:ltr;text-align:center;margin:4px 0 0;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#ffffff 0%,#fdf5d8 40%,#e7cb7c 78%,#c9a227 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,.7))}
+.cap{text-align:center;font-size:11.5px;color:#b9d4c6;margin-bottom:9px}
+.row2{display:flex;gap:9px;position:relative;z-index:2}
+.mini{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:inherit;
+  font-size:12px;font-weight:700;color:#f0e8cf;padding:9px 12px;border-radius:14px;border:1px solid transparent;
+  background:
+    linear-gradient(180deg,#123a2c,#0a231a) padding-box,
+    linear-gradient(160deg,#e8cd7a,#8a6a16 70%) border-box;
+  box-shadow:0 6px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 6px rgba(0,0,0,.35)}
+.mini b{font-weight:900;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+.mini .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(180deg,#fff3c0,#c9a227);box-shadow:0 0 8px rgba(233,200,110,.8), inset 0 1px 0 #fff}
+
+/* ===== مواقيت الصلاة ===== */
+.times{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 8px}
+.t{position:relative;text-align:center;padding:8px 2px;border-radius:15px;border:1px solid transparent;
+  background:linear-gradient(180deg,#0d2c22,#081b15) padding-box, linear-gradient(160deg,rgba(232,205,122,.75),rgba(122,95,17,.55)) border-box;
+  box-shadow:0 8px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12), inset 0 -2px 4px rgba(0,0,0,.3)}
+.t .n{font-size:10px;color:#a9c8ba}
+.t .v{font-size:13.5px;font-weight:900;direction:ltr;margin-top:3px;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t.on{border-color:transparent;background:
+   linear-gradient(180deg,#fff0b8,#e9cb74 42%,#c39c2c 82%,#a8801d) padding-box,
+   linear-gradient(160deg,#fff6cf,#8a6a16) border-box;
+  box-shadow:0 10px 22px rgba(201,162,39,.35), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -3px 6px rgba(0,0,0,.25)}
+.t.on .n{color:#3c2e08}
+.t.on .v{background:none;-webkit-text-fill-color:#221a04;color:#221a04;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+/* ===== الكروت ===== */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.card{position:relative;border-radius:20px;padding:9px 11px;border:1.4px solid transparent;
+  background:linear-gradient(180deg,#0f3226 0%,#0a241c 55%,#071a14 100%) padding-box, var(--goldrim) border-box;
+  box-shadow:0 14px 30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.16), inset 0 -3px 8px rgba(0,0,0,.35)}
+.card::after{content:"";position:absolute;inset:4px;border-radius:15px;border:1px solid rgba(212,172,60,.22);pointer-events:none}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;border-radius:20px 20px 0 0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.09),transparent)}
+.card h4{font-size:11.5px;font-weight:800;margin-bottom:7px;display:flex;align-items:center;gap:7px;
+  background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card h4 .ib{width:20px;height:20px;border-radius:7px;display:grid;place-items:center;font-size:10px;flex:0 0 auto;
+  background:linear-gradient(180deg,#f7e6ae,#c39c2c 55%,#8f6d12);color:#123024;
+  box-shadow:0 3px 7px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.8), inset 0 -2px 2px rgba(0,0,0,.25)}
+.hj{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.hj .d{font-size:27px;font-weight:900;line-height:1;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
+.hj .m{font-size:10.5px;color:#a9c8ba;margin-top:5px}
+.hj .nx{font-size:10.5px;color:#a9c8ba;text-align:left;line-height:1.6}
+.hj .nx b{color:#f3e6bd;direction:ltr;display:inline-block}
+.qib{display:flex;align-items:center;gap:9px}
+.dial{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;position:relative;flex:0 0 auto;
+  background:radial-gradient(circle at 50% 25%,#1b4a37,#0a231a 70%);
+  box-shadow:0 8px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 6px rgba(0,0,0,.45), 0 0 0 1.5px rgba(232,205,122,.7)}
+.dial::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(212,172,60,.35)}
+.dial .arw{width:3px;height:24px;border-radius:2px;background:linear-gradient(180deg,#fff6cf,#c9a227);transform:rotate(46deg);transform-origin:bottom center;position:absolute;bottom:50%;
+  box-shadow:0 0 8px rgba(233,200,110,.7)}
+.dial .k{width:9px;height:9px;border-radius:3px;position:absolute;top:9px;background:linear-gradient(180deg,#fff3c0,#c9a227);box-shadow:0 0 6px rgba(233,200,110,.6)}
+.qdeg{font-size:23px;font-weight:900;direction:ltr;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qlbl{font-size:10.5px;color:#a9c8ba;line-height:1.55;margin-top:3px}
+.ayah{display:flex;align-items:center;gap:11px}
+.ayah .play{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#123024;font-size:14px;flex:0 0 auto;
+  background:linear-gradient(180deg,#fff3c0,#e9cb74 40%,#c39c2c 80%,#9c7a1c);
+  box-shadow:0 8px 18px rgba(0,0,0,.5), 0 0 18px rgba(212,172,60,.35), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -3px 5px rgba(0,0,0,.28)}
+.ayah .txt{font-size:13.5px;line-height:1.75;color:#f8f1de}
+.ayah .src{font-size:10.5px;color:#9fbdb0;margin-top:4px}
+.sm{font-size:13px;color:#f2ecdc;line-height:1.75}
+.sm.big{font-size:21px;font-weight:900;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
+.src2{font-size:10.5px;color:#9fbdb0;margin-top:6px}
+.prog{height:9px;border-radius:999px;background:rgba(0,0,0,.45);overflow:hidden;margin:9px 0 7px;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.6), 0 0 0 1px rgba(212,172,60,.35)}
+.prog-fill{width:60%;height:100%;background:linear-gradient(180deg,#fff3c0,#d9b64a 55%,#a8801d);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
 .prog-lbl{font-size:10.5px;color:#9fbdb0}
-.mosq{display:flex;align-items:center;justify-content:space-between;gap:8px}
-body{padding-bottom:96px}
+.wide{margin-bottom:8px}
+
+/* ===== الشريط السفلي ===== */
+.bar{position:fixed;left:12px;right:12px;bottom:12px;display:flex;gap:9px;padding:9px;border-radius:24px;border:1.4px solid transparent;
+  background:linear-gradient(180deg,rgba(8,30,22,.97),rgba(4,18,13,.97)) padding-box, var(--goldrim) border-box;
+  box-shadow:0 16px 34px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.14)}
+.bar button{flex:1;border:0;border-radius:17px;padding:12px 8px;font-family:inherit;font-size:13.5px;font-weight:800;background:transparent;color:#cfe3d8}
+.bar button.on{color:#1d1604;
+  background:linear-gradient(180deg,#fff3c0,#e9cb74 42%,#c39c2c 82%,#a8801d);
+  box-shadow:0 8px 18px rgba(201,162,39,.4), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -3px 6px rgba(0,0,0,.25)}
 </style></head><body>
+
 <div class="top">
   <div><div class="loc">القاهرة، مصر</div><div class="date">الثلاثاء 20 مايو 2026 · 23 ذو الحجة 1447 هـ</div></div>
-  <div style="display:flex;gap:8px"><div class="ic">☾</div><div class="ic">⚙</div></div>
+  <div style="display:flex;gap:9px"><div class="ic">☾</div><div class="ic">⚙</div></div>
 </div>
 
 <div class="hero">
+  <div class="glow"></div>
   <span class="pill">◷ الصلاة القادمة</span>
   <div class="pname">المغرب</div>
   <div class="psub">باقي على الأذان</div>
   <div class="count">02:14:36</div>
   <div class="cap">أذان المغرب 18:24</div>
-  <svg viewBox="0 0 300 80" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:74px;opacity:.20" aria-hidden="true">
-    <path fill="#e3c766" d="M0 80V56c0-6 6-8 10-10 3-2 4-5 4-9 0-5 4-8 8-8s8 3 8 8c0 4 1 7 4 9 4 2 10 4 10 10v24zM60 80V50c0-7 7-9 12-12 4-3 5-7 5-12 0-6 5-10 10-10s10 4 10 10c0 5 1 9 5 12 5 3 12 5 12 12v30zM140 80V44c0-8 8-10 14-14 5-4 6-9 6-15 0-7 6-12 12-12s12 5 12 12c0 6 1 11 6 15 6 4 14 6 14 14v36zM230 80V52c0-6 6-8 10-10 3-2 4-5 4-9 0-5 4-8 8-8s8 3 8 8c0 4 1 7 4 9 4 2 10 4 10 10v28z"/>
+  <svg viewBox="0 0 300 80" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:74px;opacity:.16" aria-hidden="true">
+    <path fill="#f2d585" d="M0 80V56c0-6 6-8 10-10 3-2 4-5 4-9 0-5 4-8 8-8s8 3 8 8c0 4 1 7 4 9 4 2 10 4 10 10v24zM60 80V50c0-7 7-9 12-12 4-3 5-7 5-12 0-6 5-10 10-10s10 4 10 10c0 5 1 9 5 12 5 3 12 5 12 12v30zM140 80V44c0-8 8-10 14-14 5-4 6-9 6-15 0-7 6-12 12-12s12 5 12 12c0 6 1 11 6 15 6 4 14 6 14 14v36zM230 80V52c0-6 6-8 10-10 3-2 4-5 4-9 0-5 4-8 8-8s8 3 8 8c0 4 1 7 4 9 4 2 10 4 10 10v28z"/>
   </svg>
   <div class="row2">
-    <button class="mini" type="button">آن الأذان <b>18:24</b></button>
-    <button class="mini" type="button">تفعيل الأذان <b>◉</b></button>
+    <button class="mini" type="button"><span>آن الأذان</span><b>18:24</b></button>
+    <button class="mini" type="button"><span>تفعيل الأذان</span><i class="dot"></i></button>
   </div>
 </div>
 
@@ -84,27 +158,36 @@ body{padding-bottom:96px}
 </div>
 
 <div class="duo">
-  <div class="card"><h4>◷ التقويم الهجري</h4>
-    <div class="hj"><div><div class="d">23</div><div class="m">ذو الحجة 1447 هـ</div></div><div class="m">الفجر القادم<br><b style="color:#f3e6bd">04:12</b></div></div>
-  </div>
-  <div class="card"><h4>◎ القبلة</h4>
+  <div class="card"><h4><span class="ib">◎</span> القبلة</h4>
     <div class="qib"><div class="dial"><div class="k"></div><div class="arw"></div></div>
       <div><div class="qdeg">136°</div><div class="qlbl">من الشمال<br>باتجاه مكة المكرمة</div></div></div>
   </div>
+  <div class="card"><h4><span class="ib">◷</span> التقويم الهجري</h4>
+    <div class="hj"><div><div class="d">23</div><div class="m">ذو الحجة 1447 هـ</div></div><div class="nx">الفجر القادم<br><b>04:12</b></div></div>
+  </div>
 </div>
 
-<div class="card"><h4>آية اليوم</h4>
+<div class="card wide"><h4><span class="ib">❖</span> آية اليوم</h4>
   <div class="ayah"><div class="play">▶</div>
     <div><div class="txt">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا</div><div class="src">سورة النساء — 103</div></div>
   </div>
 </div>
 
-
-<div class="duo" style="margin-top:10px">
-  <div class="card"><h4>◷ أذكار الصباح</h4><div class="sm">سبحان الله وبحمده، سبحان الله العظيم</div><div class="src2">وردك اليومي · ٣٣ مرة</div></div>
-  <div class="card"><h4>◈ اسم من أسماء الله</h4><div class="sm big">اللطيف</div><div class="src2">يا لطيف الطف بنا في كل أمر</div></div>
+<div class="card wide"><h4><span class="ib">◈</span> أذكار الصباح · اسم الله</h4>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+    <div style="flex:1">
+      <div class="sm">سبحان الله وبحمده، سبحان الله العظيم</div>
+      <div class="src2">وردك اليومي · ٣٣ مرة</div>
+    </div>
+    <div style="width:1px;align-self:stretch;background:linear-gradient(180deg,transparent,rgba(212,172,60,.55),transparent)"></div>
+    <div style="text-align:center;min-width:96px">
+      <div class="sm big">اللطيف</div>
+      <div class="src2">يا لطيف الطف بنا</div>
+    </div>
+  </div>
 </div>
-<div class="card" style="margin-top:10px"><h4>◎ ورد القرآن اليوم</h4>
+
+<div class="card wide"><h4><span class="ib">◎</span> ورد القرآن اليوم</h4>
   <div class="prog"><div class="prog-fill"></div></div>
   <div class="prog-lbl">١٢ من ٢٠ صفحة · الجزء ١٥</div>
 </div>
