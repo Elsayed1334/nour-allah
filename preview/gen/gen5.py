@@ -10,7 +10,7 @@ html,body{background:#04120d}
      font-family:'Tajawal','Cairo',system-ui,sans-serif;direction:rtl}
 .scr div,.scr p,.scr span,.scr b,.scr img{position:absolute}
 .tiles>.tl,.tl b,.tl span,.tl svg{position:relative}
-.bgfade{left:0;top:352px;width:390px;height:80px;background:linear-gradient(180deg,rgba(7,26,16,0) 0%,rgba(7,26,16,.35) 42%,rgba(7,26,16,.82) 72%,#071a10 100%);pointer-events:none}
+.bgfade{left:0;top:336px;width:390px;height:100px;background:linear-gradient(180deg,rgba(7,26,16,0) 0%,rgba(7,26,16,.35) 42%,rgba(7,26,16,.82) 72%,#071a10 100%);pointer-events:none}
 .bg{left:0;top:0;width:390px;height:693px;background-size:100% 100%;background-repeat:no-repeat}
 .gd{background:linear-gradient(180deg,#fffbe6,#f2d585 28%,#d9b64a 60%,#9a7718);-webkit-background-clip:text;background-clip:text;color:transparent}
 .glow{filter:drop-shadow(0 0 12px rgba(217,182,74,.65)) drop-shadow(0 2px 5px rgba(0,0,0,.95))}
@@ -18,11 +18,12 @@ html,body{background:#04120d}
 /* ===== شاشة الرئيسية (العدّاد) ===== */
 .topgear{left:26px;top:28px;width:44px;height:44px}
 .topmoon{left:82px;top:28px;width:44px;height:44px}
-.hijchip{left:auto;right:52px;top:104px;width:160px;height:44px;background:none!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0;
+.hijchip{left:auto;right:132px;top:108px;width:172px;height:48px;background:none!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0;
   background:rgba(6,46,26,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   border:1.2px solid rgba(219,182,74,.8);box-shadow:inset 0 0 0 1px rgba(255,245,200,.16),0 6px 14px rgba(0,0,0,.45)}
+.hijchip:before{content:"";position:absolute;left:-26px;top:-10px;right:-26px;bottom:-10px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(3,14,9,.66),rgba(3,14,9,.4) 55%,rgba(3,14,9,0) 80%);pointer-events:none}
 .hijchip .t{left:0;right:0;top:0;text-align:right;font-size:12.5px;font-weight:800;color:#ffeec2;-webkit-text-stroke:0.5px #000;text-shadow:0 2px 4px rgba(0,0,0,1),0 0 9px rgba(0,0,0,1),0 0 16px rgba(0,0,0,.95)}
-.hijchip .v{left:0;right:0;top:25px;text-align:right;font-size:10px;font-weight:800;color:#fff6d8;-webkit-text-stroke:0.55px #000;text-shadow:0 3px 6px rgba(0,0,0,1),0 0 10px rgba(0,0,0,1),0 0 20px rgba(0,0,0,.98),0 0 28px rgba(0,0,0,.9)}
+.hijchip .v{left:0;right:0;top:24px;text-align:right;font-size:11px;font-weight:900;color:#fff6d8;-webkit-text-stroke:0.55px #000;text-shadow:0 3px 6px rgba(0,0,0,1),0 0 10px rgba(0,0,0,1),0 0 20px rgba(0,0,0,.98),0 0 28px rgba(0,0,0,.9)}
 .fullbtn{left:14px;top:28px;width:122px;height:26px;border-radius:14px;
   background:linear-gradient(180deg,rgba(255,251,230,.92),rgba(217,182,74,.92));border:1px solid #fffbe6;
   box-shadow:0 4px 10px rgba(0,0,0,.45)}
@@ -59,7 +60,7 @@ html,body{background:#04120d}
 .tl svg{width:16px;height:16px;position:static}
 .tl b{position:static;font-size:11.5px;font-weight:900;color:#f7efd8;text-shadow:0 1px 5px rgba(0,0,0,.9);line-height:1.15}
 .tl span{position:static;font-size:13px;font-weight:900;color:#ffe9a8;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px rgba(0,0,0,.9);line-height:1.15}
-.tl.on b,.tl.on span{color:#20180a;text-shadow:none}
+.tl.on b,.tl.on span{color:#123a26;text-shadow:none}.tl.on svg *{fill:#123a26!important;stroke:#123a26!important}
 
 .card{border-radius:18px;border:8px solid transparent;
   background-image:linear-gradient(160deg,rgba(18,104,56,.96),rgba(9,62,36,.97)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'><g fill='none' stroke='%23ffe9a8' stroke-width='.7' opacity='.62'><path d='M4 .5 7.5 4 4 7.5 .5 4z'/><path d='M1.3 1.3h5.4v5.4H1.3z'/><path d='M0 0l8 8M8 0L0 8' opacity='.4'/></g></svg>"),linear-gradient(135deg,#8a5a12,#ffd85e,#f7c53b,#fff3b0,#e0a92c,#8a5a12);
@@ -199,6 +200,8 @@ LAN = ("<svg viewBox='0 0 60 170'><path d='M30 0v34' stroke='%23d9b64a' stroke-w
 CRESC = ('<svg viewBox="0 0 64 64">' + GD +
          '<circle cx="26" cy="32" r="21" fill="url(#ig)"/><circle cx="37" cy="25" r="19" fill="#04150f"/>'
          '<circle cx="52" cy="14" r="2.8" fill="#fffbe6"/></svg>')
+ICO_FAJR = ic('<path d="M2 19h20" stroke="url(#ig)" stroke-width="2" stroke-linecap="round"/><path d="M7.2 19a4.8 4.8 0 019.6 0z" fill="url(#ig)"/><path d="M12 8.4v2.2M5.6 11l1.6 1.6M18.4 11l-1.6 1.6M2.6 15.6h2M19.4 15.6h2" stroke="url(#ig)" stroke-width="1.7" stroke-linecap="round"/>')
+ICO_ISHA = ic('<path d="M20.6 13.4A8.7 8.7 0 1110.6 3.4a6.9 6.9 0 0010 10z" fill="url(#ig)"/><path d="M19.2 4.6l.85 2 2 .85-2 .85-.85 2-.85-2-2-.85 2-.85z" fill="url(#ig)"/>')
 ICO_HOME = ic('<path d="M12 3.4 2.8 11.1h2.5v9.5h5.3v-5.4h2.8v5.4h5.3v-9.5h2.5z" fill="url(#ig)"/>')
 ICO_BOOK = ic('<path d="M12 5c-3-2-7-2-9-1v15c2-1 6-1 9 1 3-2 7-2 9-1V4c-2-1-6-1-9 1z" fill="none" stroke="url(#ig)" stroke-width="1.7"/><path d="M12 6v14" stroke="url(#ig)" stroke-width="1.4"/>')
 ICO_BEAD = ic('<circle cx="12" cy="12" r="7.5" fill="none" stroke="url(#ig)" stroke-width="1.6"/><circle cx="12" cy="4.5" r="1.7" fill="url(#ig)"/><circle cx="19" cy="12" r="1.7" fill="url(#ig)"/><circle cx="12" cy="19.5" r="1.7" fill="url(#ig)"/><circle cx="5" cy="12" r="1.7" fill="url(#ig)"/><circle cx="17" cy="7" r="1.7" fill="url(#ig)"/><circle cx="7" cy="17" r="1.7" fill="url(#ig)"/>')
@@ -221,11 +224,11 @@ HOME = f'''<div class="scr"><div class="bg" style="background-image:url(bg7.jpg)
   </div>
 
   <div class="tiles">
-    <div class="tl on">{ICO_MOON}<b>الفجر</b><span>05:34</span></div>
+    <div class="tl on">{ICO_FAJR}<b>الفجر</b><span>05:34</span></div>
     <div class="tl">{ICO_SUN}<b>الظهر</b><span>12:12</span></div>
     <div class="tl">{ICO_SUN}<b>العصر</b><span>15:05</span></div>
     <div class="tl">{ICO_MASJ}<b>المغرب</b><span>17:24</span></div>
-    <div class="tl">{ICO_MOON}<b>العشاء</b><span>18:54</span></div>
+    <div class="tl">{ICO_ISHA}<b>العشاء</b><span>18:54</span></div>
   </div>
 
   <div class="card qb">
