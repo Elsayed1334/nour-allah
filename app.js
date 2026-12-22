@@ -112,6 +112,9 @@ function todayLine(){
  try{ hj=d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }catch(e){ hj=''; }
  $('#todayLine').textContent=hj?hj:d.toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'});
  const g=$('#todayGreg');
+ const hd1=document.getElementById('hDate1'),hd2=document.getElementById('hDate2');
+ if(hd1)hd1.textContent=(hj?hj:d.toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'}));
+ if(hd2)hd2.textContent=d.toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  if(g) g.textContent=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
 /* ساعة الهيدر: تتحدث كل ثانية */
@@ -304,7 +307,45 @@ $('#quranSearch').addEventListener('input',e=>{
 const PRAYERS=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
 const DEFAULT_LOC={lat:27.5219,lon:41.6907,label:'حائل (افتراضي)'};
 let timings=null,locLabel='';
+/* ---- الرئيسية الجديدة ---- */
+const HERO_ICONS={
+ Fajr:'<svg viewBox="0 0 24 24"><path d="M2 19h20" stroke-width="2" stroke-linecap="round"/><path d="M7.2 19a4.8 4.8 0 019.6 0z"/><path d="M12 8.4v2.2M5.6 11l1.6 1.6M18.4 11l-1.6 1.6M2.6 15.6h2M19.4 15.6h2" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>',
+ Dhuhr:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ Asr:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ Maghrib:'<svg viewBox="0 0 24 24"><path d="M12 5c2.6 0 4.4 2 4.4 4.4H7.6C7.6 7 9.4 5 12 5z"/><rect x="6.6" y="10.4" width="10.8" height="8.6" rx="1.2"/><path d="M4.4 19V11M19.6 19V11" stroke-width="1.6" stroke-linecap="round"/></svg>',
+ Isha:'<svg viewBox="0 0 24 24"><path d="M20.6 13.4A8.7 8.7 0 1110.6 3.4a6.9 6.9 0 0010 10z"/><path d="M19.2 4.6l.85 2 2 .85-2 .85-.85 2-.85-2-2-.85 2-.85z"/></svg>'};
+function heroCity(){
+ if(!locLabel) return 'موقعك';
+ if(locLabel.indexOf('حسب موقعك')===0) return 'موقعك';
+ return locLabel.replace(/\s*\(افتراضي\)/,'').split(' ')[0];
+}
+function heroTiles(np){
+ const el=document.getElementById('hTiles'); if(!el||!timings) return;
+ const list=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+ el.innerHTML=list.map(function(p){
+  return '<div class="nh-tl'+(p[0]===np.k?' on':'')+'"><span class="nh-ti">'+HERO_ICONS[p[0]]+'</span><b>'+p[1]+'</b><i>'+timings[p[0]]+'</i></div>';
+ }).join('');
+}
+function heroQibla(){
+ const l=LS('nour_loc')||DEFAULT_LOC;
+ const r=x=>x*Math.PI/180,d=x=>x*180/Math.PI;
+ const dLon=r(39.8262-l.lon),y=Math.sin(dLon)*Math.cos(r(21.4225));
+ const x=Math.cos(r(l.lat))*Math.sin(r(21.4225))-Math.sin(r(l.lat))*Math.cos(r(21.4225))*Math.cos(dLon);
+ const b=Math.round((d(Math.atan2(y,x))+360)%360);
+ const el=document.getElementById('hQibla'); if(el) el.textContent=b+'\u00b0';
+ const nd=document.getElementById('hNeedle'); if(nd) nd.style.transform='rotate('+b+'deg)';
+}
+function heroFit(){
+ const h=document.getElementById('nhHero'),w=document.getElementById('nhWrap');
+ if(!h||!w) return;
+ const pw=w.clientWidth||window.innerWidth, s=Math.min(pw/390,1.6);
+ h.style.transform='scale('+s+')';
+ w.style.height=(620*s)+'px';
+}
+window.addEventListener('resize',heroFit);
 async function loadTimes(forceGeo){
+ const _hs=document.getElementById('hState');
+ if(_hs)_hs.textContent=forceGeo?'جارٍ تحديد موقعك…':'';
  let loc=LS('nour_loc')||DEFAULT_LOC;
  if(forceGeo&&navigator.geolocation){
  $('#timesLoc').textContent='جارٍ تحديد الموقع…';
@@ -312,7 +353,7 @@ async function loadTimes(forceGeo){
  const pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:8000}));
  loc={lat:+pos.coords.latitude.toFixed(3),lon:+pos.coords.longitude.toFixed(3),label:'حسب موقعك الحالي'};
  LS('nour_loc',loc);
- }catch(e){/* يبقى الافتراضي */}
+ }catch(e){ if(_hs)_hs.textContent='تعذّر تحديد الموقع — أوقات حائل';}
  }
  locLabel=loc.label;
  const today=new Date();
@@ -332,6 +373,7 @@ async function loadTimes(forceGeo){
  }
  }
  timings=data.timings;
+ if(_hs)_hs.textContent='';
  $('#timesLoc').textContent=locLabel+' — طريقة أم القرى';
  const h=data.date.hijri;
  $('#timesHijri').textContent=h.weekday.ar+'، '+arNum(h.day)+' '+h.month.ar+' '+arNum(h.year)+' هـ — '+gregStr(data.date.gregorian);
@@ -360,10 +402,14 @@ function renderTimes(){
  '<span class="t-time">'+timings[k]+'</span>'+
  '</div>').join('');
  renderNext(np);
+ heroTiles(np); heroQibla(); heroFit();
 }
 function renderNext(np){
  np=np||nextPrayer();
  $('#npName').textContent=np.nm;
+ $('#hName').textContent=np.nm;
+ const _ha=document.getElementById('hAdhan');
+ if(_ha)_ha.textContent='الأذان '+timings[np.k]+' — بتوقيت '+heroCity();
  $('#npSub').textContent='الساعة '+np.at.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})+(locLabel?' — '+locLabel:'');
  tick(np);
 }
@@ -375,6 +421,7 @@ function tick(np){
  if(diff<0){renderTimes();return;}
  const h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
  $('#npCount').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+ const _hc=document.getElementById('hCount'); if(_hc)_hc.textContent=$('#npCount').textContent;
  };
  upd();tickTimer=setInterval(upd,1000);
 }
