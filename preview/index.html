@@ -1,267 +1,73 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>معاينة تصميم نور الله — النسخة الغنية</title>
+<title>نور الله — الرئيسية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --g1:#fffbe6;--g2:#f6e3a4;--g3:#d9b64a;--g4:#a8801d;
-  --goldtxt:linear-gradient(180deg,#fffbe6 0%,#f7e7ae 28%,#e0c264 58%,#b8922a 84%,#8a6a16 100%);
-  --goldrim:linear-gradient(155deg,#fdf3c8 0%,#e8cd7a 20%,#c39c2c 48%,#7d5f11 74%,#e2c46e 100%);
-}
 html,body{background:#04120d}
-body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#eaf3ee;position:relative;overflow-x:hidden}
-.goldt{background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.scr{position:relative;width:390px;height:693px;overflow:hidden;font-family:'Tajawal','Cairo',system-ui,sans-serif;
+     background-size:100% 100%;background-repeat:no-repeat}
+.scr *{position:absolute}
+.gd{background:linear-gradient(180deg,#fffbe6,#f2d585 30%,#d9b64a 62%,#9a7718);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* ===== الخلفية الفوتوغرافية ===== */
-.bg{position:fixed;inset:0;z-index:0;overflow:hidden}
-.bg img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;filter:saturate(1.05) contrast(1.05)}
-.bg::after{content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(75% 45% at 50% 34%,rgba(4,26,19,.05),rgba(4,18,13,.62) 72%,rgba(4,14,10,.96) 100%),
-    linear-gradient(180deg,rgba(3,16,12,.90) 0%,rgba(4,18,13,.55) 18%,rgba(4,16,11,.35) 34%,rgba(4,16,11,.80) 60%,rgba(3,12,9,.97) 100%)}
-.wrap{position:relative;z-index:2;padding:14px 12px 10px}
+/* ================= HOME ================= */
+.topstrip{left:0;top:0;width:390px;height:92px;
+  background:linear-gradient(180deg,#03160f 0 78%,rgba(3,22,16,.92) 88%,rgba(3,22,16,0));
+  display:flex;align-items:center;justify-content:center;gap:11px}
+.topstrip b{position:relative;font-size:15px;color:#f2d585;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.85)}
+.topstrip i{position:relative;width:5px;height:5px;border-radius:50%;background:#d9b64a;display:block}
 
-/* ===== إطار ذهبي مزخرف في الأركان ===== */
-.ornc{position:absolute;width:66px;height:66px;pointer-events:none;opacity:.9;z-index:1;
-  filter:drop-shadow(0 0 6px rgba(232,205,122,.35))}
-.ornc svg{width:100%;height:100%}
-.o-tl{top:0;right:0}
-.o-tr{top:0;left:0;transform:scaleX(-1)}
-.o-bl{bottom:2px;right:0;transform:scaleY(-1);opacity:.75}
-.o-br{bottom:2px;left:0;transform:scale(-1,-1);opacity:.75}
+/* ================= TIMES ================= */
+.tbar{left:0;top:0;width:390px;height:38px;background:#04170f;
+  border-bottom:1.4px solid rgba(219,182,74,.55);display:flex;align-items:center;justify-content:center}
+.tbar span{position:relative;font-size:13px;font-weight:800;color:#f2d585}
 
-/* ===== الشريط العلوي ===== */
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:6px 6px 14px}
-.hjbox{text-align:left;line-height:1.5;padding-top:2px}
-.hjbox .t{font-size:12px;color:#d8c89a;display:flex;align-items:center;gap:6px;justify-content:flex-start}
-.hjbox .d{font-size:11.5px;color:#b9d4c6;margin-top:2px;direction:ltr}
-.badge{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:11px;font-weight:800;color:#1b1403;padding:5px 11px;border-radius:999px;
-  background:linear-gradient(180deg,#fff3c0,#e9cb74 42%,#c39c2c 82%,#a8801d);
-  box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 3px rgba(0,0,0,.25)}
-.icons{display:flex;gap:9px}
-.ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:15px;position:relative;color:#123024;
-  background:linear-gradient(180deg,#fff3c0,#e0c264 45%,#a8801d);
-  box-shadow:0 5px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 3px rgba(0,0,0,.28),0 0 0 1px rgba(111,83,16,.55)}
-.ic::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+.minihij{left:236px;top:30px;width:148px;height:48px;border-radius:14px;
+  background:#0a3123;border:1.4px solid rgba(219,182,74,.85);
+  box-shadow:0 6px 16px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.minihij .t{position:relative;font-size:10px;color:#bfe0cc;font-weight:700}
+.minihij .v{position:relative;font-size:11.5px;color:#f7e6ae;font-weight:900}
 
-/* ===== الهلال + العدّاد ===== */
-.hero{text-align:center;padding:6px 4px 0;position:relative}
-.moon{width:96px;height:96px;margin:0 auto 2px;display:block;filter:drop-shadow(0 0 16px rgba(242,213,133,.55))}
-.pname{font-size:30px;font-weight:900;line-height:1.15;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 3px 8px rgba(0,0,0,.75))}
-.psub{font-size:12.5px;color:#cfe3d8;margin-top:2px;text-shadow:0 2px 6px rgba(0,0,0,.8)}
-.count{font-size:52px;font-weight:900;letter-spacing:2px;direction:ltr;font-variant-numeric:tabular-nums;margin:6px 0 2px;
-  background:linear-gradient(180deg,#ffffff 0%,#fdf3cd 34%,#e7cb7c 70%,#c9a227 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 4px 14px rgba(0,0,0,.8))}
-.adhanline{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:#f0e6cd;margin-bottom:12px;
-  text-shadow:0 2px 6px rgba(0,0,0,.85)}
-.orn{width:26px;height:10px;flex:0 0 auto;opacity:.95}
+.cd{left:18px;top:122px;width:354px;height:130px;border-radius:22px;padding:9px 10px 11px;text-align:center;
+  background:linear-gradient(180deg,#0b3527,#041a13);border:1.5px solid rgba(219,182,74,.9);
+  box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 26px rgba(0,0,0,.45)}
+.cd .p{position:relative;font-size:16px;font-weight:900;color:#f7e6ae}
+.cd .s{position:relative;font-size:9.5px;color:#bfe0cc;margin-top:1px}
+.cd .big{position:relative;font-size:36px;font-weight:900;letter-spacing:2px;line-height:1.12;font-variant-numeric:tabular-nums}
+.cd .f{position:relative;font-size:9.5px;color:#e8d9a8}
 
-/* ===== صف المواقيت ===== */
-.times{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:11px;direction:rtl}
-.t{position:relative;text-align:center;padding:9px 2px 8px;border-radius:16px;border:1.5px solid transparent;
-  background:linear-gradient(180deg,rgba(8,34,25,.90),rgba(4,20,14,.94)) padding-box,linear-gradient(160deg,#e8cd7a,#8a6a16) border-box;
-  box-shadow:0 10px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -3px 7px rgba(0,0,0,.4)}
-.t .ic2{width:22px;height:22px;margin:0 auto 4px;color:#e8cd7a;opacity:.95}
-.t .n{font-size:10.5px;color:#cfe3d8}
-.t .v{font-size:14px;font-weight:900;direction:ltr;margin-top:3px;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
-.t.on{background:linear-gradient(180deg,#fff0b8,#e9cb74 42%,#c39c2c 82%,#a8801d) padding-box,linear-gradient(160deg,#fff6cf,#8a6a16) border-box;
-  box-shadow:0 12px 26px rgba(201,162,39,.45),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 6px rgba(0,0,0,.22),0 0 0 3px rgba(255,246,207,.18)}
-.t.on .ic2{color:#2a2107}
-.t.on .n{color:#2a2107;font-weight:800}
-.t.on .v{background:none;-webkit-text-fill-color:#221a04;color:#221a04;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.tiles{left:5px;top:374px;width:380px;height:63px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;direction:rtl}
+.tl{position:relative;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:linear-gradient(160deg,#0d3c2b,#051d15);border:1.4px solid rgba(219,182,74,.75);
+  box-shadow:inset 0 0 14px rgba(0,0,0,.45)}
+.tl.on{background:linear-gradient(160deg,#fffbe6,#f2d585 40%,#d9b64a 78%,#a8801d);border-color:#fffbe6;
+  box-shadow:0 4px 14px rgba(217,182,74,.45)}
+.tl b{position:relative;font-size:10.5px;font-weight:800;color:#f4ecd6}
+.tl span{position:relative;font-size:11px;font-weight:900;color:#f7e6ae;font-variant-numeric:tabular-nums}
+.tl.on b,.tl.on span{color:#20180a}
 
-/* ===== الكروت ===== */
-.card{position:relative;border-radius:20px;padding:11px 12px;border:1.5px solid transparent;
-  background:linear-gradient(180deg,rgba(10,42,31,.90),rgba(5,22,16,.94)) padding-box,var(--goldrim) border-box;
-  box-shadow:0 16px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -3px 8px rgba(0,0,0,.4)}
-.card::after{content:"";position:absolute;inset:4px;border-radius:15px;border:1px solid rgba(212,172,60,.25);pointer-events:none}
-.card h4{font-size:11.5px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:7px;
-  background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card h4 .ib{width:21px;height:21px;border-radius:7px;display:grid;place-items:center;flex:0 0 auto;color:#123024;
-  background:linear-gradient(180deg,#f7e6ae,#c39c2c 55%,#8f6d12);
-  box-shadow:0 3px 7px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 2px rgba(0,0,0,.25)}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
-.qib{display:flex;align-items:center;gap:8px}
-.dial{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;position:relative;flex:0 0 auto;
-  background:radial-gradient(circle at 50% 25%,#1b4a37,#08201a 72%);
-  box-shadow:0 8px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -3px 6px rgba(0,0,0,.5),0 0 0 1.5px rgba(232,205,122,.75)}
-.dial::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(212,172,60,.4)}
-.dial .arw{width:3px;height:22px;border-radius:2px;background:linear-gradient(180deg,#fff6cf,#c9a227);transform-origin:bottom center;position:absolute;bottom:50%;box-shadow:0 0 8px rgba(233,200,110,.75)}
-.dial .k{width:9px;height:9px;border-radius:3px;position:absolute;top:8px;background:linear-gradient(180deg,#fff3c0,#c9a227)}
-.qdeg{font-size:23px;font-weight:900;direction:ltr;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
-.qlbl{font-size:10.5px;color:#b9d4c6;line-height:1.55;margin-top:3px}
-.hj{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.hj .d{font-size:27px;font-weight:900;line-height:1;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hj .m{font-size:10.5px;color:#b9d4c6;margin-top:5px}
-.hj .mosque{width:44px;height:44px;flex:0 0 auto;color:#e8cd7a;opacity:.9}
-
-/* ===== آية اليوم ===== */
-.ayah{display:flex;align-items:center;gap:11px;position:relative}
-.ayah .play{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#123024;font-size:15px;flex:0 0 auto;
-  background:linear-gradient(180deg,#fff3c0,#e9cb74 40%,#c39c2c 80%,#9c7a1c);
-  box-shadow:0 9px 20px rgba(0,0,0,.55),0 0 20px rgba(212,172,60,.4),inset 0 2px 0 rgba(255,255,255,.85),inset 0 -3px 5px rgba(0,0,0,.3)}
-.ayah .txt{font-size:14px;line-height:1.9;color:#fbf6e8;text-shadow:0 2px 6px rgba(0,0,0,.7)}
-.ayah .src{font-size:10.5px;color:#b9d4c6;margin-top:4px}
-
-/* ===== كروت تحت ===== */
-.sm{font-size:13px;color:#f2ecdc;line-height:1.75}
-.sm.big{font-size:22px;font-weight:900;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
-.src2{font-size:10.5px;color:#a9c8ba;margin-top:6px}
-.sadaqa{margin-bottom:9px;text-align:center;padding:12px 14px}
-.sadaqa .sq{font-size:14px;line-height:2;font-weight:700;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
-.credit{margin:16px 26px 22px;text-align:center;font-size:9.5px;color:#7e9a8d;line-height:1.7}
-.credit a{color:#9fbdb0}
-</style></head><body>
-
-<div class="bg"><img src="haram.webp" alt="المسجد الحرام ليلاً"></div>
-
-<!-- إطار ذهبي مزخرف -->
-<div class="ornc o-tl"><svg viewBox="0 0 80 80"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#d9b64a"/><stop offset="1" stop-color="#7d5f11"/></linearGradient></defs><path d="M3 3h58M3 3v58" fill="none" stroke="url(#cg)" stroke-width="2.2"/><path d="M3 12h38M12 3v38" fill="none" stroke="url(#cg)" stroke-width="1" opacity=".65"/><path d="M20 20c11 0 19 8 19 19" fill="none" stroke="url(#cg)" stroke-width="1.4"/><circle cx="13" cy="13" r="4.6" fill="none" stroke="url(#cg)" stroke-width="1.6"/><path d="M33 33c4 1 7 4 8 8-4-1-7-4-8-8z" fill="url(#cg)" opacity=".95"/></svg></div>
-<div class="ornc o-tr"><svg viewBox="0 0 80 80"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#d9b64a"/><stop offset="1" stop-color="#7d5f11"/></linearGradient></defs><path d="M3 3h58M3 3v58" fill="none" stroke="url(#cg)" stroke-width="2.2"/><path d="M3 12h38M12 3v38" fill="none" stroke="url(#cg)" stroke-width="1" opacity=".65"/><path d="M20 20c11 0 19 8 19 19" fill="none" stroke="url(#cg)" stroke-width="1.4"/><circle cx="13" cy="13" r="4.6" fill="none" stroke="url(#cg)" stroke-width="1.6"/><path d="M33 33c4 1 7 4 8 8-4-1-7-4-8-8z" fill="url(#cg)" opacity=".95"/></svg></div>
-
-<div class="wrap">
-
-  <div class="top">
-    <div class="icons">
-      <div class="ic">⚙</div>
-      <div class="ic">☾</div>
-    </div>
-    <div class="hjbox">
-      <div class="t"><span id="hjDate">…</span><span style="opacity:.8">▦</span></div>
-      <div class="d" id="hjYear">…</div>
-      <span class="badge">‹ النسخة الكاملة</span>
-    </div>
-  </div>
-
-  <div class="hero">
-    <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
-      <defs>
-        <linearGradient id="mg" x1="0" y1="0" x2="0.45" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#f2d585"/><stop offset="1" stop-color="#a8801d"/></linearGradient>
-        <mask id="mm"><rect width="100" height="100" fill="#fff"/><circle cx="58" cy="48" r="33" fill="#000"/></mask>
-      </defs>
-      <circle cx="50" cy="50" r="37" fill="url(#mg)" mask="url(#mm)"/>
-      <circle cx="82" cy="22" r="2.8" fill="#fff6cf"/><circle cx="90" cy="40" r="1.8" fill="#fff6cf" opacity=".8"/>
-    </svg>
-    <div class="pname" id="pName">المغرب</div>
-    <div class="psub">باقي على الأذان</div>
-    <div class="count" id="count">--:--:--</div>
-    <div class="adhanline">
-      <svg class="orn" viewBox="0 0 26 10"><path d="M0 5h8l5-5 5 5h8" fill="none" stroke="#e8cd7a" stroke-width="1.3"/></svg>
-      <span id="adhanLine">الأذان المغرب —</span>
-      <svg class="orn" viewBox="0 0 26 10"><path d="M0 5h8l5-5 5 5h8" fill="none" stroke="#e8cd7a" stroke-width="1.3"/></svg>
-    </div>
-  </div>
-
-  <div class="times" id="times" style="direction:rtl"></div>
-
-  <div class="duo">
-    <div class="card"><h4><span class="ib">◎</span> القبلة</h4>
-      <div class="qib">
-        <div class="dial"><div class="k"></div><div class="arw" id="arw"></div></div>
-        <div><div class="qdeg" id="qdeg">—</div><div class="qlbl">من الشمال<br>باتجاه مكة المكرمة</div></div>
-      </div>
-    </div>
-    <div class="card"><h4><span class="ib">◷</span> التقويم الهجري</h4>
-      <div class="hj">
-        <div><div class="d" id="hjDay">—</div><div class="m" id="hjMon">—</div></div>
-        <svg class="mosque" viewBox="0 0 48 48"><path d="M24 6c4 4 6 8 6 12H18c0-4 2-8 6-12z" fill="currentColor" opacity=".9"/><rect x="12" y="20" width="24" height="20" rx="2" fill="currentColor" opacity=".75"/><rect x="20" y="30" width="8" height="10" rx="4" fill="#0b2b20"/><rect x="6" y="26" width="4" height="14" rx="2" fill="currentColor" opacity=".8"/><rect x="38" y="26" width="4" height="14" rx="2" fill="currentColor" opacity=".8"/></svg>
-      </div>
-    </div>
-  </div>
-
-  <div class="card" style="margin-bottom:9px"><h4><span class="ib">❖</span> آية اليوم</h4>
-    <div class="ayah">
-      <div class="play">▶</div>
-      <div>
-        <div class="txt">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا</div>
-        <div class="src">سورة النساء — ١٠٣</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="duo">
-    <div class="card"><h4><span class="ib">◈</span> اسم من أسماء الله</h4>
-      <div class="sm big">اللطيف</div>
-      <div class="src2">يا لطيف ألطف بنا</div>
-    </div>
-    <div class="card"><h4><span class="ib">☾</span> أذكار المساء</h4>
-      <div class="sm">سبحان الله وبحمده، سبحان الله العظيم</div>
-      <div class="src2">متفق عليه</div>
-    </div>
-  </div>
-
-  <div class="card sadaqa"><div class="sq">صدقة جارية عن نفسي وعلى روح أمي وأختي رحمهم الله، أسألكم الدعاء</div></div>
-
-  <div class="ornc o-bl"><svg viewBox="0 0 80 80"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#d9b64a"/><stop offset="1" stop-color="#7d5f11"/></linearGradient></defs><path d="M3 3h58M3 3v58" fill="none" stroke="url(#cg)" stroke-width="2.2"/><path d="M3 12h38M12 3v38" fill="none" stroke="url(#cg)" stroke-width="1" opacity=".65"/><path d="M20 20c11 0 19 8 19 19" fill="none" stroke="url(#cg)" stroke-width="1.4"/><circle cx="13" cy="13" r="4.6" fill="none" stroke="url(#cg)" stroke-width="1.6"/><path d="M33 33c4 1 7 4 8 8-4-1-7-4-8-8z" fill="url(#cg)" opacity=".95"/></svg></div>
-  <div class="ornc o-br"><svg viewBox="0 0 80 80"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#d9b64a"/><stop offset="1" stop-color="#7d5f11"/></linearGradient></defs><path d="M3 3h58M3 3v58" fill="none" stroke="url(#cg)" stroke-width="2.2"/><path d="M3 12h38M12 3v38" fill="none" stroke="url(#cg)" stroke-width="1" opacity=".65"/><path d="M20 20c11 0 19 8 19 19" fill="none" stroke="url(#cg)" stroke-width="1.4"/><circle cx="13" cy="13" r="4.6" fill="none" stroke="url(#cg)" stroke-width="1.6"/><path d="M33 33c4 1 7 4 8 8-4-1-7-4-8-8z" fill="url(#cg)" opacity=".95"/></svg></div>
-  <div class="credit">خلفية: «Masjid al-Haram, Tawaf» — Basheer Olakara، رخصة CC BY 2.0، من Wikimedia Commons</div>
-</div>
-
-<script>
-/* ===== التاريخ الهجري من التقويم الميلادي (أم القرى) ===== */
-function hijri(now){
-  try{
-    var d=now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'});
-    var f=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).formatToParts(now);
-    var get=function(t){var o=f.filter(function(x){return x.type===t;})[0];return o?o.value:'';};
-    return {txt:d, day:get('day'), mon:get('month'), year:get('year')};
-  }catch(e){return {txt:'—',day:'—',mon:'—',year:''};}
-}
-var now=new Date();
-var h=hijri(now);
-document.getElementById('hjDate').textContent=now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long'});
-document.getElementById('hjYear').textContent=h.year+' هـ — '+now.getFullYear()+' م';
-document.getElementById('hjDay').textContent=h.day;
-document.getElementById('hjMon').textContent=h.mon+' '+h.year+' هـ';
-
-/* ===== القبلة: من موقع المستخدم إلى الكعبة ===== */
-var LAT=27.53, LON=41.70;              /* حائل */
-var KAB=21.4225, KLON=39.8262;
-function bearing(lat1,lon1,lat2,lon2){
-  var r=Math.PI/180, y=Math.sin((lon2-lon1)*r)*Math.cos(lat2*r);
-  var x=Math.cos(lat1*r)*Math.sin(lat2*r)-Math.sin(lat1*r)*Math.cos(lat2*r)*Math.cos((lon2-lon1)*r);
-  return (Math.atan2(y,x)/r+360)%360;
-}
-var q=Math.round(bearing(LAT,LON,KAB,KLON));
-document.getElementById('qdeg').textContent=q+'°';
-document.getElementById('arw').style.transform='rotate('+q+'deg)';
-
-/* ===== المواقيت من Aladhan + العدّاد ===== */
-var P=[['Isha','العشاء','☾'],['Maghrib','المغرب','◉'],['Asr','العصر','☀'],['Dhuhr','الظهر','☀'],['Fajr','الفجر','☾']];
-var NAMES={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
-var times={Fajr:'05:34',Dhuhr:'12:12',Asr:'15:05',Maghrib:'17:24',Isha:'18:54'};   /* احتياطي */
-function draw(){
-  document.getElementById('times').innerHTML=P.map(function(p){
-    return '<div class="t'+(p[0]===nextKey?' on':'')+'"><div class="ic2">'+p[2]+'</div><div class="n">'+p[1]+'</div><div class="v">'+times[p[0]]+'</div></div>';
-  }).join('');
-}
-var nextKey='Maghrib';
-function toDate(t){var a=String(t).split(':');var d=new Date();d.setHours(+a[0],+a[1],0,0);return d;}
-function nextP(){
-  var n=new Date(), order=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
-  for(var i=0;i<order.length;i++){ if(toDate(times[order[i]])>n) return {k:order[i],at:toDate(times[order[i]])}; }
-  return {k:'Fajr',at:toDate(times.Fajr)};
-}
-function tick(){
-  var np=nextP();
-  if(np.k!==nextKey){nextKey=np.k;draw();}
-  document.getElementById('pName').textContent=NAMES[np.k];
-  document.getElementById('adhanLine').textContent='الأذان '+NAMES[np.k]+' '+times[np.k];
-  var d=np.at-new Date(); if(d<0)d=0;
-  var hh=Math.floor(d/3600000),mm=Math.floor(d%3600000/60000),ss=Math.floor(d%60000/1000);
-  document.getElementById('count').textContent=[hh,mm,ss].map(function(x){return String(x).padStart(2,'0');}).join(':');
-}
-draw(); tick(); setInterval(tick,1000);
-
-fetch('https://api.aladhan.com/v1/timings/'+String(now.getDate()).padStart(2,'0')+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+now.getFullYear()+'?latitude='+LAT+'&longitude='+LON+'&method=4')
-  .then(function(r){return r.json();})
-  .then(function(j){
-    var t=j.data.timings;
-    times={Fajr:t.Fajr.slice(0,5),Dhuhr:t.Dhuhr.slice(0,5),Asr:t.Asr.slice(0,5),Maghrib:t.Maghrib.slice(0,5),Isha:t.Isha.slice(0,5)};
-    draw(); tick();
-  }).catch(function(){});
-</script>
-</body></html>
+.card{position:absolute;border-radius:16px;background:linear-gradient(180deg,#0d3c2b,#051d15);
+  border:1.5px solid rgba(219,182,74,.88);box-shadow:0 8px 18px rgba(0,0,0,.55),inset 0 0 22px rgba(0,0,0,.4)}
+.hj{left:5px;top:444px;width:187px;height:82px;padding:6px 8px;text-align:center}
+.hj .t{position:relative;font-size:10px;color:#bfe0cc;font-weight:700}
+.hj .d{position:relative;font-size:26px;font-weight:900;line-height:1.05}
+.hj .m{position:relative;font-size:9px;color:#e8d9a8;margin-top:2px;line-height:1.4}
+.qb{left:198px;top:444px;width:187px;height:82px;padding:6px 8px;text-align:center}
+.qb .t{position:relative;font-size:10px;color:#bfe0cc;font-weight:700}
+.qb .d{position:relative;font-size:26px;font-weight:900;line-height:1.05}
+.qb .m{position:relative;font-size:9px;color:#e8d9a8;margin-top:2px}
+.ay{left:5px;top:541px;width:380px;height:50px;padding:6px 12px;text-align:center;
+  display:flex;flex-direction:column;justify-content:center}
+.ay p{position:relative;font-size:11px;color:#f4ecd6;line-height:1.5}
+.ay span{position:relative;font-size:8.5px;color:#c9b06a;margin-top:1px}
+.nm2{left:5px;top:596px;width:187px;height:72px;padding:6px 9px;text-align:center}
+.nm2 .t{position:relative;font-size:9.5px;color:#bfe0cc}
+.nm2 .a{position:relative;font-size:14px;font-weight:900;color:#f7e6ae;margin-top:1px}
+.nm2 .b{position:relative;font-size:9.5px;color:#e8d9a8;margin-top:1px;line-height:1.4}
+.az{left:198px;top:596px;width:187px;height:72px;padding:6px 9px;text-align:center}
+.az .t{position:relative;font-size:9.5px;color:#bfe0cc}
+.az .a{position:relative;font-size:10.5px;font-weight:800;color:#f7e6ae;margin-top:2px;line-height:1.45}
+.az .b{position:relative;font-size:8.5px;color:#c9b06a;margin-top:1px}
+</style></head><body><div class="scr" style="background-image:url(home_ref.jpg)">
+  <div class="topstrip"><i></i><b>نور الله</b><i></i><b>زاد الذاكرين</b><i></i></div>
+</div></body></html>
