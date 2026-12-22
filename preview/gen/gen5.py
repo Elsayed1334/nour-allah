@@ -33,15 +33,15 @@ html,body{background:#04120d}
 .logochip span{right:8px;top:26px;font-size:8px;color:#cfe6d8}
 .logochip img{left:6px;top:7px;width:32px;height:32px}
 
-.cdn{left:0;top:104px;width:390px;height:140px;text-align:center;background:none}
+.cdn{left:0;top:74px;width:390px;height:146px;text-align:center;background:none}
 .cdn .p{left:0;right:0;top:4px;font-size:21px;font-weight:900;color:#f7e6ae;
   text-shadow:0 0 26px rgba(0,0,0,1),0 0 12px rgba(0,0,0,1),0 3px 10px rgba(0,0,0,1),0 0 42px rgba(217,182,74,.6)}
 .cdn .s{left:0;right:0;top:36px;font-size:9.5px;color:#e6f1e8;text-shadow:0 1px 7px rgba(0,0,0,.95)}
-.cdn .big{left:0;right:0;top:44px;font-size:47px;font-weight:900;letter-spacing:5px;line-height:1.2;color:#ffe9a8;
+.cdn .big{left:0;right:0;top:44px;font-size:43px;font-weight:900;letter-spacing:4px;line-height:1.2;color:#ffe9a8;filter:drop-shadow(0 3px 6px rgba(0,0,0,1)) drop-shadow(0 0 18px rgba(255,205,90,.5));
   font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(0,0,0,1),0 0 14px rgba(0,0,0,1),0 4px 12px rgba(0,0,0,1),0 0 46px rgba(217,182,74,.45)}
 .cdn .f{left:0;right:0;top:96px;font-size:10px;color:#f0e3bb;text-shadow:0 1px 7px rgba(0,0,0,.95)}
 
-.tiles{left:5px;top:362px;width:380px;height:63px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;direction:rtl}
+.tiles{left:5px;top:348px;width:380px;height:62px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;direction:rtl}
 .tl{border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   background:linear-gradient(165deg,rgba(12,58,42,.86),rgba(4,24,17,.92));
   border:1.2px solid rgba(219,182,74,.8);box-shadow:inset 0 0 0 1px rgba(255,245,200,.14),0 4px 12px rgba(0,0,0,.45)}
@@ -65,9 +65,9 @@ html,body{background:#04120d}
 .card .t{left:0;right:8px;font-size:9.5px;color:#cfe6d8;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.95)}
 .card .d{left:0;right:8px;font-size:26px;font-weight:900;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.9)}
 .card .m{left:0;right:8px;font-size:8.5px;color:#f0e3bb;text-align:center;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.95)}
-.hj{left:5px;top:428px;width:187px;height:78px;padding-left:56px}
+.hj{left:5px;top:414px;width:187px;height:76px;padding-left:56px}
 .hj .t{top:5px}.hj .d{top:18px;font-size:22px}.hj .m{top:46px;font-size:8px}
-.qb{left:198px;top:428px;width:187px;height:78px}
+.qb{left:198px;top:414px;width:187px;height:76px}
 .qb .t{top:6px;right:8px;left:48px}.qb .d{top:20px;right:8px;left:48px}.qb .m{top:56px;right:8px;left:48px}
 .comp{left:8px;top:24px;width:38px;height:38px;border-radius:50%;
   background:radial-gradient(circle at 50% 40%,#0f3f2e,#051d15 70%);
@@ -75,20 +75,20 @@ html,body{background:#04120d}
 .comp i{position:absolute;left:50%;top:50%;width:2px;height:14px;margin:-14px 0 0 -1px;
   background:linear-gradient(180deg,#fffbe6,#d9b64a);transform-origin:50% 100%;border-radius:1px}
 .comp u{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#d9b64a}
-.ay{left:5px;top:508px;width:380px;height:46px;padding-left:72px;padding-right:44px}
+.ay{left:5px;top:494px;width:380px;height:46px;padding-left:72px;padding-right:44px}
 .ay .img{width:66px}
 .hj .img{width:50px}
-.ay p{left:74px;right:44px;top:8px;font-size:10.5px;color:#f4ecd6;text-align:center;text-shadow:0 1px 7px rgba(0,0,0,.95)}
+.ay p{left:74px;right:44px;top:8px;font-size:10.5px;color:#fff6d8;text-align:center;text-shadow:0 1px 7px rgba(0,0,0,.95)}
 .ay span{left:74px;right:44px;top:30px;font-size:8px;color:#c9b06a;text-align:center}
 .pb{width:26px;height:26px;border-radius:50%;right:8px;bottom:11px;
   background:linear-gradient(160deg,#fffbe6,#f2d585 40%,#d9b64a 78%,#a8801d);box-shadow:0 3px 10px rgba(0,0,0,.55)}
 .pb:after{content:"";position:absolute;left:9px;top:7px;width:0;height:0;border-left:8px solid #20180a;
   border-top:5px solid transparent;border-bottom:5px solid transparent}
-.nm2{left:5px;top:560px;width:187px;height:70px;padding-left:50px}
+.nm2{left:5px;top:545px;width:187px;height:70px;padding-left:50px;background-color:rgba(6,46,26,.36)}
 .nm2 .img{width:48px}
-.nm2 .t{top:5px}.nm2 .a{top:16px;font-size:12.5px;font-weight:900;text-align:center;left:0;right:8px;text-shadow:0 2px 7px rgba(0,0,0,.9)}
-.nm2 .b{top:44px;font-size:8px}
-.az{left:198px;top:560px;width:187px;height:70px;padding-left:0}
+.nm2 .t{top:5px}.nm2 .a{top:15px;font-size:14px;font-weight:900;text-align:center;left:0;right:8px;color:#ffe9a8;text-shadow:0 2px 7px rgba(0,0,0,.9)}
+.nm2 .b{top:44px;font-size:8.5px;color:#f0e3bb}
+.az{left:198px;top:545px;width:187px;height:70px;padding-left:0;background-color:rgba(6,46,26,.36)}
 .az .t{top:5px}.az .a{top:15px;font-size:8.8px;font-weight:800;text-align:center;left:8px;right:8px;line-height:1.45;color:#f7e6ae;text-shadow:0 2px 7px rgba(0,0,0,.9)}
 .az .b{top:46px;font-size:8px}
 .az .pb{right:6px;bottom:6px;width:22px;height:22px}
@@ -96,15 +96,31 @@ html,body{background:#04120d}
 
 
 .cres{left:148px;top:16px;width:82px;height:82px;margin-left:-41px}
-.nav{left:0;bottom:0;width:390px;height:60px;display:grid;grid-template-columns:repeat(5,1fr);
-  background:linear-gradient(180deg,rgba(9,44,30,.96),rgba(3,18,12,.99));
-  border-top:1.4px solid rgba(219,182,74,.9);box-shadow:0 -8px 20px rgba(0,0,0,.6)}
-.nav>div{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.nav svg{position:relative;width:19px;height:19px}
-.nav b{position:relative;font-size:9px;font-weight:800;color:#cfe6d8}
-.nav .on b{color:#ffe9a8}
-.nav .on:before{content:"";position:absolute;left:14%;right:14%;top:0;height:2.4px;border-radius:2px;
-  background:linear-gradient(90deg,transparent,#ffe9a8,transparent)}
+.nav{left:6px;bottom:6px;width:378px;height:64px;display:grid;grid-template-columns:repeat(5,1fr);
+  border-radius:24px;
+  background:linear-gradient(165deg,rgba(8,42,28,.80),rgba(3,20,13,.88));
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  border:1.5px solid rgba(219,182,74,.92);
+  box-shadow:inset 0 0 0 1.2px rgba(255,240,190,.30),inset 0 0 22px rgba(0,0,0,.55),0 -2px 18px rgba(0,0,0,.5),0 0 18px rgba(212,175,55,.22)}
+.nav:before{content:"";position:absolute;inset:4px;border:1px solid rgba(217,182,74,.55);border-radius:20px;pointer-events:none}
+.nav .co{position:absolute;width:15px;height:15px;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2.5 22V9C2.5 5 5 2.5 9 2.5h13' fill='none' stroke='%23f2d585' stroke-width='1.8'/><circle cx='9' cy='9' r='1.7' fill='%23ffe9a8'/></svg>");
+  background-size:contain;background-repeat:no-repeat}
+.nav .co.tl{left:7px;top:6px}
+.nav .co.tr{right:7px;top:6px;transform:scaleX(-1)}
+.nav .co.bl{left:7px;bottom:6px;transform:scaleY(-1)}
+.nav .co.br{right:7px;bottom:6px;transform:scale(-1,-1)}
+.nav>div{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;z-index:2}
+.nav svg{position:relative;width:20px;height:20px}
+.nav b{position:relative;font-size:9.5px;font-weight:900;color:#ffe9a8;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.nav .on{z-index:3;transform:translateY(-8px)}
+.nav .on:before{content:"";position:absolute;left:50%;top:-17px;width:104px;height:76px;margin-left:-52px;border-radius:50%;
+  background:radial-gradient(circle at 50% 30%,#fffdf0,#ffeeb8 22%,#f2d585 48%,#d9b64a 74%,#a8801d 100%);
+  border:1.5px solid #fff6cf;
+  box-shadow:0 8px 18px rgba(0,0,0,.55),0 0 22px rgba(255,214,120,.55),inset 0 -7px 15px rgba(160,110,20,.35)}
+.nav .on svg{width:22px;height:22px}
+.nav .on svg *{fill:#123a26!important;stroke:#123a26!important}
+.nav .on b{color:#123a26;text-shadow:none;font-size:10px}
 
 
 .lant{width:44px;height:126px;top:0;opacity:.95;filter:drop-shadow(0 0 14px rgba(255,214,120,.55))}
@@ -156,22 +172,19 @@ LAN = ("<svg viewBox='0 0 60 170'><path d='M30 0v34' stroke='%23d9b64a' stroke-w
 CRESC = ('<svg viewBox="0 0 64 64">' + GD +
          '<circle cx="26" cy="32" r="21" fill="url(#ig)"/><circle cx="37" cy="25" r="19" fill="#04150f"/>'
          '<circle cx="52" cy="14" r="2.8" fill="#fffbe6"/></svg>')
-ICO_HOME = ic('<path d="M12 11l-8 7h3v10h10V18h-2v7h-3v-7H8v10H5V18H2z" fill="url(#ig)"/><path d="M4 12L12 5l8 7v2H4z" fill="url(#ig)"/>')
+ICO_HOME = ic('<path d="M12 3.4 2.8 11.1h2.5v9.5h5.3v-5.4h2.8v5.4h5.3v-9.5h2.5z" fill="url(#ig)"/>')
 ICO_BOOK = ic('<path d="M12 5c-3-2-7-2-9-1v15c2-1 6-1 9 1 3-2 7-2 9-1V4c-2-1-6-1-9 1z" fill="none" stroke="url(#ig)" stroke-width="1.7"/><path d="M12 6v14" stroke="url(#ig)" stroke-width="1.4"/>')
 ICO_BEAD = ic('<circle cx="12" cy="12" r="7.5" fill="none" stroke="url(#ig)" stroke-width="1.6"/><circle cx="12" cy="4.5" r="1.7" fill="url(#ig)"/><circle cx="19" cy="12" r="1.7" fill="url(#ig)"/><circle cx="12" cy="19.5" r="1.7" fill="url(#ig)"/><circle cx="5" cy="12" r="1.7" fill="url(#ig)"/><circle cx="17" cy="7" r="1.7" fill="url(#ig)"/><circle cx="7" cy="17" r="1.7" fill="url(#ig)"/>')
 ICO_MORE = ic('<circle cx="6" cy="12" r="2" fill="url(#ig)"/><circle cx="12" cy="12" r="2" fill="url(#ig)"/><circle cx="18" cy="12" r="2" fill="url(#ig)"/>')
 
-HOME = f'''<div class="scr"><div class="bg" style="background-image:url(bg4.jpg)"></div>
+HOME = f'''<div class="scr"><div class="bg" style="background-image:url(bg5.jpg)"></div>
   <div class="topgear">{GEAR}</div>
   <div class="topmoon">{MOONBIG}</div>
   <div class="hijchip"><div class="t">التقويم الهجري</div><div class="v">١٣ رجب ١٤٤٨ هـ</div></div>
   <div class="fullbtn"><span>‹ النسخة الكاملة</span></div>
   <div class="logochip"><b>نور الله</b><span>تطبيق إسلامي</span><img src="logo.png"></div>
 
-  <div class="lant l">{LAN}</div>
-  <div class="lant r">{LAN}</div>
 
-  <div class="cres">{CRESC}</div>
 
   <div class="cdn">
     <div class="p">الفجر</div>
@@ -221,9 +234,10 @@ HOME = f'''<div class="scr"><div class="bg" style="background-image:url(bg4.jpg)
     <div class="pb"></div>
   </div>
   <div class="nav">
-    <div class="on">{ICO_HOME}<b>الرئيسية</b></div>
+    <i class="co tl"></i><i class="co tr"></i><i class="co bl"></i><i class="co br"></i>
+    <div>{ICO_HOME}<b>الرئيسية</b></div>
     <div>{ICO_BOOK}<b>القرآن</b></div>
-    <div>{ICO_MASJ}<b>المواقيت</b></div>
+    <div class="on">{ICO_MASJ}<b>المواقيت</b></div>
     <div>{ICO_BEAD}<b>الأذكار</b></div>
     <div>{ICO_MORE}<b>المزيد</b></div>
   </div>
