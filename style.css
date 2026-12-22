@@ -1072,10 +1072,10 @@ body.has-fc .foot-line{padding-bottom:100px!important}
 
 /* ===== الرئيسية الجديدة (تصميم round10) ===== */
 .nh-wrap{position:relative;width:auto;overflow:hidden;margin:0 -14px 8px}
-.nh{position:relative;width:390px;height:620px;margin:0 auto;overflow:hidden;direction:rtl;
+.nh{position:relative;width:390px;height:726px;margin:0 auto;overflow:hidden;direction:rtl;
   transform-origin:top center;font-family:'Tajawal','Cairo',system-ui,sans-serif}
 .nh div,.nh p,.nh b,.nh span,.nh img,.nh button{position:absolute}
-.nh-bg{left:0;top:0;width:390px;height:693px;background:url(img/bg7.jpg) center top/100% 100% no-repeat}
+.nh-bg{left:0;top:0;width:390px;height:726px;background:url(img/bg7.jpg) center top/100% 100% no-repeat}
 .nh-fade{left:0;top:336px;width:390px;height:100px;background:linear-gradient(180deg,rgba(7,26,16,0),rgba(7,26,16,.35) 42%,rgba(7,26,16,.82) 72%,#071a10 100%);pointer-events:none}
 .nh-date{left:24px;top:92px;width:186px;text-align:right}
 .nh-date div{position:static;display:block;line-height:1.35}
@@ -1132,7 +1132,7 @@ body.has-fc .foot-line{padding-bottom:100px!important}
 .nh-az .nh-ca{left:14px;right:14px;top:13px;text-align:center;font-size:8px;font-weight:800;line-height:1.35;color:#f7e6ae;max-height:22px;overflow:hidden}
 .nh-card button.nh-pb2{right:6px;bottom:5px;width:22px;height:22px;border-radius:50%;border:0;background:linear-gradient(160deg,#fffbe6,#f2d585 40%,#d9b64a 78%,#a8801d);color:#123a26;font-size:10px;font-weight:900;line-height:22px;text-align:center;padding:0}
 
-.nh .nh-date{left:24px!important;right:auto!important;top:92px!important;width:186px!important;text-align:right!important;height:auto!important}
+.nh .nh-date{left:auto!important;right:16px!important;top:88px!important;width:214px!important;text-align:right!important;height:auto!important}
 .nh .nh-date div{position:static!important;display:block!important;width:auto!important;margin:0!important;text-align:right!important}
 .nh .nh-logo{left:auto!important;right:14px!important;top:26px!important;width:114px!important;height:46px!important}
 .nh .nh-logo img{left:auto!important;right:6px!important;top:6px!important;width:34px!important;height:34px!important}
@@ -1158,10 +1158,33 @@ body.has-fc .foot-line{padding-bottom:100px!important}
 .nh .nh-az .nh-ca{left:14px!important;right:14px!important;top:13px!important;width:auto!important}
 .nh .nh-card button.nh-pb2{right:6px!important;bottom:5px!important;top:auto!important;width:22px!important;height:22px!important;left:auto!important}
 
-.zsadaqa{font-size:12px!important;line-height:1.45!important;padding:5px 10px!important;text-align:center!important}
 
-.nh .nh-date #hDate1{font-size:13px!important;font-weight:900!important;color:#fff8e0!important;-webkit-text-stroke:.35px #05201a!important;text-shadow:0 2px 3px #000,0 0 6px #000,0 0 12px #000,0 0 20px #000!important}
-.nh .nh-date #hDate2{font-size:11.5px!important;font-weight:900!important;color:#ffeec2!important;-webkit-text-stroke:.3px #05201a!important;text-shadow:0 2px 3px #000,0 0 6px #000,0 0 12px #000,0 0 20px #000!important}
+
+.nh .nh-date #hDate1{font-size:13px!important;font-weight:900!important;color:#fff8e0!important;-webkit-text-stroke:.9px #04170f!important;text-shadow:0 2px 3px #000,0 0 6px #000,0 0 12px #000,0 0 20px #000!important}
+.nh .nh-date #hDate2{font-size:11.5px!important;font-weight:900!important;color:#ffeec2!important;-webkit-text-stroke:.85px #04170f!important;text-shadow:0 2px 3px #000,0 0 6px #000,0 0 12px #000,0 0 20px #000!important}
 .nh .nh-az .nh-pb2{right:6px!important;top:6px!important;bottom:auto!important;left:auto!important;width:20px!important;height:20px!important;font-size:9px!important;line-height:1!important;border-radius:50%!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
 
 .nh .nh-az .nh-ca{right:36px!important}
+
+/* شريط الصدقة تحت الهيرو */
+.zsadaqa{background:linear-gradient(180deg,#0a2417,#071a10)!important;color:#e8c37a!important;font-size:12px!important;font-weight:700!important;
+ line-height:1.5!important;padding:7px 12px!important;text-align:center!important;border-top:1px solid rgba(212,175,55,.4)!important;
+ border-bottom:1px solid rgba(212,175,55,.4)!important;margin:0!important}
+/* الرئيسية: الهيدر القديم يختفي ويفضل زرار اللغة عائم */
+body.home-active header#topbar{background:transparent!important;box-shadow:none!important;border:0!important;position:absolute!important;
+ top:0;left:0;right:0;height:0!important;min-height:0!important;padding:0!important;z-index:80!important;overflow:visible!important}
+body.home-active header#topbar .zhdr-brand,
+body.home-active header#topbar .zhdr-dhikr,
+body.home-active header#topbar .hdr-city,
+body.home-active header#topbar .zhdr-clock{display:none!important}
+body.home-active header#topbar .zhdr-top{display:block!important;padding:0!important;height:0!important;min-height:0!important;border:0!important;background:transparent!important}
+body.home-active header#topbar .zhdr-side{display:block!important;padding:0!important;margin:0!important;height:0!important;min-height:0!important}
+body.home-active header#topbar .zhdr-topline{display:block!important;padding:0!important;margin:0!important;height:0!important;min-height:0!important}
+body.home-active header#topbar #langBtn{display:flex!important;position:fixed!important;top:12px!important;left:12px!important;
+ width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;border-radius:50%!important;padding:0!important;margin:0!important;
+ align-items:center!important;justify-content:center!important;font-size:12px!important;font-weight:900!important;
+ background:rgba(212,175,55,.3)!important;border:1.5px solid rgba(240,200,120,.9)!important;color:#fff3d0!important;
+ -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:0 3px 10px rgba(0,0,0,.5)!important;z-index:9999!important}
+
+.nh .nh-date #hDate1{text-shadow:0 0 2px #000,0 0 5px #000,0 1px 2px #000,0 2px 5px #000,0 0 12px #000,0 0 22px rgba(0,0,0,.9)!important}
+.nh .nh-date #hDate2{text-shadow:0 0 2px #000,0 0 5px #000,0 1px 2px #000,0 2px 5px #000,0 0 12px #000,0 0 22px rgba(0,0,0,.9)!important}

@@ -62,6 +62,7 @@ function show(v){
  currentView=v;
  $$('.view').forEach(e=>e.classList.remove('active'));
  $('#view-'+v).classList.add('active');
+ document.body.classList.toggle('home-active',v==='home');
  $$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
  if(v==='salat')renderSalat();
  if(v==='qisas')renderQisas();
@@ -340,7 +341,7 @@ function heroFit(){
  if(!h||!w) return;
  const pw=w.clientWidth||window.innerWidth, s=Math.min(pw/390,1.6);
  h.style.transform='scale('+s+')';
- w.style.height=(620*s)+'px';
+ w.style.height=(726*s)+'px';
 }
 window.addEventListener('resize',heroFit);
 async function loadTimes(forceGeo){
@@ -962,3 +963,5 @@ $('#tahPlay').onclick=playTahAyah;
 $('#tahRepeat').onclick=()=>{stopTahAudio();playTahAyah()};
 $('#tahPrev').onclick=()=>{if(tahIdx>0){tahIdx--;renderTahAyah()}};
 $('#tahNext').onclick=()=>{if(tahIdx<tahSurah.ayahs.length-1){tahIdx++;renderTahAyah()}else finishTahSurah()};
+
+try{document.body.classList.toggle('home-active',!currentView||currentView==='home');}catch(e){}
