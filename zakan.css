@@ -627,3 +627,7 @@ input::placeholder,textarea::placeholder,.city-row input::placeholder,.zk-row in
 #view-reader button{background:#0b3a2c!important;color:var(--d-cream)!important;border:1px solid #b8860b!important}
 #view-home2 span{color:var(--d-cream)!important}
 #view-home2 .zt.on,#view-home2 .zt.on *,#view-home2 .zo-btn,#view-home2 .zo-btn *{color:#0a3527!important}
+.ah-badge{background:#0e4636!important;color:var(--d-cream)!important;border:1px solid #b8860b!important}
+.wd-card .btn:not(.ghost),.mir-card .btn:not(.ghost),.maf-item .btn:not(.ghost),.surah-item .btn:not(.ghost),.mk-tab.active .btn,.wd-card .btn.gold{
+ background-image:linear-gradient(180deg,#efd9a0,#c9a227)!important;background-color:#c9a227!important;color:#0a3527!important;border-color:#e3c766!important}
+.wd-card .btn:not(.ghost) *{color:#0a3527!important}
