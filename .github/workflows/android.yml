@@ -37,6 +37,14 @@ jobs:
           echo PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxzdHJpbmcgbmFtZT0iYXBwX25hbWUiPtmG2YjYsSDYp9mE2YTZhzwvc3RyaW5nPgo8L3Jlc291cmNlcz4K | base64 -d > app/src/main/res/values/strings.xml
           curl -sL https://elsayed1334.github.io/nour-allah/img/icon-512.png -o app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
 
+      - name: Overlay Android sources (adhan alarms + service)
+        run: |
+          cp android/AndroidManifest.xml app/src/main/AndroidManifest.xml
+          cp -r android/java/* app/src/main/java/
+          sed -i 's/versionCode 276/versionCode 277/; s/versionName "2.7.5"/versionName "2.7.6"/' app/build.gradle
+          grep -n "versionCode\|versionName" app/build.gradle
+          ls app/src/main/java/com/itqan/nourallah/
+
       - name: ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
 
@@ -83,7 +91,7 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: apk-v2.7.5
-          name: NourAllah 2.7.5 APK
-          body: "2.7.5: dark UI fixes everywhere, rebuilt adhan section with 10 bundled muezzin recordings (offline), qibla needle, Quran reader contrast."
+          tag_name: apk-v2.7.6
+          name: NourAllah 2.7.6 APK
+          body: "2.7.6: adhan plays with the app closed (exact AlarmManager per prayer, foreground service from bundled audio, reschedule on boot/timezone change)."
           files: app/build/outputs/apk/release/app-release.apk

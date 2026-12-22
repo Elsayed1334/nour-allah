@@ -42,7 +42,10 @@ function saveCfg(){
  S('nour_adhan_cfg',cfg);
  try{
  if(window.Android&&window.Android.setAdhanConfig){
- const payload={on:cfg.on,muezzin:cfg.muezzin,prayers:cfg.prayers,times:collectTimes()};
+ const lc=(function(){try{return JSON.parse(localStorage.getItem('nour_loc'))||{};}catch(e){return {};}})();
+ const ct=(function(){try{return localStorage.getItem('nour_city')||'';}catch(e){return '';}})();
+ const payload={on:cfg.on,muezzin:cfg.muezzin,prayers:cfg.prayers,times:collectTimes(),
+  city:ct,lat:lc.lat||0,lon:lc.lon||0};
  window.Android.setAdhanConfig(JSON.stringify(payload));
  }
  }catch(e){}
