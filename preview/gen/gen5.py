@@ -29,11 +29,11 @@ html,body{background:#04120d}
 .logochip span{right:8px;top:26px;font-size:8px;color:#cfe6d8}
 .logochip img{left:6px;top:7px;width:32px;height:32px}
 
-.cdn{left:0;top:96px;width:390px;height:126px;text-align:center;background:none}
-.cdn .p{left:0;right:0;top:8px;font-size:19px;font-weight:900;color:#f7e6ae;
+.cdn{left:0;top:104px;width:390px;height:140px;text-align:center;background:none}
+.cdn .p{left:0;right:0;top:4px;font-size:21px;font-weight:900;color:#f7e6ae;
   text-shadow:0 0 26px rgba(0,0,0,1),0 0 12px rgba(0,0,0,1),0 3px 10px rgba(0,0,0,1),0 0 42px rgba(217,182,74,.6)}
 .cdn .s{left:0;right:0;top:36px;font-size:9.5px;color:#e6f1e8;text-shadow:0 1px 7px rgba(0,0,0,.95)}
-.cdn .big{left:0;right:0;top:46px;font-size:38px;font-weight:900;letter-spacing:4px;line-height:1.2;color:#ffe9a8;
+.cdn .big{left:0;right:0;top:44px;font-size:47px;font-weight:900;letter-spacing:5px;line-height:1.2;color:#ffe9a8;
   font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(0,0,0,1),0 0 14px rgba(0,0,0,1),0 4px 12px rgba(0,0,0,1),0 0 46px rgba(217,182,74,.45)}
 .cdn .f{left:0;right:0;top:96px;font-size:10px;color:#f0e3bb;text-shadow:0 1px 7px rgba(0,0,0,.95)}
 
@@ -48,7 +48,11 @@ html,body{background:#04120d}
 .tl span{position:static;font-size:11.5px;font-weight:900;color:#f7e6ae;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px rgba(0,0,0,.9)}
 .tl.on b,.tl.on span{color:#20180a;text-shadow:none}
 
-.card{border-radius:16px;background:rgba(6,46,26,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+.card{border-radius:16px;background-color:rgba(6,46,26,.62);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2.5 22V9C2.5 5 5 2.5 9 2.5h13' fill='none' stroke='%23e8c877' stroke-width='1.7'/><path d='M6.5 22V11c0-2.5 2-4.5 4.5-4.5h11' fill='none' stroke='%23f2d585' stroke-width='1'/><circle cx='9' cy='9' r='1.6' fill='%23ffe9a8'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2.5 22V9C2.5 5 5 2.5 9 2.5h13' fill='none' stroke='%23e8c877' stroke-width='1.7'/><path d='M6.5 22V11c0-2.5 2-4.5 4.5-4.5h11' fill='none' stroke='%23f2d585' stroke-width='1'/><circle cx='9' cy='9' r='1.6' fill='%23ffe9a8'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2.5 22V9C2.5 5 5 2.5 9 2.5h13' fill='none' stroke='%23e8c877' stroke-width='1.7'/><path d='M6.5 22V11c0-2.5 2-4.5 4.5-4.5h11' fill='none' stroke='%23f2d585' stroke-width='1'/><circle cx='9' cy='9' r='1.6' fill='%23ffe9a8'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2.5 22V9C2.5 5 5 2.5 9 2.5h13' fill='none' stroke='%23e8c877' stroke-width='1.7'/><path d='M6.5 22V11c0-2.5 2-4.5 4.5-4.5h11' fill='none' stroke='%23f2d585' stroke-width='1'/><circle cx='9' cy='9' r='1.6' fill='%23ffe9a8'/></svg>");
+  background-repeat:no-repeat;
+  background-position:top 4px left 4px,top 4px right 4px,bottom 4px left 4px,bottom 4px right 4px;
+  background-size:15px 15px;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
   border:1.4px solid rgba(219,182,74,.92);
   box-shadow:inset 0 0 0 1px rgba(255,245,200,.2),0 8px 18px rgba(0,0,0,.5)}
 .card:before{content:"";position:absolute;inset:3px;border:1px solid rgba(217,182,74,.5);border-radius:13px}
@@ -87,7 +91,7 @@ html,body{background:#04120d}
 .az .pb:after{left:8px;top:6px;border-left:7px solid #20180a;border-top:4px solid transparent;border-bottom:4px solid transparent}
 
 
-.cres{left:140px;top:30px;width:50px;height:50px}
+.cres{left:148px;top:16px;width:82px;height:82px;margin-left:-41px}
 .nav{left:0;bottom:0;width:390px;height:60px;display:grid;grid-template-columns:repeat(5,1fr);
   background:linear-gradient(180deg,rgba(9,44,30,.96),rgba(3,18,12,.99));
   border-top:1.4px solid rgba(219,182,74,.9);box-shadow:0 -8px 20px rgba(0,0,0,.6)}
@@ -97,6 +101,11 @@ html,body{background:#04120d}
 .nav .on b{color:#ffe9a8}
 .nav .on:before{content:"";position:absolute;left:14%;right:14%;top:0;height:2.4px;border-radius:2px;
   background:linear-gradient(90deg,transparent,#ffe9a8,transparent)}
+
+
+.lant{width:44px;height:126px;top:0;opacity:.95;filter:drop-shadow(0 0 14px rgba(255,214,120,.55))}
+.lant.l{left:2px} .lant.r{right:2px}
+.lant svg{position:relative;width:44px;height:126px}
 
 /* ===== شاشة الأقسام ===== */
 .hdrcover{left:0;top:0;width:390px;height:52px;background:linear-gradient(180deg,#04180f 0 80%,rgba(4,24,15,.95) 90%,rgba(4,24,15,0) 100%)}
@@ -139,6 +148,7 @@ LOGO = ('<svg viewBox="0 0 48 48">' + GD + '<path d="M24 6c5 6 8 10 8 15H16c0-5 
         '<rect x="12" y="23" width="24" height="17" rx="3" fill="url(#ig)" opacity=".92"/><rect x="20" y="31" width="8" height="9" rx="4" fill="#082018"/>'
         '<circle cx="36" cy="12" r="3" fill="#fffbe6"/></svg>')
 
+LAN = ("<svg viewBox='0 0 60 170'><path d='M30 0v34' stroke='%23d9b64a' stroke-width='2'/><circle cx='30' cy='38' r='4' fill='%23ffe9a8'/><path d='M18 46h24l-4 8H22z' fill='%23f0cf82'/><path d='M16 58h28l4 10v44l-4 10H16l-4-10V68z' fill='%23e0b95c' stroke='%23ffe9a8' stroke-width='1.4'/><path d='M22 66h16v44H22z' fill='%23fff3c4' opacity='.9'/><path d='M16 122h28l-3 8H19z' fill='%23f0cf82'/><circle cx='30' cy='136' r='4' fill='%23ffe9a8'/><path d='M30 140v14' stroke='%23d9b64a' stroke-width='2'/></svg>")
 CRESC = ('<svg viewBox="0 0 64 64">' + GD +
          '<circle cx="26" cy="32" r="21" fill="url(#ig)"/><circle cx="37" cy="25" r="19" fill="#04150f"/>'
          '<circle cx="52" cy="14" r="2.8" fill="#fffbe6"/></svg>')
@@ -153,6 +163,9 @@ HOME = f'''<div class="scr" style="background-image:url(bg2.jpg)">
   <div class="hijchip"><div class="t">التقويم الهجري</div><div class="v">١٣ رجب ١٤٤٨ هـ</div></div>
   <div class="fullbtn"><span>‹ النسخة الكاملة</span></div>
   <div class="logochip"><b>نور الله</b><span>تطبيق إسلامي</span><img src="logo.png"></div>
+
+  <div class="lant l">{LAN}</div>
+  <div class="lant r">{LAN}</div>
 
   <div class="cres">{CRESC}</div>
 
