@@ -26,7 +26,7 @@ html,body{background:#04120d}
   background:linear-gradient(180deg,rgba(255,251,230,.92),rgba(217,182,74,.92));border:1px solid #fffbe6;
   box-shadow:0 4px 10px rgba(0,0,0,.45)}
 .fullbtn span{left:0;right:0;top:4px;text-align:center;font-size:10.5px;font-weight:900;color:#20180a}
-.logochip{left:14px;top:58px;width:96px;height:42px;border-radius:12px;
+.logochip{left:14px;top:30px;width:96px;height:42px;border-radius:12px;
   background:rgba(14,96,52,.90);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   border:1.2px solid rgba(219,182,74,.75);box-shadow:0 5px 12px rgba(0,0,0,.45)}
 .logochip b{right:8px;top:9px;font-size:12.5px;font-weight:900;color:#f7e6ae;text-shadow:0 1px 5px rgba(0,0,0,.9)}
@@ -34,12 +34,12 @@ html,body{background:#04120d}
 .logochip img{left:6px;top:7px;width:32px;height:32px}
 
 .cdn{left:0;top:122px;width:390px;height:146px;text-align:center;background:none}
-.cdn .p{left:0;right:0;top:4px;font-size:21px;font-weight:900;color:#f7e6ae;
+.cdn .p{left:0;right:0;top:4px;font-size:21px;font-weight:900;color:#ffeec2;-webkit-text-stroke:0.7px #000;
   text-shadow:0 2px 3px rgba(0,0,0,1),0 0 7px rgba(0,0,0,.95),0 1px 1px rgba(0,0,0,1)}
-.cdn .s{left:0;right:0;top:36px;font-size:11px;font-weight:700;color:#ffffff;text-shadow:0 2px 3px rgba(0,0,0,1),0 0 6px rgba(0,0,0,.95)}
+.cdn .s{left:0;right:0;top:36px;font-size:11px;font-weight:700;color:#ffffff;-webkit-text-stroke:0.45px #000;text-shadow:0 2px 3px rgba(0,0,0,1),0 0 6px rgba(0,0,0,.95)}
 .cdn .big{left:0;right:0;top:44px;font-size:38px;font-weight:900;letter-spacing:3px;line-height:1.2;color:#ffe9a8;filter:none;
   font-variant-numeric:tabular-nums;text-shadow:0 3px 4px rgba(0,0,0,1),0 0 8px rgba(0,0,0,.95),0 1px 2px rgba(0,0,0,1)}
-.cdn .f{left:0;right:0;top:96px;font-size:10.5px;color:#f7ecd0;text-shadow:0 2px 3px rgba(0,0,0,1),0 0 6px rgba(0,0,0,.9)}
+.cdn .f{left:0;right:0;top:94px;font-size:10.5px;font-weight:700;color:#ffe9a8;opacity:.95;text-shadow:0 2px 4px rgba(0,0,0,1),0 0 8px rgba(0,0,0,1),0 0 14px rgba(0,0,0,.85)}
 
 .tiles{left:5px;top:348px;width:380px;height:62px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;direction:rtl}
 .tl{border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
@@ -65,32 +65,32 @@ html,body{background:#04120d}
 .card .t{left:0;right:8px;font-size:9.5px;color:#cfe6d8;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.95)}
 .card .d{left:0;right:8px;font-size:26px;font-weight:900;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.9)}
 .card .m{left:0;right:8px;font-size:8.5px;color:#f0e3bb;text-align:center;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.95)}
-.hj{left:5px;top:414px;width:187px;height:76px;padding-left:56px}
-.hj .t{top:5px}.hj .d{top:18px;font-size:22px}.hj .m{top:46px;font-size:8px}
-.qb{left:198px;top:414px;width:187px;height:76px}
-.qb .t{top:6px;right:8px;left:48px}.qb .d{top:20px;right:8px;left:48px}.qb .m{top:56px;right:8px;left:48px}
+.hj{left:5px;top:413px;width:187px;height:68px;padding-left:56px}
+.hj .t{top:4px}.hj .d{top:15px;font-size:21px}.hj .m{top:42px;font-size:8px}
+.qb{left:198px;top:413px;width:187px;height:68px}
+.qb .t{top:5px;right:8px;left:48px}.qb .d{top:18px;right:8px;left:48px}.qb .m{top:50px;right:8px;left:48px}
 .comp{left:8px;top:24px;width:38px;height:38px;border-radius:50%;
   background:radial-gradient(circle at 50% 40%,#0f3f2e,#051d15 70%);
   border:1.4px solid rgba(219,182,74,.9);box-shadow:inset 0 0 10px rgba(0,0,0,.6)}
 .comp i{position:absolute;left:50%;top:50%;width:2px;height:14px;margin:-14px 0 0 -1px;
   background:linear-gradient(180deg,#fffbe6,#d9b64a);transform-origin:50% 100%;border-radius:1px}
 .comp u{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#d9b64a}
-.ay{left:5px;top:494px;width:380px;height:46px;padding-left:72px;padding-right:44px}
+.ay{left:5px;top:485px;width:380px;height:42px;padding-left:72px;padding-right:44px}
 .ay .img{width:66px}
 .hj .img{width:50px}
-.ay p{left:74px;right:44px;top:8px;font-size:10.5px;color:#fff6d8;text-align:center;text-shadow:0 1px 7px rgba(0,0,0,.95)}
-.ay span{left:74px;right:44px;top:30px;font-size:8px;color:#c9b06a;text-align:center}
+.ay p{left:74px;right:44px;top:6px;font-size:10.5px;color:#fff6d8;text-align:center;text-shadow:0 1px 7px rgba(0,0,0,.95)}
+.ay span{left:74px;right:44px;top:26px;font-size:8px;color:#c9b06a;text-align:center}
 .pb{width:26px;height:26px;border-radius:50%;right:8px;bottom:11px;
   background:linear-gradient(160deg,#fffbe6,#f2d585 40%,#d9b64a 78%,#a8801d);box-shadow:0 3px 10px rgba(0,0,0,.55)}
 .pb:after{content:"";position:absolute;left:9px;top:7px;width:0;height:0;border-left:8px solid #20180a;
   border-top:5px solid transparent;border-bottom:5px solid transparent}
-.nm2{left:5px;top:545px;width:187px;height:70px;padding-left:50px}
+.nm2{left:5px;top:531px;width:187px;height:66px;padding-left:50px}
 .nm2 .img{width:48px}
-.nm2 .t{top:5px}.nm2 .a{top:15px;font-size:14px;font-weight:900;text-align:center;left:0;right:8px;color:#ffe9a8;text-shadow:0 2px 7px rgba(0,0,0,.9)}
-.nm2 .b{top:44px;font-size:9.5px;color:#ffe9a8;opacity:.85}
-.az{left:198px;top:545px;width:187px;height:70px;padding-left:0}
-.az .t{top:5px}.az .a{top:15px;font-size:8.8px;font-weight:800;text-align:center;left:8px;right:8px;line-height:1.45;color:#f7e6ae;text-shadow:0 2px 7px rgba(0,0,0,.9)}
-.az .b{top:46px;font-size:9px;color:#ffe9a8;opacity:.85}
+.nm2 .t{top:4px}.nm2 .a{top:14px;font-size:14px;font-weight:900;text-align:center;left:0;right:8px;color:#ffe9a8;text-shadow:0 2px 7px rgba(0,0,0,.9)}
+.nm2 .b{top:41px;font-size:9.5px;color:#ffe9a8;opacity:.85}
+.az{left:198px;top:531px;width:187px;height:66px;padding-left:0}
+.az .t{top:4px}.az .a{top:14px;font-size:8.2px;font-weight:800;text-align:center;left:6px;right:26px;line-height:1.4;color:#f7e6ae;text-shadow:0 2px 7px rgba(0,0,0,.9);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:24px}
+.az .b{top:43px;font-size:9px;color:#ffe9a8;opacity:.85}
 .az .pb{right:6px;bottom:6px;width:22px;height:22px}
 .az .pb:after{left:8px;top:6px;border-left:7px solid #20180a;border-top:4px solid transparent;border-bottom:4px solid transparent}
 
@@ -184,7 +184,6 @@ HOME = f'''<div class="scr"><div class="bg" style="background-image:url(bg6.jpg)
   <div class="topgear">{GEAR}</div>
   <div class="topmoon">{MOONBIG}</div>
   <div class="hijchip"><div class="t">التقويم الهجري</div><div class="v">١٣ رجب ١٤٤٨ هـ</div></div>
-  <div class="fullbtn"><span>‹ النسخة الكاملة</span></div>
   <div class="logochip"><b>نور الله</b><span>تطبيق إسلامي</span><img src="logo.png"></div>
 
 
