@@ -340,8 +340,14 @@ function heroFit(){
  const h=document.getElementById('nhHero'),w=document.getElementById('nhWrap');
  if(!h||!w) return;
  const pw=w.clientWidth||window.innerWidth, s=Math.min(pw/390,1.6);
+ const nv=document.getElementById('bottomnav'), sd=document.querySelector('.zsadaqa');
+ const nh=nv?nv.getBoundingClientRect().height:56, sh=sd?sd.getBoundingClientRect().height:0;
+ const avail=Math.max(520,(window.innerHeight||720)-nh-sh);
+ const H=Math.round(avail/s);
+ h.style.height=H+'px';
+ const bg=h.querySelector('.nh-bg'); if(bg) bg.style.height=H+'px';
  h.style.transform='scale('+s+')';
- w.style.height=(726*s)+'px';
+ w.style.height=(H*s)+'px';
 }
 window.addEventListener('resize',heroFit);
 async function loadTimes(forceGeo){

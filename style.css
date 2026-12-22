@@ -1132,9 +1132,9 @@ body.has-fc .foot-line{padding-bottom:100px!important}
 .nh-az .nh-ca{left:14px;right:14px;top:13px;text-align:center;font-size:8px;font-weight:800;line-height:1.35;color:#f7e6ae;max-height:22px;overflow:hidden}
 .nh-card button.nh-pb2{right:6px;bottom:5px;width:22px;height:22px;border-radius:50%;border:0;background:linear-gradient(160deg,#fffbe6,#f2d585 40%,#d9b64a 78%,#a8801d);color:#123a26;font-size:10px;font-weight:900;line-height:22px;text-align:center;padding:0}
 
-.nh .nh-date{left:auto!important;right:16px!important;top:88px!important;width:214px!important;text-align:right!important;height:auto!important}
+.nh .nh-date{left:auto!important;right:16px!important;top:84px!important;width:214px!important;text-align:right!important;height:auto!important;line-height:1.3!important}
 .nh .nh-date div{position:static!important;display:block!important;width:auto!important;margin:0!important;text-align:right!important}
-.nh .nh-logo{left:auto!important;right:14px!important;top:26px!important;width:114px!important;height:46px!important}
+.nh .nh-logo{left:auto!important;right:14px!important;top:6px!important;width:114px!important;height:46px!important}
 .nh .nh-logo img{left:auto!important;right:6px!important;top:6px!important;width:34px!important;height:34px!important}
 .nh .nh-logo b{right:46px!important;left:6px!important;top:8px!important;width:auto!important}
 .nh .nh-logo span{right:46px!important;left:6px!important;top:26px!important;width:auto!important}
@@ -1144,13 +1144,13 @@ body.has-fc .foot-line{padding-bottom:100px!important}
 .nh .nh-cd .nh-big{top:54px!important;left:0!important;right:0!important;width:auto!important}
 .nh .nh-cd .nh-f{top:104px!important;left:0!important;right:0!important;width:auto!important}
 .nh .nh-cd .nh-state{top:124px!important;left:0!important;right:0!important;width:auto!important}
-.nh .nh-tiles{left:5px!important;top:400px!important;width:380px!important;height:66px!important}
-.nh .nh-ay{left:5px!important;top:471px!important;width:380px!important;height:58px!important}
+.nh .nh-tiles{left:5px!important;top:auto!important;bottom:166px!important;width:380px!important;height:72px!important}
+.nh .nh-ay{left:5px!important;top:auto!important;bottom:94px!important;width:380px!important;height:64px!important}
 .nh .nh-ay p{left:56px!important;right:56px!important;top:4px!important;width:auto!important}
 .nh .nh-ay img{left:0!important;top:0!important;width:54px!important;height:100%!important}
 .nh .nh-ay button{right:6px!important;top:9px!important;width:24px!important;height:24px!important;left:auto!important}
-.nh .nh-row{left:5px!important;top:534px!important;width:380px!important;height:70px!important}
-.nh .nh-card{height:70px!important}
+.nh .nh-row{left:5px!important;top:auto!important;bottom:14px!important;width:380px!important;height:72px!important}
+.nh .nh-card{height:72px!important}
 .nh .nh-ct{top:2px!important;left:0!important;right:0!important;width:auto!important}
 .nh .nh-cd2{top:14px!important;left:0!important;right:0!important;width:auto!important}
 .nh .nh-cm{top:38px!important;left:0!important;right:0!important;width:auto!important}
