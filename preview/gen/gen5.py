@@ -22,22 +22,22 @@ html,body{background:#04120d}
   border:1.2px solid rgba(219,182,74,.8);box-shadow:inset 0 0 0 1px rgba(255,245,200,.16),0 6px 14px rgba(0,0,0,.45)}
 .hijchip .t{left:0;right:0;top:7px;text-align:center;font-size:9.5px;color:#cfe6d8;text-shadow:0 1px 5px rgba(0,0,0,.9)}
 .hijchip .v{left:0;right:0;top:24px;text-align:center;font-size:12px;font-weight:900;color:#f7e6ae;text-shadow:0 1px 6px rgba(0,0,0,.9)}
-.fullbtn{left:14px;top:84px;width:122px;height:25px;border-radius:14px;
+.fullbtn{left:14px;top:28px;width:122px;height:26px;border-radius:14px;
   background:linear-gradient(180deg,rgba(255,251,230,.92),rgba(217,182,74,.92));border:1px solid #fffbe6;
   box-shadow:0 4px 10px rgba(0,0,0,.45)}
 .fullbtn span{left:0;right:0;top:4px;text-align:center;font-size:10.5px;font-weight:900;color:#20180a}
-.logochip{left:14px;top:28px;width:96px;height:46px;border-radius:12px;
+.logochip{left:14px;top:58px;width:96px;height:42px;border-radius:12px;
   background:rgba(6,46,26,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   border:1.2px solid rgba(219,182,74,.75);box-shadow:0 5px 12px rgba(0,0,0,.45)}
 .logochip b{right:8px;top:9px;font-size:12.5px;font-weight:900;color:#f7e6ae;text-shadow:0 1px 5px rgba(0,0,0,.9)}
 .logochip span{right:8px;top:26px;font-size:8px;color:#cfe6d8}
 .logochip img{left:6px;top:7px;width:32px;height:32px}
 
-.cdnbg{left:-60px;top:56px;width:510px;height:190px;pointer-events:none;background:radial-gradient(ellipse 62% 58% at 50% 50%,rgba(2,13,8,.80) 0%,rgba(2,13,8,.72) 42%,rgba(2,13,8,.34) 68%,transparent 88%)}
-.cdn{left:-30px;top:66px;width:340px;height:146px;text-align:center;background:none}
+.cdnbg{left:-70px;top:90px;width:530px;height:212px;pointer-events:none;background:radial-gradient(ellipse 58% 56% at 50% 50%,rgba(2,13,8,.94) 0%,rgba(2,13,8,.90) 38%,rgba(2,13,8,.62) 64%,rgba(2,13,8,.22) 82%,transparent 93%)}
+.cdn{left:-30px;top:122px;width:340px;height:146px;text-align:center;background:none}
 .cdn .p{left:0;right:0;top:4px;font-size:21px;font-weight:900;color:#f7e6ae;
   text-shadow:0 0 26px rgba(0,0,0,1),0 0 12px rgba(0,0,0,1),0 3px 10px rgba(0,0,0,1),0 0 42px rgba(217,182,74,.6)}
-.cdn .s{left:0;right:0;top:36px;font-size:9.5px;color:#e6f1e8;text-shadow:0 1px 7px rgba(0,0,0,.95)}
+.cdn .s{left:0;right:0;top:36px;font-size:11px;font-weight:700;color:#ffffff;text-shadow:0 0 10px rgba(0,0,0,1),0 2px 5px rgba(0,0,0,1),0 0 22px rgba(0,0,0,1)}
 .cdn .big{left:0;right:0;top:44px;font-size:38px;font-weight:900;letter-spacing:3px;line-height:1.2;color:#ffe9a8;filter:drop-shadow(0 3px 6px rgba(0,0,0,1)) drop-shadow(0 0 18px rgba(255,205,90,.5));
   font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(0,0,0,1),0 0 14px rgba(0,0,0,1),0 4px 12px rgba(0,0,0,1),0 0 46px rgba(217,182,74,.45)}
 .cdn .f{left:0;right:0;top:96px;font-size:10px;color:#f0e3bb;text-shadow:0 1px 7px rgba(0,0,0,.95)}
@@ -58,11 +58,11 @@ html,body{background:#04120d}
   background-repeat:no-repeat;
   background-position:top 4px left 4px,top 4px right 4px,bottom 4px left 4px,bottom 4px right 4px;
   background-size:15px 15px;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
-  border:1.4px solid rgba(219,182,74,.92);
-  box-shadow:inset 0 0 0 1px rgba(255,245,200,.2),0 8px 18px rgba(0,0,0,.5)}
+  border:1.8px solid rgba(232,200,119,1);
+  box-shadow:inset 0 0 0 1px rgba(255,245,200,.28),0 8px 18px rgba(0,0,0,.5),0 0 14px rgba(212,175,55,.26)}
 .card:before{content:"";position:absolute;inset:3px;border:1px solid rgba(217,182,74,.5);border-radius:13px}
-.card .img{position:absolute;left:0;top:0;height:100%;border-radius:15px 0 0 15px;opacity:.95;
-  -webkit-mask-image:linear-gradient(90deg,#000 50%,transparent 100%);mask-image:linear-gradient(90deg,#000 50%,transparent 100%)}
+.card .img{position:absolute;left:0;top:0;height:100%;border-radius:15px 0 0 15px;opacity:1;filter:brightness(1.42) saturate(1.12) contrast(1.04);
+  -webkit-mask-image:linear-gradient(90deg,#000 68%,transparent 100%);mask-image:linear-gradient(90deg,#000 68%,transparent 100%)}
 .card .t{left:0;right:8px;font-size:9.5px;color:#cfe6d8;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.95)}
 .card .d{left:0;right:8px;font-size:26px;font-weight:900;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.9)}
 .card .m{left:0;right:8px;font-size:8.5px;color:#f0e3bb;text-align:center;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.95)}
