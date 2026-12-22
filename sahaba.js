@@ -1,5 +1,6 @@
 /* نور الله — قسم الصحابة والتابعين (دفعة أولى) */
 (function(){
+var AUD=(location.protocol==='file:')?'https://nour.itqan-ifrs.com':''; /* نسخة البلاي: الصوت ستريمنج من الموقع */
 'use strict';
 
 /* ---------- مشاهد خلفية SVG — مناظر طبيعية بدون أي تجسيد لشخص ---------- */
@@ -207,7 +208,7 @@ function playStory(person, idx, btn){
  if(!p)return;
  var st=p.stories[idx];
  if(!st)return;
- var file='audio/sahaba/'+p.id+'-'+(idx+1)+'.mp3';
+ var file=AUD+'/audio/sahaba/'+p.id+'-'+(idx+1)+'.mp3';
  var wasSame=(curBtn===btn);
  stopAudio();
  if(wasSame)return;
@@ -230,7 +231,7 @@ function playFull(person, btn){
  var wasSame=(curBtn===btn);
  stopAudio();
  if(wasSame)return;
- var a=new Audio('audio/sahaba/'+p.id+'-full.mp3');
+ var a=new Audio(AUD+'/audio/sahaba/'+p.id+'-full.mp3');
  curAudio=a;curBtn=btn;
  btn.textContent=' إيقاف';
  btn.classList.add('playing');

@@ -4,7 +4,8 @@
 (function(){
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const BASE='/data/hadith/'; /* مسار مطلق عشان مايتأثرش بأي تغيير في عنوان الصفحة */
+const REMOTE='https://nour.itqan-ifrs.com/'; /* نسخة البلاي: بيانات الحديث تُجلب من الموقع عند الطلب */
+const BASE=(location.protocol==='file:'?REMOTE:'')+'/data/hadith/';
 let IDX=null;                 // فهرس الكتب (index.json)
 const cache={};               // k -> book object
 let cur={book:null,kitab:null,bab:null,page:0};
