@@ -22,22 +22,23 @@ html,body{background:#04120d}
   border:1.2px solid rgba(219,182,74,.8);box-shadow:inset 0 0 0 1px rgba(255,245,200,.16),0 6px 14px rgba(0,0,0,.45)}
 .hijchip .t{left:0;right:0;top:7px;text-align:center;font-size:9.5px;color:#cfe6d8;text-shadow:0 1px 5px rgba(0,0,0,.9)}
 .hijchip .v{left:0;right:0;top:24px;text-align:center;font-size:12px;font-weight:900;color:#f7e6ae;text-shadow:0 1px 6px rgba(0,0,0,.9)}
-.fullbtn{left:240px;top:90px;width:122px;height:26px;border-radius:14px;
+.fullbtn{left:14px;top:84px;width:122px;height:25px;border-radius:14px;
   background:linear-gradient(180deg,rgba(255,251,230,.92),rgba(217,182,74,.92));border:1px solid #fffbe6;
   box-shadow:0 4px 10px rgba(0,0,0,.45)}
 .fullbtn span{left:0;right:0;top:4px;text-align:center;font-size:10.5px;font-weight:900;color:#20180a}
-.logochip{left:20px;top:84px;width:96px;height:46px;border-radius:12px;
+.logochip{left:14px;top:28px;width:96px;height:46px;border-radius:12px;
   background:rgba(6,46,26,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   border:1.2px solid rgba(219,182,74,.75);box-shadow:0 5px 12px rgba(0,0,0,.45)}
 .logochip b{right:8px;top:9px;font-size:12.5px;font-weight:900;color:#f7e6ae;text-shadow:0 1px 5px rgba(0,0,0,.9)}
 .logochip span{right:8px;top:26px;font-size:8px;color:#cfe6d8}
 .logochip img{left:6px;top:7px;width:32px;height:32px}
 
-.cdn{left:0;top:74px;width:390px;height:146px;text-align:center;background:none}
+.cdnbg{left:-60px;top:56px;width:510px;height:190px;pointer-events:none;background:radial-gradient(ellipse 62% 58% at 50% 50%,rgba(2,13,8,.80) 0%,rgba(2,13,8,.72) 42%,rgba(2,13,8,.34) 68%,transparent 88%)}
+.cdn{left:-30px;top:66px;width:340px;height:146px;text-align:center;background:none}
 .cdn .p{left:0;right:0;top:4px;font-size:21px;font-weight:900;color:#f7e6ae;
   text-shadow:0 0 26px rgba(0,0,0,1),0 0 12px rgba(0,0,0,1),0 3px 10px rgba(0,0,0,1),0 0 42px rgba(217,182,74,.6)}
 .cdn .s{left:0;right:0;top:36px;font-size:9.5px;color:#e6f1e8;text-shadow:0 1px 7px rgba(0,0,0,.95)}
-.cdn .big{left:0;right:0;top:44px;font-size:43px;font-weight:900;letter-spacing:4px;line-height:1.2;color:#ffe9a8;filter:drop-shadow(0 3px 6px rgba(0,0,0,1)) drop-shadow(0 0 18px rgba(255,205,90,.5));
+.cdn .big{left:0;right:0;top:44px;font-size:38px;font-weight:900;letter-spacing:3px;line-height:1.2;color:#ffe9a8;filter:drop-shadow(0 3px 6px rgba(0,0,0,1)) drop-shadow(0 0 18px rgba(255,205,90,.5));
   font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(0,0,0,1),0 0 14px rgba(0,0,0,1),0 4px 12px rgba(0,0,0,1),0 0 46px rgba(217,182,74,.45)}
 .cdn .f{left:0;right:0;top:96px;font-size:10px;color:#f0e3bb;text-shadow:0 1px 7px rgba(0,0,0,.95)}
 
@@ -87,10 +88,10 @@ html,body{background:#04120d}
 .nm2{left:5px;top:545px;width:187px;height:70px;padding-left:50px;background-color:rgba(6,46,26,.36)}
 .nm2 .img{width:48px}
 .nm2 .t{top:5px}.nm2 .a{top:15px;font-size:14px;font-weight:900;text-align:center;left:0;right:8px;color:#ffe9a8;text-shadow:0 2px 7px rgba(0,0,0,.9)}
-.nm2 .b{top:44px;font-size:8.5px;color:#f0e3bb}
+.nm2 .b{top:44px;font-size:9.5px;color:#ffe9a8;opacity:.85}
 .az{left:198px;top:545px;width:187px;height:70px;padding-left:0;background-color:rgba(6,46,26,.36)}
 .az .t{top:5px}.az .a{top:15px;font-size:8.8px;font-weight:800;text-align:center;left:8px;right:8px;line-height:1.45;color:#f7e6ae;text-shadow:0 2px 7px rgba(0,0,0,.9)}
-.az .b{top:46px;font-size:8px}
+.az .b{top:46px;font-size:9px;color:#ffe9a8;opacity:.85}
 .az .pb{right:6px;bottom:6px;width:22px;height:22px}
 .az .pb:after{left:8px;top:6px;border-left:7px solid #20180a;border-top:4px solid transparent;border-bottom:4px solid transparent}
 
@@ -113,6 +114,9 @@ html,body{background:#04120d}
 .nav>div{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;z-index:2}
 .nav svg{position:relative;width:20px;height:20px}
 .nav b{position:relative;font-size:9.5px;font-weight:900;color:#ffe9a8;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.nav>div:after{content:"";position:absolute;left:-2px;top:15px;bottom:15px;width:1px;z-index:1;
+  background:linear-gradient(180deg,transparent,rgba(242,213,133,.5) 30%,rgba(242,213,133,.5) 70%,transparent)}
+.nav>div:first-of-type:after{display:none}
 .nav .on{z-index:3;transform:translateY(-8px)}
 .nav .on:before{content:"";position:absolute;left:50%;top:-17px;width:104px;height:76px;margin-left:-52px;border-radius:50%;
   background:radial-gradient(circle at 50% 30%,#fffdf0,#ffeeb8 22%,#f2d585 48%,#d9b64a 74%,#a8801d 100%);
@@ -177,7 +181,7 @@ ICO_BOOK = ic('<path d="M12 5c-3-2-7-2-9-1v15c2-1 6-1 9 1 3-2 7-2 9-1V4c-2-1-6-1
 ICO_BEAD = ic('<circle cx="12" cy="12" r="7.5" fill="none" stroke="url(#ig)" stroke-width="1.6"/><circle cx="12" cy="4.5" r="1.7" fill="url(#ig)"/><circle cx="19" cy="12" r="1.7" fill="url(#ig)"/><circle cx="12" cy="19.5" r="1.7" fill="url(#ig)"/><circle cx="5" cy="12" r="1.7" fill="url(#ig)"/><circle cx="17" cy="7" r="1.7" fill="url(#ig)"/><circle cx="7" cy="17" r="1.7" fill="url(#ig)"/>')
 ICO_MORE = ic('<circle cx="6" cy="12" r="2" fill="url(#ig)"/><circle cx="12" cy="12" r="2" fill="url(#ig)"/><circle cx="18" cy="12" r="2" fill="url(#ig)"/>')
 
-HOME = f'''<div class="scr"><div class="bg" style="background-image:url(bg5.jpg)"></div>
+HOME = f'''<div class="scr"><div class="bg" style="background-image:url(bg6.jpg)"></div>
   <div class="topgear">{GEAR}</div>
   <div class="topmoon">{MOONBIG}</div>
   <div class="hijchip"><div class="t">التقويم الهجري</div><div class="v">١٣ رجب ١٤٤٨ هـ</div></div>
@@ -186,6 +190,7 @@ HOME = f'''<div class="scr"><div class="bg" style="background-image:url(bg5.jpg)
 
 
 
+  <div class="cdnbg"></div>
   <div class="cdn">
     <div class="p">الفجر</div>
     <div class="s">باقي على الأذان</div>
