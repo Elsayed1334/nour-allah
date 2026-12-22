@@ -10,6 +10,7 @@ html,body{background:#04120d}
      font-family:'Tajawal','Cairo',system-ui,sans-serif;direction:rtl}
 .scr div,.scr p,.scr span,.scr b,.scr img{position:absolute}
 .tiles>.tl,.tl b,.tl span,.tl svg{position:relative}
+.bgfade{left:0;top:352px;width:390px;height:80px;background:linear-gradient(180deg,rgba(7,26,16,0) 0%,rgba(7,26,16,.35) 42%,rgba(7,26,16,.82) 72%,#071a10 100%);pointer-events:none}
 .bg{left:0;top:0;width:390px;height:693px;background-size:100% 100%;background-repeat:no-repeat}
 .gd{background:linear-gradient(180deg,#fffbe6,#f2d585 28%,#d9b64a 60%,#9a7718);-webkit-background-clip:text;background-clip:text;color:transparent}
 .glow{filter:drop-shadow(0 0 12px rgba(217,182,74,.65)) drop-shadow(0 2px 5px rgba(0,0,0,.95))}
@@ -17,11 +18,11 @@ html,body{background:#04120d}
 /* ===== شاشة الرئيسية (العدّاد) ===== */
 .topgear{left:26px;top:28px;width:44px;height:44px}
 .topmoon{left:82px;top:28px;width:44px;height:44px}
-.hijchip{left:auto;right:52px;top:96px;width:160px;height:44px;background:none!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0;
+.hijchip{left:auto;right:52px;top:104px;width:160px;height:44px;background:none!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0;
   background:rgba(6,46,26,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   border:1.2px solid rgba(219,182,74,.8);box-shadow:inset 0 0 0 1px rgba(255,245,200,.16),0 6px 14px rgba(0,0,0,.45)}
 .hijchip .t{left:0;right:0;top:0;text-align:right;font-size:12.5px;font-weight:800;color:#ffeec2;-webkit-text-stroke:0.5px #000;text-shadow:0 2px 4px rgba(0,0,0,1),0 0 9px rgba(0,0,0,1),0 0 16px rgba(0,0,0,.95)}
-.hijchip .v{left:0;right:0;top:17px;text-align:right;font-size:9.5px;font-weight:900;color:#ffeec2;-webkit-text-stroke:0.6px #000;text-shadow:0 3px 5px rgba(0,0,0,1),0 0 10px rgba(0,0,0,1),0 0 20px rgba(0,0,0,.95)}
+.hijchip .v{left:0;right:0;top:25px;text-align:right;font-size:10px;font-weight:800;color:#fff6d8;-webkit-text-stroke:0.55px #000;text-shadow:0 3px 6px rgba(0,0,0,1),0 0 10px rgba(0,0,0,1),0 0 20px rgba(0,0,0,.98),0 0 28px rgba(0,0,0,.9)}
 .fullbtn{left:14px;top:28px;width:122px;height:26px;border-radius:14px;
   background:linear-gradient(180deg,rgba(255,251,230,.92),rgba(217,182,74,.92));border:1px solid #fffbe6;
   box-shadow:0 4px 10px rgba(0,0,0,.45)}
@@ -33,7 +34,7 @@ html,body{background:#04120d}
 .logochip span{right:46px;left:6px;top:27px;text-align:center;font-size:8px;color:#cfe6d8}
 .logochip img{left:auto;right:6px;top:6px;width:34px;height:34px;border-radius:9px}
 
-.cdn{left:0;top:132px;width:390px;height:146px;text-align:center;background:none}
+.cdn{left:0;top:146px;width:390px;height:146px;text-align:center;background:none}
 .cdn .p{left:0;right:0;top:4px;font-size:21px;font-weight:900;color:#ffeec2;-webkit-text-stroke:0.7px #000;
   text-shadow:0 2px 3px rgba(0,0,0,1),0 0 7px rgba(0,0,0,.95),0 1px 1px rgba(0,0,0,1)}
 .cdn .s{left:0;right:0;top:47px;font-size:11px;font-weight:700;color:#ffffff;-webkit-text-stroke:0.45px #000;text-shadow:0 2px 3px rgba(0,0,0,1),0 0 6px rgba(0,0,0,.95)}
@@ -203,7 +204,8 @@ ICO_BOOK = ic('<path d="M12 5c-3-2-7-2-9-1v15c2-1 6-1 9 1 3-2 7-2 9-1V4c-2-1-6-1
 ICO_BEAD = ic('<circle cx="12" cy="12" r="7.5" fill="none" stroke="url(#ig)" stroke-width="1.6"/><circle cx="12" cy="4.5" r="1.7" fill="url(#ig)"/><circle cx="19" cy="12" r="1.7" fill="url(#ig)"/><circle cx="12" cy="19.5" r="1.7" fill="url(#ig)"/><circle cx="5" cy="12" r="1.7" fill="url(#ig)"/><circle cx="17" cy="7" r="1.7" fill="url(#ig)"/><circle cx="7" cy="17" r="1.7" fill="url(#ig)"/>')
 ICO_MORE = ic('<circle cx="6" cy="12" r="2" fill="url(#ig)"/><circle cx="12" cy="12" r="2" fill="url(#ig)"/><circle cx="18" cy="12" r="2" fill="url(#ig)"/>')
 
-HOME = f'''<div class="scr"><div class="bg" style="background-image:url(bg6.jpg)"></div>
+HOME = f'''<div class="scr"><div class="bg" style="background-image:url(bg7.jpg)"></div>
+  <div class="bgfade"></div>
   <div class="topgear">{GEAR}</div>
   <div class="topmoon">{MOONBIG}</div>
   <div class="hijchip"><div class="t">١٣ رجب ١٤٤٨ هـ</div><div class="v">الثلاثاء ٢٢ ديسمبر ٢٠٢٦</div></div>
