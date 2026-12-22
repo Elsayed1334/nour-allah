@@ -499,3 +499,80 @@ span[style*="color:#d4af37"]{color:#6f5516 !important}
 
 /* عنوان الكارت: بدون شريط داكن — ذهبي غامق على فاتح */
 .card-title{background:transparent !important;color:#6f5516 !important;padding:0 0 8px !important}
+
+/* ===== الدفعة ٢ (٢٢ ديسمبر): الهوية الغامقة على كل الشاشات + نص كريمي واضح + إطارات ذهبية ===== */
+:root{--d-bg:#071a10;--d-card1:#0e4636;--d-card2:#0b3a2c;--d-cream:#f3ecd8;--d-gold:#ffd700}
+html,body{background:var(--d-bg)!important;color:var(--d-cream)!important}
+body::before{opacity:.16!important}
+/* الكروت */
+.card,.support-way,.mk-step,.mk-dua,.dhikr-card,.salat-card,.tsb-counter,.qibla-dial{background:linear-gradient(180deg,var(--d-card1),var(--d-card2))!important;border-color:#b8860b!important;color:var(--d-cream)!important}
+.card-title{color:var(--d-gold)!important}
+/* النصوص: كريمي كامل بدون شفافية */
+.src-list p,.about p,.about .ver,.reader-loading,.azkar-loading,.bismillah,.ayah-ref,.times-loc,.times-hijri,.radio-sub,.radio-state,.radio-now,.ls-state,.ls-rec,.ls-select,.mk-tab,.chip,.ah-item,.surah-item,.plat-item,.plat-item .nm,.plat-item .hd,.reader-info,.np-sub,.prealert-note,.qibla-msg,.qibla-deg,.rad-s,.ls-part,.maf-tx small,.hijri-today,.hijri-title,.dhikr-count,.dhikr-name,.salat-name,.salat-time,.salat-rk,.salat-note,.hs-t,.hs-s,.mtile,.zg-sub,.zg-line,.zo-body,.zo-title,.ayah-text,.t-name,.t-time,.time-row,.next{color:var(--d-cream)!important;opacity:1!important}
+.plat-item .hd{direction:ltr;unicode-bidi:embed;font-size:12.5px!important}
+.plat-item .nm{font-size:14.5px!important;font-weight:800!important}
+.src-list p{font-size:13.5px!important;line-height:1.95!important;font-weight:600!important}
+/* الأزرار والحقول */
+.search-box input,.zk-row input,.kh-row input,.city-row input,.habit-add input{background:#0b3a2c!important;color:var(--d-cream)!important;border-color:#b8860b!important}
+.search-box input::placeholder,.habit-add input::placeholder{color:#d9cfae!important;opacity:1!important}
+.btn.ghost{background:#0b3a2c!important;color:var(--d-cream)!important;border-color:#b8860b!important}
+/* بلاطات الأقسام: كل واحدة بإطار ذهبي مزخرف */
+.mtile{position:relative;background:linear-gradient(180deg,#0e4636,#0b3a2c)!important;border:1.5px solid #ffd700!important;border-radius:12px!important;font-weight:800!important;color:var(--d-cream)!important;padding:14px 8px!important}
+.mtile::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:4px;box-sizing:border-box;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'><g fill='none' stroke='%23ffe9a8' stroke-width='.7' opacity='.62'><path d='M4 .5 7.5 4 4 7.5 .5 4z'/><path d='M1.3 1.3h5.4v5.4H1.3z'/><path d='M0 0l8 8M8 0L0 8' opacity='.4'/></g></svg>"),linear-gradient(135deg,#8a5a12,#b8860b,#ffd700,#f5c518,#fff3b0,#f5c518,#ffd700,#b8860b,#8a5a12);
+ background-size:8px 8px,auto;background-repeat:repeat,no-repeat;background-origin:border-box;
+ -webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);-webkit-mask-clip:content-box,border-box;-webkit-mask-composite:xor;
+ mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);mask-clip:content-box,border-box;mask-composite:exclude}
+.mtile.on,.mtile:active{background:linear-gradient(180deg,#12684a,#0e5138)!important;color:#ffe6a8!important}
+/* الشريط السفلي */
+#bottomnav{background:rgba(5,26,16,.98)!important;border-top-color:#b8860b!important}
+.nav-btn{color:var(--d-cream)!important}
+.nav-btn.active{color:var(--d-gold)!important}
+.nav-btn.active::after{display:none!important}
+/* عناصر كانت فاتحة */
+.azkar-cat{background:#0b3a2c!important;color:var(--d-cream)!important;border-color:#b8860b!important}
+.tsb-counter{color:var(--d-cream)!important}
+.qibla-dial{color:var(--d-cream)!important}
+.bank-card,.bank-row{background:#0b3a2c!important;color:var(--d-cream)!important;border-color:#b8860b!important}
+/* نص المحتوى داخل الكروت والبلاطات: كريمي كامل (الاستثناءات بعدها) */
+.card p,.card span,.card div,.card b,.card small,.card li,.card label,.card em,.card strong,.card a:not(.btn),
+.mtile span,.mtile b,.mtile .mt-t,.mtile .mt-ic,
+.home-sec .hs-t,.home-sec .hs-s,.home-sec span{color:var(--d-cream)!important;opacity:1!important}
+/* الاستثناءات: العناوين ذهبية، والأزرار الذهبية نصها غامق، والأرقام ذهبية */
+.card .card-title,.card .card-title *,.mtile.on span{color:var(--d-gold)!important}
+.card .btn,.card .btn *,.btn.gold,.btn.gold *{color:#0a3527!important}
+.card .t-time,.card .salat-time,.card .zk-amount,.card .qibla-deg,.card .next,.card .zk-num{color:var(--d-gold)!important}
+/* ===== توحيد الهيدر: نفس شريط الرئيسية في كل الشاشات ===== */
+body:not(.home-active) #topbar{position:relative!important;height:48px!important;min-height:48px!important;max-height:48px!important;display:block!important;overflow:visible!important;
+ background-image:linear-gradient(180deg,rgba(10,60,36,.97),rgba(6,30,19,.98)),linear-gradient(135deg,#8a5a12,#ffd85e,#f7c53b,#fff3b0,#e0a92c,#8a5a12)!important;
+ background-origin:padding-box,border-box!important;background-clip:padding-box,border-box!important;background-repeat:no-repeat!important;
+ border:2px solid transparent!important;border-radius:0 0 16px 16px!important;
+ box-shadow:inset 0 0 0 1px rgba(255,243,176,.8),0 4px 12px rgba(0,0,0,.6)!important;z-index:6!important}
+body:not(.home-active) #topbar .zhdr-top{display:block!important;padding:0!important;height:48px!important;min-height:0!important;border:0!important;background:transparent!important}
+body:not(.home-active) #topbar .zhdr-mark{display:none!important}
+body:not(.home-active) #topbar .zhdr-brand{position:absolute!important;right:8px!important;top:50%!important;transform:translateY(-50%)!important;
+ display:flex!important;align-items:center!important;gap:5px!important;height:34px!important;padding:0 6px!important;border-radius:10px!important;
+ background:rgba(16,104,58,.6)!important;border:1px solid rgba(240,200,120,.8)!important;min-width:0!important}
+body:not(.home-active) #topbar .zhdr-brand .brand{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important}
+body:not(.home-active) #topbar .brand-logo{width:26px!important;height:26px!important;border-radius:7px!important}
+body:not(.home-active) #topbar .brand-name{font-size:11.5px!important;font-weight:900!important;color:#f7e6ae!important;line-height:1.08!important;text-shadow:0 1px 4px #000!important}
+body:not(.home-active) #topbar .zbrand-sub{font-size:7.5px!important;color:#cfe6d8!important;line-height:1.08!important}
+body:not(.home-active) #topbar .zhdr-side{position:absolute!important;left:8px!important;top:50%!important;transform:translateY(-50%)!important;
+ margin:0!important;padding:0!important;height:auto!important;min-height:0!important;display:flex!important;align-items:center!important}
+body:not(.home-active) #topbar .zhdr-topline{display:flex!important;align-items:center!important;gap:0!important;padding:0!important;height:auto!important;margin:0!important}
+body:not(.home-active) #topbar .hdr-city,body:not(.home-active) #topbar .zhdr-clock{display:none!important}
+body:not(.home-active) #topbar #langBtn{position:static!important;display:flex!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
+ border-radius:50%!important;align-items:center!important;justify-content:center!important;font-size:11px!important;font-weight:900!important;padding:0!important;margin:0!important;
+ background:rgba(212,175,55,.3)!important;border:1.5px solid rgba(240,200,120,.9)!important;color:#fff3d0!important}
+body:not(.home-active) #topbar .zhdr-dhikr{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+ padding:0!important;margin:0!important;border:0!important;background:transparent!important;width:auto!important;max-width:60%!important;text-align:center!important}
+body:not(.home-active) #topbar .hdr-dhikr{font-size:12.5px!important;font-weight:900!important;color:#fff6d8!important;text-shadow:0 1px 4px #000!important;white-space:nowrap!important}
+body:not(.home-active) #topbar .brand{display:flex!important;flex-direction:row!important;align-items:center!important;gap:5px!important;line-height:1.05!important}
+body:not(.home-active) #topbar .brand>div{display:flex!important;flex-direction:column!important;justify-content:center!important}
+body:not(.home-active) #topbar .zhdr-brand{overflow:hidden!important}
+body:not(.home-active) #topbar .brand{display:grid!important;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:5px!important;row-gap:1px!important;align-items:center!important}
+body:not(.home-active) #topbar .brand-logo{grid-row:1/3!important;grid-column:1!important}
+body:not(.home-active) #topbar .brand-name{grid-row:1!important;grid-column:2!important}
+body:not(.home-active) #topbar .zbrand-sub{grid-row:2!important;grid-column:2!important;margin-top:0!important}
+body:not(.home-active) #topbar .bn-wrap{display:flex!important;flex-direction:column!important;justify-content:center!important;line-height:1.05!important}
+body:not(.home-active) #topbar .brand{display:flex!important;flex-direction:row!important;align-items:center!important;gap:5px!important}
