@@ -352,7 +352,8 @@ function heroFit(){
  const pw=w.clientWidth||window.innerWidth, s=Math.min(pw/390,1.6);
  const nv=document.getElementById('bottomnav'), sd=document.querySelector('.zsadaqa');
  const nh=nv?nv.getBoundingClientRect().height:56, sh=sd?sd.getBoundingClientRect().height:0;
- const avail=Math.max(490,(window.innerHeight||720)-nh-sh-18);
+ const ub=document.getElementById('nourUpd'), uh=ub?(ub.getBoundingClientRect().height+24):0;
+ const avail=Math.max(490,(window.innerHeight||720)-nh-sh-18-uh);
  const H=Math.round(avail/s);
  h.style.height=H+'px';
  const bg=h.querySelector('.nh-bg'); if(bg) bg.style.height=Math.round(H*1.29)+'px';

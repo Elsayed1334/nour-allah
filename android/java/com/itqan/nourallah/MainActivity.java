@@ -68,7 +68,8 @@ public class MainActivity extends Activity {
                       + "box-shadow:0 4px 12px rgba(0,0,0,.25)';"
                       + "b.onclick=function(){try{NourApp.refresh();}catch(e){}};"
                       + "var sd=document.querySelector('.zsadaqa');"
-                      + "if(sd&&sd.parentNode){sd.parentNode.insertBefore(b,sd);}else{document.body.appendChild(b);}})()", null);
+                      + "if(sd&&sd.parentNode){sd.parentNode.insertBefore(b,sd);}else{document.body.appendChild(b);}"
+                      + "try{if(window.heroFit)heroFit();}catch(e){}})()", null);
                 }
             }
         });
