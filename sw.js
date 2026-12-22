@@ -1,4 +1,4 @@
-const CACHE='nour-v111';
+const CACHE='nour-v112';
 const SHELL=[
   './','./index.html','./style.css?v=36','./zakan.css?v=6','./zakan.js?v=4','./app.js?v=47','./plus2.js?v=48','./manifest.json',
   './img/icon-192.png','./img/icon-512.png','./img/kaaba.webp','./img/kaaba-card.webp','./img/masjid-nabawi.webp',
@@ -36,9 +36,11 @@ self.addEventListener('fetch',e=>{
   }
   // بيانات السور والبحث: الذاكرة أولاً ثم الشبكة مع التخزين
   if(url.pathname.includes('/data/')){
-    e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||fetch(e.request).then(r=>{
-      const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return r;
-    })));
+    // بيانات: الشبكة أولاً (عشان أي تحديث في المحتوى يوصل فورًا) والكاش احتياطي أوفلاين
+    e.respondWith(fetch(e.request).then(r=>{
+      if(r&&r.ok){const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{})}
+      return r;
+    }).catch(()=>caches.match(e.request,{ignoreSearch:true})));
     return;
   }
   e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(r=>{if(r.ok){const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{})}return r;})));
