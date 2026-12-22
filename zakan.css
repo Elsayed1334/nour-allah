@@ -636,3 +636,4 @@ input::placeholder,textarea::placeholder,.city-row input::placeholder,.zk-row in
  background:#0b3a2c!important;background-image:none!important;border:1px solid #b8860b!important;box-shadow:none!important}
 .ayah-block *,.ayah-box *,.mushaf-page *,.m-page *,.qpage *,.tafsir-box *,.ayah-card *,.ayah-text{color:var(--d-cream)!important}
 .ayah-num,.ayah-no,.ayah-block .num,.ayah-num span{background:transparent!important;color:#ffd700!important;border-color:#b8860b!important}
+.dhikr-count,.dhikr-count *,.dhikr-count.done{background-image:linear-gradient(180deg,#efd9a0,#c9a227)!important;background-color:#c9a227!important;color:#0a3527!important;border-color:#e3c766!important;opacity:1!important}
