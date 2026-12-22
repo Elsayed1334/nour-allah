@@ -11,22 +11,23 @@ html,body{background:#04120d}
 .gd{background:linear-gradient(180deg,#fffbe6,#f2d585 30%,#d9b64a 62%,#9a7718);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ================= HOME ================= */
-.hdrcover{left:0;top:0;width:390px;height:56px;background:linear-gradient(180deg,#04180f 0 80%,rgba(4,24,15,.95) 90%,rgba(4,24,15,0) 100%)}
+.hdrcover{left:0;top:0;width:390px;height:58px;background:linear-gradient(180deg,#04180f 0 78%,rgba(4,24,15,.95) 90%,rgba(4,24,15,0) 100%)}
+.hdrr{right:0;top:0;width:210px;height:100px;background:linear-gradient(180deg,#04180f 0 88%,rgba(4,24,15,.96) 94%,rgba(4,24,15,0) 100%);z-index:1}
 
 /* ================= TIMES ================= */
-.tbar{left:0;top:0;width:390px;height:36px;background:#04170f;
+.tbar{left:0;top:0;width:390px;height:36px;background:#04170f;z-index:6;
   border-bottom:1.4px solid rgba(219,182,74,.55);display:flex;align-items:center;justify-content:center}
 .tbar span{position:relative;font-size:13px;font-weight:800;color:#f2d585}
 
 .minihij{left:236px;top:26px;width:150px;height:60px;border-radius:13px;
-  background:rgba(6,46,26,.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.1px solid rgba(219,182,74,.75);
+  background:rgba(6,46,26,.70);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.1px solid rgba(219,182,74,.75);
   box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,245,200,.18);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .minihij .t{position:relative;font-size:9.5px;color:#bfe0cc;font-weight:700}
 .minihij .v{position:relative;font-size:11px;color:#f7e6ae;font-weight:900}
 
 .cd{left:16px;top:130px;width:358px;height:94px;border-radius:20px;padding:7px 10px 9px;text-align:center;
-  background:rgba(6,46,26,.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.2px solid rgba(219,182,74,.8);
+  background:rgba(6,46,26,.70);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.2px solid rgba(219,182,74,.8);
   box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,245,200,.22),inset 0 0 26px rgba(0,0,0,.45)}
 .cd:before{content:"";position:absolute;inset:5px;border:1px solid rgba(217,182,74,.4);border-radius:14px}
 .cd .p{position:relative;font-size:15px;font-weight:900;color:#f7e6ae}
@@ -36,7 +37,7 @@ html,body{background:#04120d}
 
 .tiles{left:5px;top:374px;width:380px;height:63px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;direction:rtl}
 .tl{position:relative;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  background:rgba(6,46,26,.58);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1.1px solid rgba(219,182,74,.7);
+  background:rgba(6,46,26,.70);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1.1px solid rgba(219,182,74,.7);
   box-shadow:inset 0 0 0 1px rgba(255,245,200,.12),inset 0 0 14px rgba(0,0,0,.45)}
 .tl.on{background:linear-gradient(160deg,#fffbe6,#f2d585 40%,#d9b64a 78%,#a8801d);border-color:#fffbe6;
   box-shadow:0 4px 14px rgba(217,182,74,.45)}
@@ -45,7 +46,7 @@ html,body{background:#04120d}
 .tl.on b,.tl.on span{color:#20180a}
 .tl svg{position:relative;width:15px;height:15px}
 
-.card{position:absolute;border-radius:16px;background:rgba(6,46,26,.58);
+.card{position:absolute;border-radius:16px;background:rgba(6,46,26,.70);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border:1.2px solid rgba(219,182,74,.82);
   box-shadow:0 8px 18px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,245,200,.22),inset 0 0 22px rgba(0,0,0,.4)}
@@ -89,8 +90,7 @@ html,body{background:#04120d}
 .az .b{position:relative;font-size:8px;color:#c9b06a;margin-top:1px}
 </style></head><body><div class="scr" style="background-image:url(times_ref.jpg)">
   <div class="tbar"><span>مواقيت الصلاة</span></div>
-
-  <div class="minihij"><div class="t">التقويم الهجري</div><div class="v">١٣ رجب ١٤٤٨ هـ</div></div>
+  <div class="hdrr"></div>
 
   <div class="cd">
     <div class="p">الفجر</div>
@@ -103,7 +103,7 @@ html,body{background:#04120d}
     <div class="tl on"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset=".4" stop-color="#f2d585"/><stop offset="1" stop-color="#a8801d"/></linearGradient></defs><path d="M16 3a9 9 0 100 18 7 7 0 010-18z" fill="url(#ig)"/></svg><b>الفجر</b><span>05:34</span></div>
     <div class="tl"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset=".4" stop-color="#f2d585"/><stop offset="1" stop-color="#a8801d"/></linearGradient></defs><circle cx="12" cy="12" r="5" fill="url(#ig)"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round"/></svg><b>الظهر</b><span>12:12</span></div>
     <div class="tl"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset=".4" stop-color="#f2d585"/><stop offset="1" stop-color="#a8801d"/></linearGradient></defs><circle cx="12" cy="12" r="5" fill="url(#ig)"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round"/></svg><b>العصر</b><span>15:05</span></div>
-    <div class="tl"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset=".4" stop-color="#f2d585"/><stop offset="1" stop-color="#a8801d"/></linearGradient></defs><path d="M3 18h18" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round"/><path d="M7 18a5 5 0 0110 0" fill="none" stroke="url(#ig)" stroke-width="2"/></svg><b>المغرب</b><span>17:24</span></div>
+    <div class="tl"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset=".4" stop-color="#f2d585"/><stop offset="1" stop-color="#a8801d"/></linearGradient></defs><path d="M12 5c2.6 0 4.4 2 4.4 4.4H7.6C7.6 7 9.4 5 12 5z" fill="url(#ig)"/><rect x="6.6" y="10.4" width="10.8" height="8.6" rx="1.2" fill="url(#ig)"/><path d="M12 19v2" stroke="url(#ig)" stroke-width="1.8"/><path d="M4.4 19V11M19.6 19V11" stroke="url(#ig)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4.4" cy="9.6" r="1.5" fill="url(#ig)"/><circle cx="19.6" cy="9.6" r="1.5" fill="url(#ig)"/></svg><b>المغرب</b><span>17:24</span></div>
     <div class="tl"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset=".4" stop-color="#f2d585"/><stop offset="1" stop-color="#a8801d"/></linearGradient></defs><path d="M16 3a9 9 0 100 18 7 7 0 010-18z" fill="url(#ig)"/></svg><b>العشاء</b><span>18:54</span></div>
   </div>
 
