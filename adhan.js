@@ -9,15 +9,22 @@ function LS(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse
 function S(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 
 const MUEZZINS=[
- {id:'beautiful',name:'أذان هادئ (تسجيل مستقل)',file:'audio/adhan/beautiful.mp3',lic:'CC0 1.0 — Adam-synagda، ويكيميديا كومنز'},
- {id:'sabah',name:'أذان الشيخ صباح فخري',file:'audio/adhan/sabah.mp3',lic:'ملك عام (Public domain) — ويكيميديا كومنز'},
- {id:'aaqib',name:'أذان عاقب عزيز',file:'audio/adhan/aaqib.mp3',lic:'CC0 1.0 — Atcovi، ويكيميديا كومنز'},
- {id:'makkah',name:'أذان الحرم المكي — المغرب',file:'audio/adhan/makkah.mp3',lic:'CC BY 3.0 — 3omar Faruq، ويكيميديا كومنز'}
+ {id:'mulla',name:'الشيخ علي أحمد ملا',place:'الحرم المكي',group:'haramain',file:'audio/adhan/makkah-mulla.mp3',dur:69,lic:'أرشيف الإنترنت — تسجيل موزّع مجانًا'},
+ {id:'khuj-dhuhr',name:'الشيخ توفيق خوج',place:'الحرم المكي — أذان الظهر',group:'haramain',file:'audio/adhan/makkah-khuj-dhuhr.mp3',dur:161,lic:'أرشيف الإنترنت — تسجيل موزّع مجانًا'},
+ {id:'khuj-maghrib',name:'الشيخ توفيق خوج',place:'الحرم المكي — أذان المغرب',group:'haramain',file:'audio/adhan/makkah-khuj-maghrib.mp3',dur:165,lic:'أرشيف الإنترنت — تسجيل موزّع مجانًا'},
+ {id:'bukhari',name:'الشيخ سعود بخاري',place:'المسجد النبوي — أذان الفجر',group:'haramain',file:'audio/adhan/madinah-bukhari-fajr.mp3',dur:267,fajr:true,lic:'أرشيف الإنترنت — تسجيل موزّع مجانًا'},
+ {id:'husary',name:'الشيخ محمود خليل الحصري',place:'مصر',group:'egypt',file:'audio/adhan/egypt-husary.mp3',dur:131,lic:'أرشيف الإنترنت — تسجيل موزّع مجانًا'},
+ {id:'ali-mahmoud',name:'الشيخ علي محمود',place:'مصر',group:'egypt',file:'audio/adhan/egypt-ali-mahmoud.mp3',dur:149,lic:'أرشيف الإنترنت — تسجيل موزّع مجانًا'},
+ {id:'afasy',name:'الشيخ مشاري راشد العفاسي',place:'الكويت',group:'famous',file:'audio/adhan/famous-afasy.mp3',dur:281,lic:'أرشيف الإنترنت — تسجيل موزّع مجانًا'},
+ {id:'afasy-fajr',name:'الشيخ مشاري راشد العفاسي',place:'الكويت — أذان الفجر',group:'famous',file:'audio/adhan/famous-afasy-fajr.mp3',dur:305,fajr:true,lic:'أرشيف الإنترنت — تسجيل موزّع مجانًا'},
+ {id:'emadi',name:'الشيخ أحمد العمادي',place:'قطر',group:'famous',file:'audio/adhan/famous-emadi.mp3',dur:181,lic:'أرشيف الإنترنت — تسجيل موزّع مجانًا'},
+ {id:'yusuf-islam',name:'يوسف إسلام',place:'أذان بالإنجليزية',group:'famous',file:'audio/adhan/famous-yusuf-islam.mp3',dur:99,lic:'أرشيف الإنترنت — تسجيل موزّع مجانًا'}
 ];
 const PRAYERS=[{id:'fajr',n:'الفجر'},{id:'dhuhr',n:'الظهر'},{id:'asr',n:'العصر'},{id:'maghrib',n:'المغرب'},{id:'isha',n:'العشاء'}];
 
-let cfg=LS('nour_adhan_cfg',{on:false,muezzin:'beautiful',prayers:{fajr:true,dhuhr:false,asr:false,maghrib:true,isha:false}});
+let cfg=LS('nour_adhan_cfg',{on:false,muezzin:'mulla',prayers:{fajr:true,dhuhr:false,asr:false,maghrib:true,isha:false}});
 if(!cfg.prayers) cfg.prayers={fajr:true,dhuhr:false,asr:false,maghrib:true,isha:false};
+if(!MUEZZINS.some(function(m){return m.id===cfg.muezzin;})) cfg.muezzin='mulla';
 let audio=null, playing=null;
 
 const NAME2KEY={'الفجر':'fajr','الظهر':'dhuhr','العصر':'asr','المغرب':'maghrib','العشاء':'isha'};
@@ -74,6 +81,32 @@ function exactBlock(){
  '<button class="btn gold" id="adhanExactBtn" style="width:auto;padding:8px 14px">اسمح بالمنبهات الدقيقة</button></div>';
 }
 
+let adhanFilter='all', adhanQuery='';
+function fmtDur(sec){var m=Math.floor(sec/60),s2=Math.round(sec%60);return m+':'+String(s2).padStart(2,'0');}
+function fillList(){
+ var box=$('#adhanMuezzins'); if(!box) return;
+ var q=adhanQuery;
+ var rows=MUEZZINS.filter(function(m){
+  if(adhanFilter!=='all'&&m.group!==adhanFilter) return false;
+  if(!q) return true;
+  return (m.name+' '+m.place).indexOf(q)>-1;
+ });
+ if(!rows.length){ box.innerHTML='<div class="radio-sub" style="padding:10px">مفيش نتيجة للبحث ده.</div>'; return; }
+ box.innerHTML=rows.map(function(m){
+  var sel=cfg.muezzin===m.id;
+  return '<div class="mu-row'+(sel?' sel':'')+'">'+
+   '<div class="mu-info"><div class="mu-name">'+esc(m.name)+(m.fajr?' <span class="mu-badge">فجر</span>':'')+'</div>'+
+   '<div class="mu-place">'+esc(m.place)+'</div>'+
+   '<div class="mu-dur" dir="ltr">'+fmtDur(m.dur)+'</div></div>'+
+   '<div class="mu-actions">'+
+   '<button class="mu-btn" data-play="'+m.id+'" aria-label="استماع">'+(playing===m.id?'❚❚':'▶')+'</button>'+
+   '<a class="mu-btn" href="'+m.file+'" download aria-label="تحميل">⬇</a>'+
+   '<button class="mu-btn'+(sel?' on':'')+'" data-pick="'+m.id+'">'+(sel?'مختار':'اختار')+'</button>'+
+   '</div></div>';
+ }).join('');
+ box.querySelectorAll('[data-play]').forEach(function(b){b.onclick=function(){play(b.dataset.play);};});
+ box.querySelectorAll('[data-pick]').forEach(function(b){b.onclick=function(){cfg.muezzin=b.dataset.pick;saveCfg();render();};});
+}
 function render(){
  let box=$('#adhanBox');
  if(!box){
@@ -88,11 +121,14 @@ function render(){
  '<div><b>تشغيل الأذان</b><div class="radio-sub" style="margin:0">يشتغل في وقت كل صلاة مفعّلة تحت</div></div>'+
  '<button class="chip toggle '+(cfg.on?'on':'')+'" id="adhanMaster">'+(cfg.on?'مفعّل':'مقفول')+'</button>'+
  '</div>'+
- MUEZZINS.map(m=>'<div style="display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:8px;border-radius:12px;background:rgba(0,0,0,.04);border:1px solid '+(cfg.muezzin===m.id?'rgba(201,162,39,.7)':'rgba(0,0,0,.08)')+'">'+
- '<button class="btn ghost" data-play="'+m.id+'" style="width:auto;padding:8px 12px">'+(playing===m.id?'':'▶')+'</button>'+
- '<div style="flex:1"><div style="font-weight:700">'+esc(m.name)+'</div><div class="radio-sub" style="margin:0;font-size:11px;opacity:.7">'+esc(m.lic)+'</div></div>'+
- '<button class="btn '+(cfg.muezzin===m.id?'':'ghost')+'" data-pick="'+m.id+'" style="width:auto;padding:8px 12px">'+(cfg.muezzin===m.id?'مختار':'اختار')+'</button>'+
- '</div>').join('')+
+ '<div class="adhan-filters" id="adhanFilters">'+
+ '<button class="chip toggle '+(adhanFilter==='all'?'on':'')+'" data-f="all">الكل</button>'+
+ '<button class="chip toggle '+(adhanFilter==='haramain'?'on':'')+'" data-f="haramain">الحرمين</button>'+
+ '<button class="chip toggle '+(adhanFilter==='egypt'?'on':'')+'" data-f="egypt">مصر</button>'+
+ '<button class="chip toggle '+(adhanFilter==='famous'?'on':'')+'" data-f="famous">مشاهير</button>'+
+ '</div>'+
+ '<div class="search-box" style="margin:10px 0"><input type="search" id="adhanSearch" placeholder="ابحث باسم المؤذن أو البلد…" autocomplete="off" value="'+esc(adhanQuery)+'"></div>'+
+ '<div id="adhanMuezzins"></div>'+
  '<div class="card-title" style="margin-top:14px">الصلاة اللي هيشتغل فيها</div>'+
  '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0">'+
  PRAYERS.map(p=>'<button class="chip toggle '+(cfg.prayers[p.id]?'on':'')+'" data-p="'+p.id+'">'+p.n+'</button>').join('')+
@@ -110,6 +146,10 @@ function render(){
  box.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
  box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{ cfg.muezzin=b.dataset.pick; saveCfg(); render(); });
  box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ cfg.prayers[b.dataset.p]=!cfg.prayers[b.dataset.p]; saveCfg(); render(); });
+ box.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ adhanFilter=b.dataset.f; render(); });
+ const sb=$('#adhanSearch');
+ if(sb){ sb.oninput=()=>{ adhanQuery=sb.value.trim(); fillList(); }; }
+ fillList();
  const st=$('#adhanState');
  if(st && !st.textContent) st.textContent='الإعدادات بتتحفظ تلقائيًا.';
 }

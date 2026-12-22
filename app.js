@@ -637,10 +637,16 @@ $('#qiblaStart').onclick=async()=>{
 
 /* ---------- المؤذن ---------- */
 const MUADHINS=[
- {id:'mulla',name:'الشيخ علي أحمد ملا',desc:'مؤذن المسجد الحرام — أذان الفجر',file:'audio/adhan-mulla.mp3'},
- {id:'esam',name:'الشيخ عصام علي خان',desc:'مؤذن المسجد الحرام — أذان الظهر',file:'audio/adhan-esam.mp3'},
- {id:'kurdi',name:'أحمد الكردي',desc:'بمقام كرد',file:'audio/adhan-kurdi.mp3'},
- {id:'haddad',name:'أحمد الحداد',desc:'مؤذن — مقام البيات',file:'audio/adhan-haddad.mp3'}
+ {id:'mulla',name:'الشيخ علي أحمد ملا',desc:'الحرم المكي',file:'audio/adhan/makkah-mulla.mp3'},
+ {id:'khuj-dhuhr',name:'الشيخ توفيق خوج',desc:'الحرم المكي — أذان الظهر',file:'audio/adhan/makkah-khuj-dhuhr.mp3'},
+ {id:'khuj-maghrib',name:'الشيخ توفيق خوج',desc:'الحرم المكي — أذان المغرب',file:'audio/adhan/makkah-khuj-maghrib.mp3'},
+ {id:'bukhari',name:'الشيخ سعود بخاري',desc:'المسجد النبوي — أذان الفجر',file:'audio/adhan/madinah-bukhari-fajr.mp3'},
+ {id:'husary',name:'الشيخ محمود خليل الحصري',desc:'مصر',file:'audio/adhan/egypt-husary.mp3'},
+ {id:'ali-mahmoud',name:'الشيخ علي محمود',desc:'مصر',file:'audio/adhan/egypt-ali-mahmoud.mp3'},
+ {id:'afasy',name:'الشيخ مشاري راشد العفاسي',desc:'الكويت',file:'audio/adhan/famous-afasy.mp3'},
+ {id:'afasy-fajr',name:'الشيخ مشاري راشد العفاسي',desc:'الكويت — أذان الفجر',file:'audio/adhan/famous-afasy-fajr.mp3'},
+ {id:'emadi',name:'الشيخ أحمد العمادي',desc:'قطر',file:'audio/adhan/famous-emadi.mp3'},
+ {id:'yusuf-islam',name:'يوسف إسلام',desc:'أذان بالإنجليزية',file:'audio/adhan/famous-yusuf-islam.mp3'}
 ];
 let adhanAudio=null,playingId=null;
 function renderAdhan(){
