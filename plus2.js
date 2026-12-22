@@ -448,6 +448,7 @@ function bindCity(){
  btn.onclick=async()=>{
  const city=$('#cityInput').value.trim();
  if(city.length<2)return;
+ try{localStorage.setItem('nour_city',city);}catch(e){}
  btn.disabled=true; btn.textContent='جارٍ الجلب…';
  try{
  const d0=new Date();
