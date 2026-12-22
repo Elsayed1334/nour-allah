@@ -356,6 +356,8 @@ function heroFit(){
  const H=Math.round(avail/s);
  h.style.height=H+'px';
  const bg=h.querySelector('.nh-bg'); if(bg) bg.style.height=Math.round(H*1.29)+'px';
+ h.style.position='absolute'; h.style.top='0'; h.style.left='50%'; h.style.margin='0 0 0 -195px';
+ h.style.transformOrigin='top center';
  h.style.transform='scale('+s+')';
  w.style.height=(H*s)+'px';
 }

@@ -62,12 +62,13 @@ public class MainActivity extends Activity {
                         "(function(){if(document.getElementById('nourUpd'))return;"
                       + "var b=document.createElement('button');b.id='nourUpd';"
                       + "b.textContent='\\u27F3 \\u062A\\u062D\\u062F\\u064A\\u062B';"
-                      + "b.style.cssText='position:fixed;bottom:96px;left:12px;z-index:9999;"
+                      + "b.style.cssText='display:block;width:calc(100% - 28px);margin:14px auto 10px;"
                       + "background:linear-gradient(180deg,#efd9a0,#c9a227);color:#0a3527;border:0;"
-                      + "border-radius:999px;padding:9px 14px;font:700 12px system-ui;"
+                      + "border-radius:999px;padding:11px 14px;font:700 13px system-ui;"
                       + "box-shadow:0 4px 12px rgba(0,0,0,.25)';"
                       + "b.onclick=function(){try{NourApp.refresh();}catch(e){}};"
-                      + "document.body.appendChild(b);})()", null);
+                      + "var sd=document.querySelector('.zsadaqa');"
+                      + "if(sd&&sd.parentNode){sd.parentNode.insertBefore(b,sd);}else{document.body.appendChild(b);}})()", null);
                 }
             }
         });
