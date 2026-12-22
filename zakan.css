@@ -615,3 +615,15 @@ input::placeholder,textarea::placeholder,.city-row input::placeholder,.zk-row in
 .btn.gold:hover,.btn.gold:active{filter:brightness(1.06)}
 #adhanBox .mu-btn:hover{background:#12684a}
 #adhanBox .mu-btn.on:hover{background:linear-gradient(180deg,#f6e4b4,#d4ad2e)}
+/* الدفعة ٢ (ج): كروت لسه فاتحة في صفحات الأقسام — تتغمّق زي باقي الموقع */
+.rem-item,.tah-prog,.surah-item,.wd-card,.mir-card,.maf-item,.mk-tab,.tsb-goal,.tsb-bar,
+.tah-prog *,.surah-item *,.wd-card *,.mir-card *,.maf-item *,.mk-tab *,.tsb-goal *{
+ background-image:none!important;background-color:#0e4636!important;color:var(--d-cream)!important;border-color:#b8860b!important}
+.surah-item,.wd-card,.mir-card,.maf-item,.mk-tab,.tsb-goal,.rem-item,.tah-prog{border:1px solid #b8860b!important}
+.mk-tab.active,.tsb-goal.active,.hcell.today{background:linear-gradient(180deg,#efd9a0,#c9a227)!important;color:#0a3527!important}
+.mk-tab.active *,.tsb-goal.active *,.hcell.today *{color:#0a3527!important}
+#view-wird input,#view-hadithlib input,#view-hadithlib select,#view-mawarith input,#view-adhan input{
+ background:#0b3a2c!important;color:var(--d-cream)!important;border-color:#b8860b!important}
+#view-reader button{background:#0b3a2c!important;color:var(--d-cream)!important;border:1px solid #b8860b!important}
+#view-home2 span{color:var(--d-cream)!important}
+#view-home2 .zt.on,#view-home2 .zt.on *,#view-home2 .zo-btn,#view-home2 .zo-btn *{color:#0a3527!important}
