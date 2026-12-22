@@ -114,7 +114,7 @@ function todayLine(){
  $('#todayLine').textContent=hj?hj:d.toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'});
  const g=$('#todayGreg');
  const hd1=document.getElementById('hDate1'),hd2=document.getElementById('hDate2');
- if(hd1)hd1.textContent=(hj?hj:d.toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'}));
+ if(hd1)hd1.textContent=(hj?hj.replace(/^[^،,]*[،,]\s*/,''):d.toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'}));
  if(hd2)hd2.textContent=d.toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  if(g) g.textContent=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
@@ -342,7 +342,7 @@ function heroFit(){
  const pw=w.clientWidth||window.innerWidth, s=Math.min(pw/390,1.6);
  const nv=document.getElementById('bottomnav'), sd=document.querySelector('.zsadaqa');
  const nh=nv?nv.getBoundingClientRect().height:56, sh=sd?sd.getBoundingClientRect().height:0;
- const avail=Math.max(520,(window.innerHeight||720)-nh-sh);
+ const avail=Math.max(490,(window.innerHeight||720)-nh-sh-18);
  const H=Math.round(avail/s);
  h.style.height=H+'px';
  const bg=h.querySelector('.nh-bg'); if(bg) bg.style.height=H+'px';
