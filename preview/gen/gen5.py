@@ -3,10 +3,14 @@ import io, os
 CSS = r'''
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#04120d}
-.scr{position:relative;width:390px;height:693px;overflow:hidden;background-size:100% 100%;background-repeat:no-repeat;
+.scr{position:relative;width:390px;height:693px;overflow:hidden;background-repeat:no-repeat;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'><path d='M3 88V26C3 13 13 3 26 3h62' fill='none' stroke='%23c9a13f' stroke-width='2.6'/><path d='M12 88V32c0-11 9-20 20-20h56' fill='none' stroke='%23f0cf82' stroke-width='1.6'/><path d='M26 26c8 0 14 6 14 14' fill='none' stroke='%23ffe9a8' stroke-width='1.4'/><circle cx='26' cy='26' r='3' fill='%23ffe9a8'/><path d='M40 3c0 6 4 10 10 10' fill='none' stroke='%23f0cf82' stroke-width='1.2'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'><path d='M3 88V26C3 13 13 3 26 3h62' fill='none' stroke='%23c9a13f' stroke-width='2.6'/><path d='M12 88V32c0-11 9-20 20-20h56' fill='none' stroke='%23f0cf82' stroke-width='1.6'/><path d='M26 26c8 0 14 6 14 14' fill='none' stroke='%23ffe9a8' stroke-width='1.4'/><circle cx='26' cy='26' r='3' fill='%23ffe9a8'/><path d='M40 3c0 6 4 10 10 10' fill='none' stroke='%23f0cf82' stroke-width='1.2'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'><path d='M3 88V26C3 13 13 3 26 3h62' fill='none' stroke='%23c9a13f' stroke-width='2.6'/><path d='M12 88V32c0-11 9-20 20-20h56' fill='none' stroke='%23f0cf82' stroke-width='1.6'/><path d='M26 26c8 0 14 6 14 14' fill='none' stroke='%23ffe9a8' stroke-width='1.4'/><circle cx='26' cy='26' r='3' fill='%23ffe9a8'/><path d='M40 3c0 6 4 10 10 10' fill='none' stroke='%23f0cf82' stroke-width='1.2'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'><path d='M3 88V26C3 13 13 3 26 3h62' fill='none' stroke='%23c9a13f' stroke-width='2.6'/><path d='M12 88V32c0-11 9-20 20-20h56' fill='none' stroke='%23f0cf82' stroke-width='1.6'/><path d='M26 26c8 0 14 6 14 14' fill='none' stroke='%23ffe9a8' stroke-width='1.4'/><circle cx='26' cy='26' r='3' fill='%23ffe9a8'/><path d='M40 3c0 6 4 10 10 10' fill='none' stroke='%23f0cf82' stroke-width='1.2'/></svg>");
+  background-position:top 3px left 3px,top 3px right 3px,bottom 3px left 3px,bottom 3px right 3px;
+  background-size:52px 52px;
      font-family:'Tajawal','Cairo',system-ui,sans-serif;direction:rtl}
 .scr div,.scr p,.scr span,.scr b,.scr img{position:absolute}
 .tiles>.tl,.tl b,.tl span,.tl svg{position:relative}
+.bg{left:0;top:0;width:390px;height:693px;background-size:100% 100%;background-repeat:no-repeat}
 .gd{background:linear-gradient(180deg,#fffbe6,#f2d585 28%,#d9b64a 60%,#9a7718);-webkit-background-clip:text;background-clip:text;color:transparent}
 .glow{filter:drop-shadow(0 0 12px rgba(217,182,74,.65)) drop-shadow(0 2px 5px rgba(0,0,0,.95))}
 
@@ -71,7 +75,7 @@ html,body{background:#04120d}
 .comp i{position:absolute;left:50%;top:50%;width:2px;height:14px;margin:-14px 0 0 -1px;
   background:linear-gradient(180deg,#fffbe6,#d9b64a);transform-origin:50% 100%;border-radius:1px}
 .comp u{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#d9b64a}
-.ay{left:5px;top:512px;width:380px;height:48px;padding-left:72px;padding-right:44px}
+.ay{left:5px;top:508px;width:380px;height:46px;padding-left:72px;padding-right:44px}
 .ay .img{width:66px}
 .hj .img{width:50px}
 .ay p{left:74px;right:44px;top:8px;font-size:10.5px;color:#f4ecd6;text-align:center;text-shadow:0 1px 7px rgba(0,0,0,.95)}
@@ -80,13 +84,13 @@ html,body{background:#04120d}
   background:linear-gradient(160deg,#fffbe6,#f2d585 40%,#d9b64a 78%,#a8801d);box-shadow:0 3px 10px rgba(0,0,0,.55)}
 .pb:after{content:"";position:absolute;left:9px;top:7px;width:0;height:0;border-left:8px solid #20180a;
   border-top:5px solid transparent;border-bottom:5px solid transparent}
-.nm2{left:5px;top:566px;width:187px;height:62px;padding-left:50px}
+.nm2{left:5px;top:560px;width:187px;height:70px;padding-left:50px}
 .nm2 .img{width:48px}
-.nm2 .t{top:5px}.nm2 .a{top:18px;font-size:12px;font-weight:900;text-align:center;left:0;right:8px;text-shadow:0 2px 7px rgba(0,0,0,.9)}
-.nm2 .b{top:40px;font-size:8px}
-.az{left:198px;top:566px;width:187px;height:62px;padding-left:0}
-.az .t{top:5px}.az .a{top:16px;font-size:9px;font-weight:800;text-align:center;left:8px;right:8px;line-height:1.45;color:#f7e6ae;text-shadow:0 2px 7px rgba(0,0,0,.9)}
-.az .b{top:44px;font-size:8px}
+.nm2 .t{top:5px}.nm2 .a{top:16px;font-size:12.5px;font-weight:900;text-align:center;left:0;right:8px;text-shadow:0 2px 7px rgba(0,0,0,.9)}
+.nm2 .b{top:44px;font-size:8px}
+.az{left:198px;top:560px;width:187px;height:70px;padding-left:0}
+.az .t{top:5px}.az .a{top:15px;font-size:8.8px;font-weight:800;text-align:center;left:8px;right:8px;line-height:1.45;color:#f7e6ae;text-shadow:0 2px 7px rgba(0,0,0,.9)}
+.az .b{top:46px;font-size:8px}
 .az .pb{right:6px;bottom:6px;width:22px;height:22px}
 .az .pb:after{left:8px;top:6px;border-left:7px solid #20180a;border-top:4px solid transparent;border-bottom:4px solid transparent}
 
@@ -157,7 +161,7 @@ ICO_BOOK = ic('<path d="M12 5c-3-2-7-2-9-1v15c2-1 6-1 9 1 3-2 7-2 9-1V4c-2-1-6-1
 ICO_BEAD = ic('<circle cx="12" cy="12" r="7.5" fill="none" stroke="url(#ig)" stroke-width="1.6"/><circle cx="12" cy="4.5" r="1.7" fill="url(#ig)"/><circle cx="19" cy="12" r="1.7" fill="url(#ig)"/><circle cx="12" cy="19.5" r="1.7" fill="url(#ig)"/><circle cx="5" cy="12" r="1.7" fill="url(#ig)"/><circle cx="17" cy="7" r="1.7" fill="url(#ig)"/><circle cx="7" cy="17" r="1.7" fill="url(#ig)"/>')
 ICO_MORE = ic('<circle cx="6" cy="12" r="2" fill="url(#ig)"/><circle cx="12" cy="12" r="2" fill="url(#ig)"/><circle cx="18" cy="12" r="2" fill="url(#ig)"/>')
 
-HOME = f'''<div class="scr" style="background-image:url(bg2.jpg)">
+HOME = f'''<div class="scr"><div class="bg" style="background-image:url(bg4.jpg)"></div>
   <div class="topgear">{GEAR}</div>
   <div class="topmoon">{MOONBIG}</div>
   <div class="hijchip"><div class="t">التقويم الهجري</div><div class="v">١٣ رجب ١٤٤٨ هـ</div></div>
