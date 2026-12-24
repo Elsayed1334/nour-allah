@@ -53,9 +53,11 @@
  el.__u=src||'';
  if(src){
  el.setAttribute('src',src);
- saved(src).then(function(n){ if(n){ get(keyOf(src)).then(function(b){ if(b){ try{ el.src=URL.createObjectURL(b); }catch(e){} } }); } });
+ if(navigator.onLine===false){ saved(src).then(function(n){ if(n){ get(keyOf(src)).then(function(b){ if(b){ try{ el.src=URL.createObjectURL(b); }catch(e){} } }); } }); }
  }
- el.addEventListener('playing',function(){ window.__curAudio={el:el,url:el.__u||el.src}; paintBars(); });
+ el.addEventListener('playing',function(){ window.__curAudio={el:el,url:el.__u||el.src}; paintBars(); if(window.__nourSlow) window.__nourSlow(false); });
+ /* لو الصوت مبدأش في ٨ ثواني: سطر واحد بزر «جرّب تاني» — مفيش انتظار صامت */
+ setTimeout(function(){ try{ if(el.readyState<2 && !el.paused){ window.__nourSlow && window.__nourSlow(true, el); } }catch(e){} }, 8000);
  return el;
  };
  window.Audio.prototype=OrigAudio.prototype;
@@ -165,3 +167,17 @@
  }
  setInterval(function(){ card(); btnInSeerah(); }, 2500);
 })();
+
+/* سطر «جرّب تاني» لما الصوت ما يبدأش في ٨ ثواني — مفيش انتظار صامت */
+window.__nourSlow=function(show, el){
+  var b=document.getElementById('nourSlow');
+  if(!show){ if(b&&b.parentNode) b.parentNode.removeChild(b); return; }
+  if(b) return;
+  b=document.createElement('div'); b.id='nourSlow';
+  b.setAttribute('style','position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom,0));z-index:60;background:#123c2e;color:#fff;border:1px solid rgba(212,175,55,.6);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.35)');
+  var t=document.createElement('span'); t.textContent='الشبكة بطيئة والملف مش بيبدأ'; t.style.flex='1';
+  var btn=document.createElement('button'); btn.textContent='جرّب تاني';
+  btn.setAttribute('style','background:#d4af37;color:#123c2e;border:0;border-radius:9px;padding:7px 12px;font-weight:700;font-size:13px');
+  btn.onclick=function(){ try{ el.pause(); el.load(); var pr=el.play(); if(pr&&pr.catch)pr.catch(function(){}); }catch(e){} window.__nourSlow(false); };
+  b.appendChild(t); b.appendChild(btn); document.body.appendChild(b);
+};
