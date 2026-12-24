@@ -107,7 +107,7 @@ function updListenUI(){
  getGolden().then(g=>{
  const gk=g[goldenKey()]; const c=gk&&gk.clips[gClip];
  $('#lsNowName').textContent=c?c.t+(c.p?' (جزء من السورة)':''):'';
- $('#lsNowReciter').textContent=gk?gk.name:'';
+ $('#lsNowReciter').textContent=gk?(gk.name+' — تلاوة مختارة'):'';
  });
  } else {
  const r=RECITERS.find(x=>x.id===lsReciter);
@@ -115,7 +115,7 @@ function updListenUI(){
  const s=idx.find(x=>x.n===lsSurah);
  $('#lsNowName').textContent='سورة '+cleanName(s.name);
  });
- $('#lsNowReciter').textContent=r?r.name:'';
+ $('#lsNowReciter').textContent=r?(r.name+(r.label?' — '+r.label.replace('حفص عن عاصم - ','').replace('المصحف ','') : '')):'';
  }
  $('#lsState').textContent=lsAudio? (lsAudio.paused?'متوقف':'جارٍ التشغيل…') : '';
 }
