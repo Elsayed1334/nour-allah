@@ -717,7 +717,7 @@ $('#zkCalc').onclick=()=>{
 
 /* ---------- دعم البرنامج ---------- */
 $('#supportShare').onclick=async()=>{
- const data={title:'نور الله',text:'تطبيق نور الله: قرآن كريم كامل بالتفسير، مواقيت الصلاة، أذكار، قصص أنبياء، تحفيظ أطفال، قبلة وزكاة — مجاني بالكامل',url:'https://elsayed1334.github.io/nour-allah/'};
+ const data={title:'نور الله',text:'تطبيق نور الله: قرآن كريم كامل بالتفسير، مواقيت الصلاة، أذكار، قصص أنبياء، تحفيظ أطفال، قبلة وزكاة — مجاني بالكامل',url:'https://nour.itqan-ifrs.com/'};
  try{
  if(navigator.share){await navigator.share(data);$('#supportMsg').textContent='جزاك الله خيرًا على النشر';}
  else{
