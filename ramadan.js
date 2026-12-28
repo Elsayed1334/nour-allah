@@ -78,7 +78,7 @@ function fetchMonth(c){
 
 /* ---------- واجهة ---------- */
 function tabsHTML(){
-  var t=[['day','اليوم'],['month','الجدول'],['track','الصيام'],['khatma','الختم'],['dua','أدعية'],['report','التقرير'],['greet','تهنئة'],['image','صورة'],['prep','التحضير'],['ahkam','أحكام'],['quiz','مسابقة'],['badges','شارات'],['kids','أطفال'],['goal','هدف'],['search','بحث']];
+  var t=[['day','اليوم'],['month','الجدول'],['track','الصيام'],['khatma','الختم'],['dua','أدعية'],['report','التقرير'],['greet','تهنئة'],['image','صورة'],['prep','التحضير'],['ahkam','أحكام'],['quiz','مسابقة'],['badges','شارات'],['kids','أطفال'],['goal','هدف']];
   return '<div class="rmd-tabs">'+t.map(function(x){
     return '<button class="rmd-tab'+(tab===x[0]?' on':'')+'" data-tab="'+x[0]+'">'+x[1]+'</button>';
   }).join('')+'</div>';
