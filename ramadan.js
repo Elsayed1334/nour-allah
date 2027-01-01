@@ -68,7 +68,7 @@ function fetchMonth(c){
     var arr=(j.data||[]).map(function(x){
       var t=x.timings, g=x.date.gregorian;
       return {h:parseInt(x.date.hijri.day,10), g:pad(parseInt(g.day,10))+'/'+pad(parseInt(g.month.number,10)),
-        wd:(g.weekday&&g.weekday.ar)||'', imsak:clean(t.Imsak), fajr:clean(t.Fajr), sunrise:clean(t.Sunrise),
+        wd:(function(){var W=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];try{return W[new Date(+g.year,(+g.month.number)-1,+g.day,12,0,0).getDay()];}catch(e){return '';}})(), imsak:clean(t.Imsak), fajr:clean(t.Fajr), sunrise:clean(t.Sunrise),
         dhuhr:clean(t.Dhuhr), asr:clean(t.Asr), maghrib:clean(t.Maghrib), isha:clean(t.Isha)};
     });
     if(!arr.length) throw new Error('empty');
