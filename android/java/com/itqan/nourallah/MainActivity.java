@@ -3,6 +3,7 @@ package com.itqan.nourallah;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlarmManager;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -11,7 +12,9 @@ import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.os.PowerManager;
+import android.provider.MediaStore;
 import android.provider.Settings;
 import android.view.KeyEvent;
 import android.webkit.JavascriptInterface;
@@ -24,6 +27,10 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 import org.json.JSONObject;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 
 public class MainActivity extends Activity {
     private static final String REMOTE = "https://nour.itqan-ifrs.com/";
@@ -190,6 +197,57 @@ public class MainActivity extends Activity {
                             startActivity(new Intent(Settings.ACTION_SETTINGS));
                         } catch (Exception ignored) { }
                     }
+                }
+            });
+        }
+
+
+        /** حفظ صورة (إمساكية/بطاقة) في معرض الصور. base64 = محتوى PNG بدون البادئة. بيرجع "ok" أو نص الخطأ. */
+        @JavascriptInterface
+        public String saveImage(final String base64, final String name) {
+            try {
+                final byte[] data = android.util.Base64.decode(base64, android.util.Base64.DEFAULT);
+                final String fileName = (name == null || name.trim().length() == 0)
+                        ? ("nour-allah-" + System.currentTimeMillis() + ".png") : name.trim();
+                new Thread(new Runnable() {
+                    public void run() {
+                        try {
+                            if (Build.VERSION.SDK_INT >= 29) {
+                                ContentValues cv = new ContentValues();
+                                cv.put(MediaStore.Images.Media.DISPLAY_NAME, fileName);
+                                cv.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                                cv.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/NourAllah");
+                                Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
+                                if (uri == null) throw new Exception("media store");
+                                OutputStream os = getContentResolver().openOutputStream(uri);
+                                os.write(data);
+                                os.close();
+                            } else {
+                                File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "NourAllah");
+                                if (!dir.exists() && !dir.mkdirs()) throw new Exception("mkdir");
+                                File f = new File(dir, fileName);
+                                FileOutputStream fo = new FileOutputStream(f);
+                                fo.write(data);
+                                fo.close();
+                                android.media.MediaScannerConnection.scanFile(MainActivity.this,
+                                        new String[]{f.getAbsolutePath()}, null, null);
+                            }
+                            toastOnUi("اتحفظت الصورة في معرض الصور — ألبوم NourAllah");
+                        } catch (final Exception e) {
+                            toastOnUi("مقدرناش نحفظ الصورة: " + e.getMessage());
+                        }
+                    }
+                }).start();
+                return "ok";
+            } catch (Exception e) {
+                return "err:" + e.getMessage();
+            }
+        }
+
+        private void toastOnUi(final String msg) {
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show();
                 }
             });
         }

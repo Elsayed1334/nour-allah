@@ -254,9 +254,21 @@ function showPreview(blob,name){
 function fileName(){
  return 'imsakiya-ramadan-1448-'+(state.design==='day'?('day-'+state.days[todayIndex()].h):state.design)+'.png';
 }
+function nativeSave(c,name){
+ try{
+   if(window.NourApp && typeof window.NourApp.saveImage==='function'){
+     var b64=c.toDataURL('image/png').split(',')[1];
+     var r=window.NourApp.saveImage(b64,name);
+     note((r&&String(r).indexOf('ok')===0) ? 'اتحفظت الصورة في معرض الصور (ألبوم NourAllah).' : ('مقدرناش نحفظ الصورة: '+r));
+     return true;
+   }
+ }catch(e){}
+ return false;
+}
 function save(){
  var c=$('imsDlCanvas'); if(!c||!state.days){ note('الإمساكية لسه بتتحمّل — استنى ثانية.'); return; }
  var name=fileName();
+ if(nativeSave(c,name)) return;
  function viaAnchor(blob){
    try{
      var url=URL.createObjectURL(blob);
